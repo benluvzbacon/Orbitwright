@@ -1,0 +1,27 @@
+{
+ "parent": "orbitwright:root",
+ "display": {
+  "icon": {
+   "id": "orbitwright:titanium_ingot"
+  },
+  "title": {
+   "translate": "advancements.orbitwright.titanium.title"
+  },
+  "description": {
+   "translate": "advancements.orbitwright.titanium.description"
+  },
+  "frame": "task"
+ },
+ "criteria": {
+  "done": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "orbitwright:titanium_ingot"
+     }
+    ]
+   }
+  }
+ }
+}

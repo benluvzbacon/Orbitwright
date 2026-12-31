@@ -1,0 +1,116 @@
+{
+ "type": "orbitwright:gantry_assembly",
+ "suit": "mk_42",
+ "helmet": [
+  {
+   "ingredient": {
+    "item": "orbitwright:gold_titanium_plate"
+   },
+   "count": 6
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:hud_visor"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:quantum_processor"
+   },
+   "count": 1
+  }
+ ],
+ "chest": [
+  {
+   "ingredient": {
+    "item": "orbitwright:gold_titanium_plate"
+   },
+   "count": 14
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:flux_core"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:quantum_processor"
+   },
+   "count": 2
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:power_cell"
+   },
+   "count": 4
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:servo_motor"
+   },
+   "count": 6
+  }
+ ],
+ "arms": [
+  {
+   "ingredient": {
+    "item": "orbitwright:gold_titanium_plate"
+   },
+   "count": 10
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:pulsar_emitter"
+   },
+   "count": 2
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:flight_thruster"
+   },
+   "count": 2
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:quantum_processor"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:servo_motor"
+   },
+   "count": 8
+  }
+ ],
+ "legs": [
+  {
+   "ingredient": {
+    "item": "orbitwright:gold_titanium_plate"
+   },
+   "count": 12
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:flight_thruster"
+   },
+   "count": 4
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:quantum_processor"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:servo_motor"
+   },
+   "count": 8
+  }
+ ],
+ "energy": 800000,
+ "time": 1500
+}

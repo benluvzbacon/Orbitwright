@@ -1,0 +1,33 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "HSH",
+  "CMC",
+  "BPB"
+ ],
+ "key": {
+  "H": {
+   "item": "orbitwright:hydraulic_piston"
+  },
+  "S": {
+   "item": "orbitwright:servo_motor"
+  },
+  "C": {
+   "item": "orbitwright:precision_circuit"
+  },
+  "M": {
+   "item": "orbitwright:mini_flux_core"
+  },
+  "B": {
+   "item": "minecraft:iron_block"
+  },
+  "P": {
+   "item": "orbitwright:power_cell"
+  }
+ },
+ "result": {
+  "id": "orbitwright:assembly_gantry",
+  "count": 1
+ }
+}

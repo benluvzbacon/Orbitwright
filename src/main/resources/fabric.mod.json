@@ -1,0 +1,25 @@
+{
+	"schemaVersion": 1,
+	"id": "orbitwright",
+	"version": "${version}",
+	"name": "Orbitwright",
+	"description": "Forge, build and fly ten powered suits. Orbital drops, a pilotable starfighter, a Moon to explore and a quest book that shows you the way.",
+	"authors": ["Orbitwright contributors"],
+	"license": "MIT",
+	"icon": "assets/orbitwright/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["dev.orbitwright.Orbitwright"],
+		"client": ["dev.orbitwright.client.OrbitwrightClient"]
+	},
+	"mixins": [
+		"orbitwright.mixins.json",
+		{ "config": "orbitwright.client.mixins.json", "environment": "client" }
+	],
+	"depends": {
+		"fabricloader": ">=0.15.11",
+		"minecraft": "1.21.1",
+		"java": ">=21",
+		"fabric-api": ">=0.116.17"
+	}
+}

@@ -1,0 +1,27 @@
+{
+ "parent": "orbitwright:mk_44",
+ "display": {
+  "icon": {
+   "id": "orbitwright:orbital_uplink"
+  },
+  "title": {
+   "translate": "advancements.orbitwright.orbital.title"
+  },
+  "description": {
+   "translate": "advancements.orbitwright.orbital.description"
+  },
+  "frame": "challenge"
+ },
+ "criteria": {
+  "done": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "orbitwright:orbital_uplink"
+     }
+    ]
+   }
+  }
+ }
+}

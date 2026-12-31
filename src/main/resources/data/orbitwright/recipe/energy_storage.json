@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PLP",
+  "LCL",
+  "PLP"
+ ],
+ "key": {
+  "P": {
+   "item": "orbitwright:iron_plate"
+  },
+  "L": {
+   "item": "orbitwright:power_cell"
+  },
+  "C": {
+   "item": "orbitwright:precision_circuit"
+  }
+ },
+ "result": {
+  "id": "orbitwright:energy_storage",
+  "count": 1
+ }
+}

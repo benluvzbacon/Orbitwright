@@ -1,0 +1,27 @@
+{
+ "parent": "orbitwright:moon",
+ "display": {
+  "icon": {
+   "id": "orbitwright:fusion_core"
+  },
+  "title": {
+   "translate": "advancements.orbitwright.fusion.title"
+  },
+  "description": {
+   "translate": "advancements.orbitwright.fusion.description"
+  },
+  "frame": "challenge"
+ },
+ "criteria": {
+  "done": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "orbitwright:fusion_core"
+     }
+    ]
+   }
+  }
+ }
+}

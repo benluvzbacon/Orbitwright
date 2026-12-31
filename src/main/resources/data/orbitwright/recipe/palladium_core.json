@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "TPT",
+  "PMP",
+  "TPT"
+ ],
+ "key": {
+  "T": {
+   "item": "orbitwright:titanium_plate"
+  },
+  "P": {
+   "item": "orbitwright:palladium_ingot"
+  },
+  "M": {
+   "item": "orbitwright:mini_flux_core"
+  }
+ },
+ "result": {
+  "id": "orbitwright:palladium_core",
+  "count": 1
+ }
+}

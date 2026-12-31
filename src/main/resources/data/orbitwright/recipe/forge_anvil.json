@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "SBS",
+  "SFS",
+  "CCC"
+ ],
+ "key": {
+  "S": {
+   "item": "orbitwright:scrap_metal"
+  },
+  "B": {
+   "item": "minecraft:iron_block"
+  },
+  "F": {
+   "item": "minecraft:campfire"
+  },
+  "C": {
+   "item": "minecraft:cobblestone"
+  }
+ },
+ "result": {
+  "id": "orbitwright:forge_anvil",
+  "count": 1
+ }
+}

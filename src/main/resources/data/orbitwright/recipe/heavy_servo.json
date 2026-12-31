@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PSP",
+  "HBH",
+  "PSP"
+ ],
+ "key": {
+  "P": {
+   "item": "orbitwright:titanium_plate"
+  },
+  "S": {
+   "item": "orbitwright:servo_motor"
+  },
+  "H": {
+   "item": "orbitwright:hydraulic_piston"
+  },
+  "B": {
+   "item": "minecraft:iron_block"
+  }
+ },
+ "result": {
+  "id": "orbitwright:heavy_servo",
+  "count": 1
+ }
+}

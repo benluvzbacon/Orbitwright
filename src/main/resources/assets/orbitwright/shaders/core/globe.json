@@ -1,0 +1,194 @@
+{
+ "vertex": "orbitwright:space",
+ "fragment": "orbitwright:globe",
+ "samplers": [
+  {
+   "name": "Sampler0"
+  },
+  {
+   "name": "Sampler1"
+  },
+  {
+   "name": "Sampler2"
+  },
+  {
+   "name": "Sampler3"
+  },
+  {
+   "name": "Sampler4"
+  },
+  {
+   "name": "Sampler5"
+  }
+ ],
+ "uniforms": [
+  {
+   "name": "Inv",
+   "type": "matrix4x4",
+   "count": 16,
+   "values": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "Spin",
+   "type": "matrix4x4",
+   "count": 16,
+   "values": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "SpinOld",
+   "type": "matrix4x4",
+   "count": 16,
+   "values": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "PV",
+   "type": "matrix4x4",
+   "count": 16,
+   "values": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "Eye",
+   "type": "float",
+   "count": 4,
+   "values": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Sun",
+   "type": "float",
+   "count": 3,
+   "values": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Fade",
+   "type": "float",
+   "count": 4,
+   "values": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cover",
+   "type": "float",
+   "count": 4,
+   "values": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Haze",
+   "type": "float",
+   "count": 4,
+   "values": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Extra",
+   "type": "float",
+   "count": 4,
+   "values": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Light",
+   "type": "float",
+   "count": 4,
+   "values": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

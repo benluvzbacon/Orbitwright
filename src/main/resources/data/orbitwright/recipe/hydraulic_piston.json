@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "P",
+  "V",
+  "S"
+ ],
+ "key": {
+  "P": {
+   "item": "orbitwright:iron_plate"
+  },
+  "V": {
+   "item": "minecraft:piston"
+  },
+  "S": {
+   "item": "orbitwright:servo_motor"
+  }
+ },
+ "result": {
+  "id": "orbitwright:hydraulic_piston",
+  "count": 2
+ }
+}

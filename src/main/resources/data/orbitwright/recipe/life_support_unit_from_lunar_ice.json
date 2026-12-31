@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PGP",
+  "CIC",
+  "PMP"
+ ],
+ "key": {
+  "P": {
+   "item": "orbitwright:titanium_plate"
+  },
+  "G": {
+   "item": "minecraft:glass"
+  },
+  "C": {
+   "item": "orbitwright:precision_circuit"
+  },
+  "I": {
+   "item": "orbitwright:lunar_ice"
+  },
+  "M": {
+   "item": "orbitwright:power_cell"
+  }
+ },
+ "result": {
+  "id": "orbitwright:life_support_unit",
+  "count": 2
+ }
+}

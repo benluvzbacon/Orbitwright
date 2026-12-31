@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "GGG",
+  "CDC",
+  "PRP"
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:glass_pane"
+  },
+  "C": {
+   "item": "orbitwright:precision_circuit"
+  },
+  "D": {
+   "item": "orbitwright:data_chip"
+  },
+  "P": {
+   "item": "orbitwright:iron_plate"
+  },
+  "R": {
+   "item": "minecraft:redstone_block"
+  }
+ },
+ "result": {
+  "id": "orbitwright:research_computer",
+  "count": 1
+ }
+}

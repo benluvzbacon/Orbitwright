@@ -1,0 +1,35 @@
+{
+ "type": "orbitwright:fabricating",
+ "ingredients": [
+  {
+   "ingredient": {
+    "item": "orbitwright:gold_titanium_ingot"
+   },
+   "count": 3
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:quantum_processor"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:redstone"
+   },
+   "count": 8
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:netherite_scrap"
+   },
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "orbitwright:nanites",
+  "count": 16
+ },
+ "energy": 40000,
+ "time": 240
+}

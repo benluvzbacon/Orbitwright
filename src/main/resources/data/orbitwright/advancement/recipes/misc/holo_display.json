@@ -1,0 +1,32 @@
+{
+ "parent": "minecraft:recipes/root",
+ "criteria": {
+  "has_item": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "orbitwright:precision_circuit"
+     }
+    ]
+   }
+  },
+  "has_the_recipe": {
+   "trigger": "minecraft:recipe_unlocked",
+   "conditions": {
+    "recipe": "orbitwright:holo_display"
+   }
+  }
+ },
+ "requirements": [
+  [
+   "has_the_recipe",
+   "has_item"
+  ]
+ ],
+ "rewards": {
+  "recipes": [
+   "orbitwright:holo_display"
+  ]
+ }
+}

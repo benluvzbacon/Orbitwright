@@ -1,0 +1,15 @@
+{
+ "replace": false,
+ "values": [
+  "orbitwright:flux_core_generator",
+  "orbitwright:energy_storage",
+  "orbitwright:component_fabricator",
+  "orbitwright:assembly_table",
+  "orbitwright:research_computer",
+  "orbitwright:holo_display",
+  "orbitwright:charging_station",
+  "orbitwright:armor_bay",
+  "orbitwright:forge_anvil",
+  "orbitwright:assembly_gantry"
+ ]
+}

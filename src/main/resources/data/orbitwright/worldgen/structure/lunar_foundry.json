@@ -1,0 +1,8 @@
+{
+ "type": "orbitwright:lunar_site",
+ "site": "lunar_foundry",
+ "biomes": "orbitwright:moon",
+ "spawn_overrides": {},
+ "step": "surface_structures",
+ "terrain_adaptation": "none"
+}

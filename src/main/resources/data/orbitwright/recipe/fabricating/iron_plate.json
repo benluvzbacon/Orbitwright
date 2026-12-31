@@ -1,0 +1,17 @@
+{
+ "type": "orbitwright:fabricating",
+ "ingredients": [
+  {
+   "ingredient": {
+    "item": "minecraft:iron_ingot"
+   },
+   "count": 2
+  }
+ ],
+ "result": {
+  "id": "orbitwright:iron_plate",
+  "count": 3
+ },
+ "energy": 800,
+ "time": 40
+}

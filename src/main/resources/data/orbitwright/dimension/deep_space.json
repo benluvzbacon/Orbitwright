@@ -1,0 +1,18 @@
+{
+ "type": "orbitwright:deep_space",
+ "generator": {
+  "type": "minecraft:flat",
+  "settings": {
+   "biome": "orbitwright:deep_space",
+   "lakes": false,
+   "features": false,
+   "layers": [
+    {
+     "block": "minecraft:air",
+     "height": 1
+    }
+   ],
+   "structure_overrides": []
+  }
+ }
+}

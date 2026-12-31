@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:blasting",
+ "category": "misc",
+ "ingredient": {
+  "item": "orbitwright:raw_titanium"
+ },
+ "result": {
+  "id": "orbitwright:titanium_ingot"
+ },
+ "experience": 0.8,
+ "cookingtime": 100
+}

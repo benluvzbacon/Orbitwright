@@ -1,0 +1,33 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "TGT",
+  "FRF",
+  "HCH"
+ ],
+ "key": {
+  "T": {
+   "item": "orbitwright:gold_titanium_plate"
+  },
+  "G": {
+   "item": "minecraft:glass"
+  },
+  "F": {
+   "item": "orbitwright:flight_thruster"
+  },
+  "R": {
+   "item": "orbitwright:flux_core"
+  },
+  "H": {
+   "item": "orbitwright:heavy_servo"
+  },
+  "C": {
+   "item": "orbitwright:research_computer"
+  }
+ },
+ "result": {
+  "id": "orbitwright:starship",
+  "count": 1
+ }
+}

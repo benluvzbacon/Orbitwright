@@ -1,0 +1,35 @@
+{
+ "type": "orbitwright:fabricating",
+ "ingredients": [
+  {
+   "ingredient": {
+    "item": "orbitwright:titanium_plate"
+   },
+   "count": 2
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:precision_circuit"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:power_cell"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:amethyst_shard"
+   },
+   "count": 2
+  }
+ ],
+ "result": {
+  "id": "orbitwright:pulsar_emitter",
+  "count": 1
+ },
+ "energy": 8000,
+ "time": 120
+}

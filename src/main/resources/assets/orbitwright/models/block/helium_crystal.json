@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:block/cross",
+ "textures": {
+  "cross": "orbitwright:block/helium_crystal"
+ }
+}

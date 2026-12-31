@@ -1,0 +1,11 @@
+{
+	"schemaVersion": 1,
+	"id": "orbitwright_harness",
+	"version": "1.0.0",
+	"name": "Orbitwright test harness",
+	"description": "Drives the real client through scripted tests. Not part of the release.",
+	"environment": "client",
+	"entrypoints": { "client": ["dev.orbitwright.harness.Harness"] },
+	"mixins": ["orbitwright_harness.mixins.json"],
+	"depends": { "orbitwright": "*" }
+}

@@ -1,0 +1,27 @@
+{
+ "display": {
+  "icon": {
+   "id": "orbitwright:mini_flux_core"
+  },
+  "title": {
+   "translate": "advancements.orbitwright.root.title"
+  },
+  "description": {
+   "translate": "advancements.orbitwright.root.description"
+  },
+  "frame": "task",
+  "background": "orbitwright:textures/block/machine.png"
+ },
+ "criteria": {
+  "done": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "orbitwright:mini_flux_core"
+     }
+    ]
+   }
+  }
+ }
+}

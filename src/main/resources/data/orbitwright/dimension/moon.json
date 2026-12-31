@@ -1,0 +1,10 @@
+{
+ "type": "orbitwright:moon",
+ "generator": {
+  "type": "orbitwright:moon",
+  "biome_source": {
+   "type": "minecraft:fixed",
+   "biome": "orbitwright:moon"
+  }
+ }
+}

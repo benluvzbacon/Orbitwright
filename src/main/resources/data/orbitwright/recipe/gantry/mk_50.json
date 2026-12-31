@@ -1,0 +1,86 @@
+{
+ "type": "orbitwright:gantry_assembly",
+ "suit": "mk_50",
+ "helmet": [
+  {
+   "ingredient": {
+    "item": "orbitwright:nanites"
+   },
+   "count": 16
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:hud_visor"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:quantum_processor"
+   },
+   "count": 2
+  }
+ ],
+ "chest": [
+  {
+   "ingredient": {
+    "item": "orbitwright:nanites"
+   },
+   "count": 44
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:exotic_core"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:quantum_processor"
+   },
+   "count": 4
+  }
+ ],
+ "arms": [
+  {
+   "ingredient": {
+    "item": "orbitwright:nanites"
+   },
+   "count": 28
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:pulsar_emitter"
+   },
+   "count": 3
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:quantum_processor"
+   },
+   "count": 2
+  }
+ ],
+ "legs": [
+  {
+   "ingredient": {
+    "item": "orbitwright:nanites"
+   },
+   "count": 32
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:flight_thruster"
+   },
+   "count": 4
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:quantum_processor"
+   },
+   "count": 2
+  }
+ ],
+ "energy": 3500000,
+ "time": 2000
+}

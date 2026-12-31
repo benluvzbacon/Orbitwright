@@ -1,0 +1,116 @@
+{
+ "type": "orbitwright:gantry_assembly",
+ "suit": "mk_85",
+ "helmet": [
+  {
+   "ingredient": {
+    "item": "orbitwright:nanites"
+   },
+   "count": 28
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:hud_visor"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:quantum_processor"
+   },
+   "count": 4
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:gold_titanium_ingot"
+   },
+   "count": 4
+  }
+ ],
+ "chest": [
+  {
+   "ingredient": {
+    "item": "orbitwright:nanites"
+   },
+   "count": 72
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:exotic_core"
+   },
+   "count": 2
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:quantum_processor"
+   },
+   "count": 6
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:netherite_ingot"
+   },
+   "count": 2
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:gold_titanium_ingot"
+   },
+   "count": 8
+  }
+ ],
+ "arms": [
+  {
+   "ingredient": {
+    "item": "orbitwright:nanites"
+   },
+   "count": 44
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:pulsar_emitter"
+   },
+   "count": 4
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:quantum_processor"
+   },
+   "count": 4
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:netherite_ingot"
+   },
+   "count": 1
+  }
+ ],
+ "legs": [
+  {
+   "ingredient": {
+    "item": "orbitwright:nanites"
+   },
+   "count": 52
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:flight_thruster"
+   },
+   "count": 6
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:quantum_processor"
+   },
+   "count": 4
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:netherite_ingot"
+   },
+   "count": 1
+  }
+ ],
+ "energy": 6000000,
+ "time": 2600
+}

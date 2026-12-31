@@ -1,0 +1,8 @@
+{
+ "replace": false,
+ "values": [
+  "orbitwright:corebeam",
+  "orbitwright:flamethrower",
+  "orbitwright:vacuum"
+ ]
+}

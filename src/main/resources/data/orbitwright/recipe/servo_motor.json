@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " P ",
+  "CRC",
+  " P "
+ ],
+ "key": {
+  "P": {
+   "item": "orbitwright:iron_plate"
+  },
+  "C": {
+   "item": "minecraft:copper_ingot"
+  },
+  "R": {
+   "item": "minecraft:redstone"
+  }
+ },
+ "result": {
+  "id": "orbitwright:servo_motor",
+  "count": 2
+ }
+}

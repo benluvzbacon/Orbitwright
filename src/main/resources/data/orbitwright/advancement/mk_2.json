@@ -1,0 +1,27 @@
+{
+ "parent": "orbitwright:computer",
+ "display": {
+  "icon": {
+   "id": "orbitwright:mk_2_helmet"
+  },
+  "title": {
+   "translate": "advancements.orbitwright.mk_2.title"
+  },
+  "description": {
+   "translate": "advancements.orbitwright.mk_2.description"
+  },
+  "frame": "task"
+ },
+ "criteria": {
+  "done": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "orbitwright:mk_2_chestplate"
+     }
+    ]
+   }
+  }
+ }
+}

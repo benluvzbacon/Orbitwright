@@ -1,0 +1,128 @@
+{
+ "type": "orbitwright:gantry_assembly",
+ "suit": "mk_44",
+ "helmet": [
+  {
+   "ingredient": {
+    "item": "orbitwright:gold_titanium_plate"
+   },
+   "count": 16
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:hud_visor"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:quantum_processor"
+   },
+   "count": 2
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:heavy_servo"
+   },
+   "count": 2
+  }
+ ],
+ "chest": [
+  {
+   "ingredient": {
+    "item": "orbitwright:gold_titanium_plate"
+   },
+   "count": 42
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:flux_core"
+   },
+   "count": 3
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:quantum_processor"
+   },
+   "count": 4
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:heavy_servo"
+   },
+   "count": 6
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:netherite_ingot"
+   },
+   "count": 2
+  }
+ ],
+ "arms": [
+  {
+   "ingredient": {
+    "item": "orbitwright:gold_titanium_plate"
+   },
+   "count": 32
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:pulsar_emitter"
+   },
+   "count": 4
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:heavy_servo"
+   },
+   "count": 8
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:netherite_ingot"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:hydraulic_piston"
+   },
+   "count": 8
+  }
+ ],
+ "legs": [
+  {
+   "ingredient": {
+    "item": "orbitwright:gold_titanium_plate"
+   },
+   "count": 38
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:flight_thruster"
+   },
+   "count": 6
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:heavy_servo"
+   },
+   "count": 8
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:netherite_ingot"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:hydraulic_piston"
+   },
+   "count": 8
+  }
+ ],
+ "energy": 2500000,
+ "time": 2400
+}

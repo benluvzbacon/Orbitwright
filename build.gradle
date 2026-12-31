@@ -1,0 +1,99 @@
+plugins {
+	id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+	archivesName = project.archives_base_name
+}
+
+// Scripted in-game tests. Built into build/harness/harness.jar, never into the release JAR.
+sourceSets {
+	harness
+	gametest
+}
+
+loom {
+	splitEnvironmentSourceSets()
+	mods {
+		'orbitwright' {
+			sourceSet sourceSets.main
+			sourceSet sourceSets.client
+		}
+		'orbitwright_gametest' {
+			sourceSet sourceSets.gametest
+		}
+	}
+	// Headless dedicated server that runs src/gametest and exits: gradlew runGametest
+	runs {
+		gametest {
+			server()
+			configName = 'Server tests'
+			source sourceSets.gametest
+			runDir = 'build/gametest'
+			vmArg '-Dfabric-api.gametest'
+			vmArg "-Dfabric-api.gametest.report-file=${layout.buildDirectory.get().asFile}/gametest/report.xml"
+			ideConfigGenerated false
+		}
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
+	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+}
+
+sourceSets {
+	harness {
+		compileClasspath += main.output + client.output + client.compileClasspath
+	}
+	gametest {
+		compileClasspath += main.output + main.compileClasspath
+		runtimeClasspath += main.output + main.runtimeClasspath
+	}
+}
+
+tasks.register('harnessClassesJar', Jar) {
+	from sourceSets.harness.output
+	destinationDirectory = layout.buildDirectory.dir('harness')
+	archiveFileName = 'harness-dev.jar'
+}
+tasks.register('harnessJar', net.fabricmc.loom.task.RemapJarTask) {
+	inputFile = tasks.harnessClassesJar.archiveFile
+	classpath.from sourceSets.client.compileClasspath
+	addNestedDependencies = false
+	destinationDirectory = layout.buildDirectory.dir('harness')
+	archiveFileName = 'harness.jar'
+}
+
+processResources {
+	inputs.property 'version', project.version
+	filesMatching('fabric.mod.json') {
+		expand 'version': project.version
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.encoding = 'UTF-8'
+	it.options.release = 21
+}
+
+java {
+	withSourcesJar()
+	toolchain { languageVersion = JavaLanguageVersion.of(21) }
+}
+
+// Final artifact name requested by the project brief: Orbitwright-1.21.1.jar
+tasks.named('remapJar') {
+	archiveFileName = "${project.archives_base_name}-${project.minecraft_version}.jar"
+}
+tasks.named('remapSourcesJar') {
+	archiveFileName = "${project.archives_base_name}-${project.minecraft_version}-sources.jar"
+}
+
+// Personal add-ons that are not part of the project
+if (file('local.gradle').exists()) apply from: 'local.gradle'

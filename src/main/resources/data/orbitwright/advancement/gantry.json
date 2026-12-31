@@ -1,0 +1,27 @@
+{
+ "parent": "orbitwright:power",
+ "display": {
+  "icon": {
+   "id": "orbitwright:assembly_gantry"
+  },
+  "title": {
+   "translate": "advancements.orbitwright.gantry.title"
+  },
+  "description": {
+   "translate": "advancements.orbitwright.gantry.description"
+  },
+  "frame": "goal"
+ },
+ "criteria": {
+  "done": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "orbitwright:assembly_gantry"
+     }
+    ]
+   }
+  }
+ }
+}

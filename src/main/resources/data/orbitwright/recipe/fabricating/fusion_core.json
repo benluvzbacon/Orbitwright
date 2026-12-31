@@ -1,0 +1,35 @@
+{
+ "type": "orbitwright:fabricating",
+ "ingredients": [
+  {
+   "ingredient": {
+    "item": "orbitwright:exotic_core"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:helium_3"
+   },
+   "count": 12
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:quantum_processor"
+   },
+   "count": 2
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:gold_titanium_plate"
+   },
+   "count": 6
+  }
+ ],
+ "result": {
+  "id": "orbitwright:fusion_core",
+  "count": 1
+ },
+ "energy": 400000,
+ "time": 900
+}

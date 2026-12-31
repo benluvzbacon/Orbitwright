@@ -1,0 +1,74 @@
+{
+ "type": "orbitwright:gantry_assembly",
+ "suit": "mk_1",
+ "helmet": [
+  {
+   "ingredient": {
+    "item": "orbitwright:scrap_metal"
+   },
+   "count": 6
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:leather"
+   },
+   "count": 1
+  }
+ ],
+ "chest": [
+  {
+   "ingredient": {
+    "item": "orbitwright:scrap_metal"
+   },
+   "count": 12
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:mini_flux_core"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:leather"
+   },
+   "count": 2
+  }
+ ],
+ "arms": [
+  {
+   "ingredient": {
+    "item": "orbitwright:scrap_metal"
+   },
+   "count": 16
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:redstone"
+   },
+   "count": 4
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:flint_and_steel"
+   },
+   "count": 1
+  }
+ ],
+ "legs": [
+  {
+   "ingredient": {
+    "item": "orbitwright:scrap_metal"
+   },
+   "count": 18
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:piston"
+   },
+   "count": 2
+  }
+ ],
+ "energy": 0,
+ "time": 900
+}

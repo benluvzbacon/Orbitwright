@@ -1,0 +1,27 @@
+{
+ "parent": "orbitwright:gantry",
+ "display": {
+  "icon": {
+   "id": "orbitwright:research_computer"
+  },
+  "title": {
+   "translate": "advancements.orbitwright.computer.title"
+  },
+  "description": {
+   "translate": "advancements.orbitwright.computer.description"
+  },
+  "frame": "task"
+ },
+ "criteria": {
+  "done": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "orbitwright:research_computer"
+     }
+    ]
+   }
+  }
+ }
+}

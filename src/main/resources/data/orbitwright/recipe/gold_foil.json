@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " G ",
+  "GPG",
+  " G "
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:gold_ingot"
+  },
+  "P": {
+   "item": "orbitwright:iron_plate"
+  }
+ },
+ "result": {
+  "id": "orbitwright:gold_foil",
+  "count": 8
+ }
+}

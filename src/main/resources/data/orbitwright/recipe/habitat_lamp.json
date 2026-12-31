@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PGP",
+  "GRG",
+  "PGP"
+ ],
+ "key": {
+  "P": {
+   "item": "orbitwright:habitat_panel"
+  },
+  "G": {
+   "item": "minecraft:glowstone_dust"
+  },
+  "R": {
+   "item": "minecraft:redstone"
+  }
+ },
+ "result": {
+  "id": "orbitwright:habitat_lamp",
+  "count": 4
+ }
+}

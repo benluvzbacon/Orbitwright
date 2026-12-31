@@ -1,0 +1,1196 @@
+{
+ "pulsar_charge": {
+  "sounds": [
+   {
+    "name": "orbitwright:pulsar_charge1"
+   },
+   {
+    "name": "orbitwright:pulsar_charge2"
+   },
+   {
+    "name": "orbitwright:pulsar_charge3"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.pulsar_charge"
+ },
+ "pulsar_fire": {
+  "sounds": [
+   {
+    "name": "orbitwright:pulsar_fire1"
+   },
+   {
+    "name": "orbitwright:pulsar_fire2"
+   },
+   {
+    "name": "orbitwright:pulsar_fire3"
+   },
+   {
+    "name": "orbitwright:pulsar_fire4"
+   },
+   {
+    "name": "orbitwright:pulsar_fire5"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.pulsar_fire"
+ },
+ "pulsar_impact": {
+  "sounds": [
+   {
+    "name": "orbitwright:pulsar_impact1"
+   },
+   {
+    "name": "orbitwright:pulsar_impact2"
+   },
+   {
+    "name": "orbitwright:pulsar_impact3"
+   },
+   {
+    "name": "orbitwright:pulsar_impact4"
+   },
+   {
+    "name": "orbitwright:pulsar_impact5"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.pulsar_impact"
+ },
+ "thruster_start": {
+  "sounds": [
+   {
+    "name": "orbitwright:thruster_start1"
+   },
+   {
+    "name": "orbitwright:thruster_start2"
+   },
+   {
+    "name": "orbitwright:thruster_start3"
+   },
+   {
+    "name": "orbitwright:thruster_start4"
+   },
+   {
+    "name": "orbitwright:thruster_start5"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.thruster_start"
+ },
+ "thruster_loop": {
+  "sounds": [
+   {
+    "name": "orbitwright:thruster_loop"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.thruster_loop"
+ },
+ "thruster_air": {
+  "sounds": [
+   {
+    "name": "orbitwright:thruster_air"
+   }
+  ]
+ },
+ "thruster_stop": {
+  "sounds": [
+   {
+    "name": "orbitwright:thruster_stop1"
+   },
+   {
+    "name": "orbitwright:thruster_stop2"
+   },
+   {
+    "name": "orbitwright:thruster_stop3"
+   },
+   {
+    "name": "orbitwright:thruster_stop4"
+   },
+   {
+    "name": "orbitwright:thruster_stop5"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.thruster_stop"
+ },
+ "sonic_boom": {
+  "sounds": [
+   {
+    "name": "orbitwright:sonic_boom1",
+    "attenuation_distance": 40
+   },
+   {
+    "name": "orbitwright:sonic_boom2",
+    "attenuation_distance": 40
+   },
+   {
+    "name": "orbitwright:sonic_boom3",
+    "attenuation_distance": 40
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.sonic_boom"
+ },
+ "corebeam_charge": {
+  "sounds": [
+   {
+    "name": "orbitwright:corebeam_charge1",
+    "attenuation_distance": 40
+   },
+   {
+    "name": "orbitwright:corebeam_charge2",
+    "attenuation_distance": 40
+   },
+   {
+    "name": "orbitwright:corebeam_charge3",
+    "attenuation_distance": 40
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.corebeam_charge"
+ },
+ "corebeam_loop": {
+  "sounds": [
+   {
+    "name": "orbitwright:corebeam_loop"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.corebeam_loop"
+ },
+ "laser_loop": {
+  "sounds": [
+   {
+    "name": "orbitwright:laser_loop"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.laser_loop"
+ },
+ "flame_loop": {
+  "sounds": [
+   {
+    "name": "orbitwright:flame_loop"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.flame_loop"
+ },
+ "missile_launch": {
+  "sounds": [
+   {
+    "name": "orbitwright:missile_launch1",
+    "attenuation_distance": 40
+   },
+   {
+    "name": "orbitwright:missile_launch2",
+    "attenuation_distance": 40
+   },
+   {
+    "name": "orbitwright:missile_launch3",
+    "attenuation_distance": 40
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.missile_launch"
+ },
+ "faceplate": {
+  "sounds": [
+   {
+    "name": "orbitwright:faceplate1"
+   },
+   {
+    "name": "orbitwright:faceplate2"
+   },
+   {
+    "name": "orbitwright:faceplate3"
+   },
+   {
+    "name": "orbitwright:faceplate4"
+   },
+   {
+    "name": "orbitwright:faceplate5"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.faceplate"
+ },
+ "equip": {
+  "sounds": [
+   {
+    "name": "orbitwright:equip1"
+   },
+   {
+    "name": "orbitwright:equip2"
+   },
+   {
+    "name": "orbitwright:equip3"
+   },
+   {
+    "name": "orbitwright:equip4"
+   },
+   {
+    "name": "orbitwright:equip5"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.equip"
+ },
+ "recall": {
+  "sounds": [
+   {
+    "name": "orbitwright:recall"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.recall"
+ },
+ "power_up": {
+  "sounds": [
+   {
+    "name": "orbitwright:power_up1"
+   },
+   {
+    "name": "orbitwright:power_up2"
+   },
+   {
+    "name": "orbitwright:power_up3"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.power_up"
+ },
+ "power_down": {
+  "sounds": [
+   {
+    "name": "orbitwright:power_down1"
+   },
+   {
+    "name": "orbitwright:power_down2"
+   },
+   {
+    "name": "orbitwright:power_down3"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.power_down"
+ },
+ "alarm": {
+  "sounds": [
+   {
+    "name": "orbitwright:alarm"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.alarm"
+ },
+ "lock_on": {
+  "sounds": [
+   {
+    "name": "orbitwright:lock_on"
+   }
+  ]
+ },
+ "heavy_step": {
+  "sounds": [
+   {
+    "name": "orbitwright:heavy_step1"
+   },
+   {
+    "name": "orbitwright:heavy_step2"
+   },
+   {
+    "name": "orbitwright:heavy_step3"
+   },
+   {
+    "name": "orbitwright:heavy_step4"
+   },
+   {
+    "name": "orbitwright:heavy_step5"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.heavy_step"
+ },
+ "slam": {
+  "sounds": [
+   {
+    "name": "orbitwright:slam1",
+    "attenuation_distance": 40
+   },
+   {
+    "name": "orbitwright:slam2",
+    "attenuation_distance": 40
+   },
+   {
+    "name": "orbitwright:slam3",
+    "attenuation_distance": 40
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.slam"
+ },
+ "shield": {
+  "sounds": [
+   {
+    "name": "orbitwright:shield1"
+   },
+   {
+    "name": "orbitwright:shield2"
+   },
+   {
+    "name": "orbitwright:shield3"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.shield"
+ },
+ "gantry_servo": {
+  "sounds": [
+   {
+    "name": "orbitwright:gantry_servo1"
+   },
+   {
+    "name": "orbitwright:gantry_servo2"
+   },
+   {
+    "name": "orbitwright:gantry_servo3"
+   },
+   {
+    "name": "orbitwright:gantry_servo4"
+   },
+   {
+    "name": "orbitwright:gantry_servo5"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.gantry_servo"
+ },
+ "gantry_weld": {
+  "sounds": [
+   {
+    "name": "orbitwright:gantry_weld1"
+   },
+   {
+    "name": "orbitwright:gantry_weld2"
+   },
+   {
+    "name": "orbitwright:gantry_weld3"
+   },
+   {
+    "name": "orbitwright:gantry_weld4"
+   },
+   {
+    "name": "orbitwright:gantry_weld5"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.gantry_weld"
+ },
+ "gantry_stage": {
+  "sounds": [
+   {
+    "name": "orbitwright:gantry_stage1"
+   },
+   {
+    "name": "orbitwright:gantry_stage2"
+   },
+   {
+    "name": "orbitwright:gantry_stage3"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.gantry_stage"
+ },
+ "gantry_complete": {
+  "sounds": [
+   {
+    "name": "orbitwright:gantry_complete",
+    "attenuation_distance": 40
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.gantry_complete"
+ },
+ "reactor_hum": {
+  "sounds": [
+   {
+    "name": "orbitwright:reactor_hum"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.reactor_hum"
+ },
+ "ui_click": {
+  "sounds": [
+   {
+    "name": "orbitwright:ui_click"
+   }
+  ]
+ },
+ "hud_boot": {
+  "sounds": [
+   {
+    "name": "orbitwright:hud_boot"
+   }
+  ]
+ },
+ "rig_hydraulic": {
+  "sounds": [
+   {
+    "name": "orbitwright:rig_hydraulic1"
+   },
+   {
+    "name": "orbitwright:rig_hydraulic2"
+   },
+   {
+    "name": "orbitwright:rig_hydraulic3"
+   },
+   {
+    "name": "orbitwright:rig_hydraulic4"
+   },
+   {
+    "name": "orbitwright:rig_hydraulic5"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.rig_hydraulic"
+ },
+ "rig_ratchet": {
+  "sounds": [
+   {
+    "name": "orbitwright:rig_ratchet1"
+   },
+   {
+    "name": "orbitwright:rig_ratchet2"
+   },
+   {
+    "name": "orbitwright:rig_ratchet3"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.rig_ratchet"
+ },
+ "rig_clamp": {
+  "sounds": [
+   {
+    "name": "orbitwright:rig_clamp1"
+   },
+   {
+    "name": "orbitwright:rig_clamp2"
+   },
+   {
+    "name": "orbitwright:rig_clamp3"
+   },
+   {
+    "name": "orbitwright:rig_clamp4"
+   },
+   {
+    "name": "orbitwright:rig_clamp5"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.rig_clamp"
+ },
+ "rig_hammer": {
+  "sounds": [
+   {
+    "name": "orbitwright:rig_hammer1"
+   },
+   {
+    "name": "orbitwright:rig_hammer2"
+   },
+   {
+    "name": "orbitwright:rig_hammer3"
+   },
+   {
+    "name": "orbitwright:rig_hammer4"
+   },
+   {
+    "name": "orbitwright:rig_hammer5"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.rig_hammer"
+ },
+ "rig_wrench": {
+  "sounds": [
+   {
+    "name": "orbitwright:rig_wrench1"
+   },
+   {
+    "name": "orbitwright:rig_wrench2"
+   },
+   {
+    "name": "orbitwright:rig_wrench3"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.rig_wrench"
+ },
+ "rig_steam": {
+  "sounds": [
+   {
+    "name": "orbitwright:rig_steam1"
+   },
+   {
+    "name": "orbitwright:rig_steam2"
+   },
+   {
+    "name": "orbitwright:rig_steam3"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.rig_steam"
+ },
+ "rig_drill": {
+  "sounds": [
+   {
+    "name": "orbitwright:rig_drill1"
+   },
+   {
+    "name": "orbitwright:rig_drill2"
+   },
+   {
+    "name": "orbitwright:rig_drill3"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.rig_drill"
+ },
+ "rig_latch": {
+  "sounds": [
+   {
+    "name": "orbitwright:rig_latch1"
+   },
+   {
+    "name": "orbitwright:rig_latch2"
+   },
+   {
+    "name": "orbitwright:rig_latch3"
+   },
+   {
+    "name": "orbitwright:rig_latch4"
+   },
+   {
+    "name": "orbitwright:rig_latch5"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.rig_latch"
+ },
+ "rig_whir": {
+  "sounds": [
+   {
+    "name": "orbitwright:rig_whir1"
+   },
+   {
+    "name": "orbitwright:rig_whir2"
+   },
+   {
+    "name": "orbitwright:rig_whir3"
+   },
+   {
+    "name": "orbitwright:rig_whir4"
+   },
+   {
+    "name": "orbitwright:rig_whir5"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.rig_whir"
+ },
+ "rig_unfold": {
+  "sounds": [
+   {
+    "name": "orbitwright:rig_unfold1"
+   },
+   {
+    "name": "orbitwright:rig_unfold2"
+   },
+   {
+    "name": "orbitwright:rig_unfold3"
+   },
+   {
+    "name": "orbitwright:rig_unfold4"
+   },
+   {
+    "name": "orbitwright:rig_unfold5"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.rig_unfold"
+ },
+ "suit_boot_old": {
+  "sounds": [
+   {
+    "name": "orbitwright:suit_boot_old"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.suit_boot_old"
+ },
+ "suit_boot": {
+  "sounds": [
+   {
+    "name": "orbitwright:suit_boot1"
+   },
+   {
+    "name": "orbitwright:suit_boot2"
+   },
+   {
+    "name": "orbitwright:suit_boot3"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.suit_boot"
+ },
+ "case_latch": {
+  "sounds": [
+   {
+    "name": "orbitwright:case_latch1"
+   },
+   {
+    "name": "orbitwright:case_latch2"
+   },
+   {
+    "name": "orbitwright:case_latch3"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.case_latch"
+ },
+ "case_set": {
+  "sounds": [
+   {
+    "name": "orbitwright:case_set1"
+   },
+   {
+    "name": "orbitwright:case_set2"
+   },
+   {
+    "name": "orbitwright:case_set3"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.case_set"
+ },
+ "orbital_request": {
+  "sounds": [
+   {
+    "name": "orbitwright:orbital_request"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.orbital_request"
+ },
+ "orbital_track": {
+  "sounds": [
+   {
+    "name": "orbitwright:orbital_track"
+   }
+  ]
+ },
+ "orbital_entry": {
+  "sounds": [
+   {
+    "name": "orbitwright:orbital_entry",
+    "attenuation_distance": 160
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.orbital_entry"
+ },
+ "retro_burn": {
+  "sounds": [
+   {
+    "name": "orbitwright:retro_burn",
+    "attenuation_distance": 160
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.retro_burn"
+ },
+ "pod_impact": {
+  "sounds": [
+   {
+    "name": "orbitwright:pod_impact",
+    "attenuation_distance": 160
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.pod_impact"
+ },
+ "pod_open": {
+  "sounds": [
+   {
+    "name": "orbitwright:pod_open1"
+   },
+   {
+    "name": "orbitwright:pod_open2"
+   },
+   {
+    "name": "orbitwright:pod_open3"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.pod_open"
+ },
+ "pod_launch": {
+  "sounds": [
+   {
+    "name": "orbitwright:pod_launch",
+    "attenuation_distance": 160
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.pod_launch"
+ },
+ "trans_lunar": {
+  "sounds": [
+   {
+    "name": "orbitwright:trans_lunar"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.trans_lunar"
+ },
+ "cosmos_drone": {
+  "sounds": [
+   {
+    "name": "orbitwright:cosmos_drone"
+   }
+  ]
+ },
+ "moon_step": {
+  "sounds": [
+   {
+    "name": "orbitwright:moon_step1"
+   },
+   {
+    "name": "orbitwright:moon_step2"
+   },
+   {
+    "name": "orbitwright:moon_step3"
+   },
+   {
+    "name": "orbitwright:moon_step4"
+   },
+   {
+    "name": "orbitwright:moon_step5"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.moon_step"
+ },
+ "jim_chime": {
+  "sounds": [
+   {
+    "name": "orbitwright:jim_chime"
+   }
+  ]
+ },
+ "jim_talk": {
+  "sounds": [
+   {
+    "name": "orbitwright:jim_talk1"
+   },
+   {
+    "name": "orbitwright:jim_talk2"
+   },
+   {
+    "name": "orbitwright:jim_talk3"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.jim_talk"
+ },
+ "ship_engine": {
+  "sounds": [
+   {
+    "name": "orbitwright:ship_engine"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.ship_engine"
+ },
+ "ship_ignite": {
+  "sounds": [
+   {
+    "name": "orbitwright:ship_ignite1",
+    "attenuation_distance": 40
+   },
+   {
+    "name": "orbitwright:ship_ignite2",
+    "attenuation_distance": 40
+   },
+   {
+    "name": "orbitwright:ship_ignite3",
+    "attenuation_distance": 40
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.ship_ignite"
+ },
+ "ship_boost": {
+  "sounds": [
+   {
+    "name": "orbitwright:ship_boost1",
+    "attenuation_distance": 160
+   },
+   {
+    "name": "orbitwright:ship_boost2",
+    "attenuation_distance": 160
+   },
+   {
+    "name": "orbitwright:ship_boost3",
+    "attenuation_distance": 160
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.ship_boost"
+ },
+ "ship_warp": {
+  "sounds": [
+   {
+    "name": "orbitwright:ship_warp",
+    "attenuation_distance": 160
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.ship_warp"
+ },
+ "ship_hatch": {
+  "sounds": [
+   {
+    "name": "orbitwright:ship_hatch1"
+   },
+   {
+    "name": "orbitwright:ship_hatch2"
+   },
+   {
+    "name": "orbitwright:ship_hatch3"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.ship_hatch"
+ },
+ "ship_land": {
+  "sounds": [
+   {
+    "name": "orbitwright:ship_land1",
+    "attenuation_distance": 40
+   },
+   {
+    "name": "orbitwright:ship_land2",
+    "attenuation_distance": 40
+   },
+   {
+    "name": "orbitwright:ship_land3",
+    "attenuation_distance": 40
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.ship_land"
+ },
+ "forge_strike": {
+  "sounds": [
+   {
+    "name": "orbitwright:forge_strike1"
+   },
+   {
+    "name": "orbitwright:forge_strike2"
+   },
+   {
+    "name": "orbitwright:forge_strike3"
+   },
+   {
+    "name": "orbitwright:forge_strike4"
+   },
+   {
+    "name": "orbitwright:forge_strike5"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.forge_strike"
+ },
+ "forge_ring": {
+  "sounds": [
+   {
+    "name": "orbitwright:forge_ring1"
+   },
+   {
+    "name": "orbitwright:forge_ring2"
+   },
+   {
+    "name": "orbitwright:forge_ring3"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.forge_ring"
+ },
+ "forge_dull": {
+  "sounds": [
+   {
+    "name": "orbitwright:forge_dull1"
+   },
+   {
+    "name": "orbitwright:forge_dull2"
+   },
+   {
+    "name": "orbitwright:forge_dull3"
+   },
+   {
+    "name": "orbitwright:forge_dull4"
+   },
+   {
+    "name": "orbitwright:forge_dull5"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.forge_dull"
+ },
+ "forge_load": {
+  "sounds": [
+   {
+    "name": "orbitwright:forge_load1"
+   },
+   {
+    "name": "orbitwright:forge_load2"
+   },
+   {
+    "name": "orbitwright:forge_load3"
+   },
+   {
+    "name": "orbitwright:forge_load4"
+   },
+   {
+    "name": "orbitwright:forge_load5"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.forge_load"
+ },
+ "forge_bellows": {
+  "sounds": [
+   {
+    "name": "orbitwright:forge_bellows1"
+   },
+   {
+    "name": "orbitwright:forge_bellows2"
+   },
+   {
+    "name": "orbitwright:forge_bellows3"
+   },
+   {
+    "name": "orbitwright:forge_bellows4"
+   },
+   {
+    "name": "orbitwright:forge_bellows5"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.forge_bellows"
+ },
+ "forge_quench": {
+  "sounds": [
+   {
+    "name": "orbitwright:forge_quench1"
+   },
+   {
+    "name": "orbitwright:forge_quench2"
+   },
+   {
+    "name": "orbitwright:forge_quench3"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.forge_quench"
+ },
+ "forge_triumph": {
+  "sounds": [
+   {
+    "name": "orbitwright:forge_triumph"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.forge_triumph"
+ },
+ "nano_flow": {
+  "sounds": [
+   {
+    "name": "orbitwright:nano_flow1"
+   },
+   {
+    "name": "orbitwright:nano_flow2"
+   },
+   {
+    "name": "orbitwright:nano_flow3"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.nano_flow"
+ },
+ "nano_retract": {
+  "sounds": [
+   {
+    "name": "orbitwright:nano_retract1"
+   },
+   {
+    "name": "orbitwright:nano_retract2"
+   },
+   {
+    "name": "orbitwright:nano_retract3"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.nano_retract"
+ },
+ "nano_form": {
+  "sounds": [
+   {
+    "name": "orbitwright:nano_form1"
+   },
+   {
+    "name": "orbitwright:nano_form2"
+   },
+   {
+    "name": "orbitwright:nano_form3"
+   },
+   {
+    "name": "orbitwright:nano_form4"
+   },
+   {
+    "name": "orbitwright:nano_form5"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.nano_form"
+ },
+ "nano_spray": {
+  "sounds": [
+   {
+    "name": "orbitwright:nano_spray1"
+   },
+   {
+    "name": "orbitwright:nano_spray2"
+   },
+   {
+    "name": "orbitwright:nano_spray3"
+   },
+   {
+    "name": "orbitwright:nano_spray4"
+   },
+   {
+    "name": "orbitwright:nano_spray5"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.nano_spray"
+ },
+ "arm_swing": {
+  "sounds": [
+   {
+    "name": "orbitwright:arm_swing1"
+   },
+   {
+    "name": "orbitwright:arm_swing2"
+   },
+   {
+    "name": "orbitwright:arm_swing3"
+   },
+   {
+    "name": "orbitwright:arm_swing4"
+   },
+   {
+    "name": "orbitwright:arm_swing5"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.arm_swing"
+ },
+ "arm_reach": {
+  "sounds": [
+   {
+    "name": "orbitwright:arm_reach1"
+   },
+   {
+    "name": "orbitwright:arm_reach2"
+   },
+   {
+    "name": "orbitwright:arm_reach3"
+   },
+   {
+    "name": "orbitwright:arm_reach4"
+   },
+   {
+    "name": "orbitwright:arm_reach5"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.arm_reach"
+ },
+ "ring_spin": {
+  "sounds": [
+   {
+    "name": "orbitwright:ring_spin1"
+   },
+   {
+    "name": "orbitwright:ring_spin2"
+   },
+   {
+    "name": "orbitwright:ring_spin3"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.ring_spin"
+ },
+ "bolt_gun": {
+  "sounds": [
+   {
+    "name": "orbitwright:bolt_gun1"
+   },
+   {
+    "name": "orbitwright:bolt_gun2"
+   },
+   {
+    "name": "orbitwright:bolt_gun3"
+   },
+   {
+    "name": "orbitwright:bolt_gun4"
+   },
+   {
+    "name": "orbitwright:bolt_gun5"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.bolt_gun"
+ },
+ "plate_shut": {
+  "sounds": [
+   {
+    "name": "orbitwright:plate_shut1"
+   },
+   {
+    "name": "orbitwright:plate_shut2"
+   },
+   {
+    "name": "orbitwright:plate_shut3"
+   },
+   {
+    "name": "orbitwright:plate_shut4"
+   },
+   {
+    "name": "orbitwright:plate_shut5"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.plate_shut"
+ },
+ "frame_dock": {
+  "sounds": [
+   {
+    "name": "orbitwright:frame_dock1"
+   },
+   {
+    "name": "orbitwright:frame_dock2"
+   },
+   {
+    "name": "orbitwright:frame_dock3"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.frame_dock"
+ },
+ "floor_open": {
+  "sounds": [
+   {
+    "name": "orbitwright:floor_open1"
+   },
+   {
+    "name": "orbitwright:floor_open2"
+   },
+   {
+    "name": "orbitwright:floor_open3"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.floor_open"
+ },
+ "ship_cannon": {
+  "sounds": [
+   {
+    "name": "orbitwright:ship_cannon1"
+   },
+   {
+    "name": "orbitwright:ship_cannon2"
+   },
+   {
+    "name": "orbitwright:ship_cannon3"
+   },
+   {
+    "name": "orbitwright:ship_cannon4"
+   },
+   {
+    "name": "orbitwright:ship_cannon5"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.ship_cannon"
+ },
+ "quest_done": {
+  "sounds": [
+   {
+    "name": "orbitwright:quest_done1"
+   },
+   {
+    "name": "orbitwright:quest_done2"
+   },
+   {
+    "name": "orbitwright:quest_done3"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.quest_done"
+ },
+ "quest_claim": {
+  "sounds": [
+   {
+    "name": "orbitwright:quest_claim1"
+   },
+   {
+    "name": "orbitwright:quest_claim2"
+   },
+   {
+    "name": "orbitwright:quest_claim3"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.quest_claim"
+ }
+}

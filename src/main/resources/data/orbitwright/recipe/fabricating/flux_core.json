@@ -1,0 +1,35 @@
+{
+ "type": "orbitwright:fabricating",
+ "ingredients": [
+  {
+   "ingredient": {
+    "item": "orbitwright:palladium_core"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:power_cell"
+   },
+   "count": 2
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:precision_circuit"
+   },
+   "count": 3
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:titanium_plate"
+   },
+   "count": 4
+  }
+ ],
+ "result": {
+  "id": "orbitwright:flux_core",
+  "count": 1
+ },
+ "energy": 20000,
+ "time": 200
+}

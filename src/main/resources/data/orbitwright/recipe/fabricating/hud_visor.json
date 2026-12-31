@@ -1,0 +1,35 @@
+{
+ "type": "orbitwright:fabricating",
+ "ingredients": [
+  {
+   "ingredient": {
+    "item": "minecraft:glass_pane"
+   },
+   "count": 3
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:precision_circuit"
+   },
+   "count": 2
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:amethyst_shard"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:titanium_plate"
+   },
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "orbitwright:hud_visor",
+  "count": 1
+ },
+ "energy": 4000,
+ "time": 80
+}

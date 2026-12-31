@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "LRL",
+  " C ",
+  " P "
+ ],
+ "key": {
+  "L": {
+   "item": "minecraft:lapis_lazuli"
+  },
+  "R": {
+   "item": "minecraft:redstone"
+  },
+  "C": {
+   "item": "orbitwright:precision_circuit"
+  },
+  "P": {
+   "item": "minecraft:paper"
+  }
+ },
+ "result": {
+  "id": "orbitwright:data_chip",
+  "count": 2
+ }
+}

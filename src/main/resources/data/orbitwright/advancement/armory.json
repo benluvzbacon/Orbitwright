@@ -1,0 +1,27 @@
+{
+ "parent": "orbitwright:mk_3",
+ "display": {
+  "icon": {
+   "id": "orbitwright:armor_bay"
+  },
+  "title": {
+   "translate": "advancements.orbitwright.armory.title"
+  },
+  "description": {
+   "translate": "advancements.orbitwright.armory.description"
+  },
+  "frame": "task"
+ },
+ "criteria": {
+  "done": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "orbitwright:armor_bay"
+     }
+    ]
+   }
+  }
+ }
+}

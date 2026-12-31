@@ -1,0 +1,11 @@
+{
+ "replace": false,
+ "values": [
+  "orbitwright:titanium_ore",
+  "orbitwright:deepslate_titanium_ore",
+  "orbitwright:palladium_ore",
+  "orbitwright:deepslate_palladium_ore",
+  "orbitwright:lunar_titanium_ore",
+  "orbitwright:titanium_block"
+ ]
+}

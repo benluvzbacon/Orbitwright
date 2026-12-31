@@ -1,0 +1,21 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "orbitwright:block/moon_dust"
+   },
+   {
+    "model": "orbitwright:block/moon_dust",
+    "y": 90
+   },
+   {
+    "model": "orbitwright:block/moon_dust",
+    "y": 180
+   },
+   {
+    "model": "orbitwright:block/moon_dust",
+    "y": 270
+   }
+  ]
+ }
+}

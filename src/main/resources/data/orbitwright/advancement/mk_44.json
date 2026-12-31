@@ -1,0 +1,27 @@
+{
+ "parent": "orbitwright:mk_42",
+ "display": {
+  "icon": {
+   "id": "orbitwright:mk_44_helmet"
+  },
+  "title": {
+   "translate": "advancements.orbitwright.mk_44.title"
+  },
+  "description": {
+   "translate": "advancements.orbitwright.mk_44.description"
+  },
+  "frame": "challenge"
+ },
+ "criteria": {
+  "done": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "orbitwright:mk_44_chestplate"
+     }
+    ]
+   }
+  }
+ }
+}

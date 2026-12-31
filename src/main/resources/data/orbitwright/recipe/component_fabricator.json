@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PGP",
+  "SCS",
+  "PHP"
+ ],
+ "key": {
+  "P": {
+   "item": "orbitwright:iron_plate"
+  },
+  "G": {
+   "item": "minecraft:glass"
+  },
+  "S": {
+   "item": "orbitwright:servo_motor"
+  },
+  "C": {
+   "item": "orbitwright:precision_circuit"
+  },
+  "H": {
+   "item": "orbitwright:hydraulic_piston"
+  }
+ },
+ "result": {
+  "id": "orbitwright:component_fabricator",
+  "count": 1
+ }
+}

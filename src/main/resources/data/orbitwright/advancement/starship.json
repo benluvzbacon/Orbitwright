@@ -1,0 +1,27 @@
+{
+ "parent": "orbitwright:mk_3",
+ "display": {
+  "icon": {
+   "id": "orbitwright:starship"
+  },
+  "title": {
+   "translate": "advancements.orbitwright.starship.title"
+  },
+  "description": {
+   "translate": "advancements.orbitwright.starship.description"
+  },
+  "frame": "goal"
+ },
+ "criteria": {
+  "done": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "orbitwright:starship"
+     }
+    ]
+   }
+  }
+ }
+}

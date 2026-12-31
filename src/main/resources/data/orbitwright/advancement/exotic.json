@@ -1,0 +1,27 @@
+{
+ "parent": "orbitwright:computer",
+ "display": {
+  "icon": {
+   "id": "orbitwright:exotic_core"
+  },
+  "title": {
+   "translate": "advancements.orbitwright.exotic.title"
+  },
+  "description": {
+   "translate": "advancements.orbitwright.exotic.description"
+  },
+  "frame": "goal"
+ },
+ "criteria": {
+  "done": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "orbitwright:exotic_core"
+     }
+    ]
+   }
+  }
+ }
+}

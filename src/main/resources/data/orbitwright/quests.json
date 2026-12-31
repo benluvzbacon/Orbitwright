@@ -1,0 +1,2086 @@
+{
+ "chapters": [
+  {
+   "id": "start",
+   "icon": "minecraft:iron_pickaxe",
+   "color": 8380554
+  },
+  {
+   "id": "scrap",
+   "icon": "orbitwright:forging_hammer",
+   "color": 16751178
+  },
+  {
+   "id": "power",
+   "icon": "orbitwright:flux_core_generator",
+   "color": 6281471
+  },
+  {
+   "id": "workshop",
+   "icon": "orbitwright:assembly_gantry",
+   "color": 16762976
+  },
+  {
+   "id": "pilot",
+   "icon": "orbitwright:flight_thruster",
+   "color": 9417983
+  },
+  {
+   "id": "suits",
+   "icon": "orbitwright:mk_3_helmet",
+   "color": 16743002
+  },
+  {
+   "id": "gallery",
+   "icon": "orbitwright:armor_bay",
+   "color": 12098815
+  },
+  {
+   "id": "space",
+   "icon": "orbitwright:starship",
+   "color": 15134463
+  }
+ ],
+ "quests": [
+  {
+   "id": "welcome",
+   "chapter": "start",
+   "icon": "orbitwright:quest_book",
+   "x": 0,
+   "y": 0,
+   "big": true,
+   "xp": 10,
+   "needs": [],
+   "tasks": [
+    {
+     "read": true
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:bread",
+     "count": 8
+    },
+    {
+     "item": "minecraft:torch",
+     "count": 16
+    }
+   ]
+  },
+  {
+   "id": "iron",
+   "chapter": "start",
+   "icon": "minecraft:iron_ingot",
+   "x": 1.4,
+   "y": 0,
+   "big": false,
+   "xp": 10,
+   "needs": [
+    "welcome"
+   ],
+   "tasks": [
+    {
+     "item": "minecraft:iron_pickaxe",
+     "count": 1
+    },
+    {
+     "item": "minecraft:iron_ingot",
+     "count": 16
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:iron_ingot",
+     "count": 6
+    },
+    {
+     "item": "minecraft:coal",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "id": "copper",
+   "chapter": "start",
+   "icon": "minecraft:copper_ingot",
+   "x": 2.6,
+   "y": -1.1,
+   "big": false,
+   "xp": 10,
+   "needs": [
+    "iron"
+   ],
+   "tasks": [
+    {
+     "item": "minecraft:copper_ingot",
+     "count": 16
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:copper_ingot",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "id": "redstone",
+   "chapter": "start",
+   "icon": "minecraft:redstone",
+   "x": 2.6,
+   "y": 0,
+   "big": false,
+   "xp": 10,
+   "needs": [
+    "iron"
+   ],
+   "tasks": [
+    {
+     "item": "minecraft:redstone",
+     "count": 16
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:redstone",
+     "count": 12
+    }
+   ]
+  },
+  {
+   "id": "gold",
+   "chapter": "start",
+   "icon": "minecraft:gold_ingot",
+   "x": 2.6,
+   "y": 1.1,
+   "big": false,
+   "xp": 10,
+   "needs": [
+    "iron"
+   ],
+   "tasks": [
+    {
+     "item": "minecraft:gold_ingot",
+     "count": 4
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:gold_ingot",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "id": "titanium",
+   "chapter": "start",
+   "icon": "orbitwright:titanium_ingot",
+   "x": 3.8,
+   "y": 1.6,
+   "big": false,
+   "xp": 20,
+   "needs": [
+    "iron"
+   ],
+   "tasks": [
+    {
+     "item": "orbitwright:titanium_ingot",
+     "count": 4,
+     "done": "titanium"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "orbitwright:titanium_ingot",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "id": "palladium",
+   "chapter": "start",
+   "icon": "orbitwright:palladium_ingot",
+   "x": 3.8,
+   "y": 2.7,
+   "big": false,
+   "xp": 30,
+   "needs": [
+    "iron"
+   ],
+   "tasks": [
+    {
+     "item": "orbitwright:palladium_ingot",
+     "count": 1,
+     "done": "root"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "orbitwright:palladium_ingot",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "plate",
+   "chapter": "start",
+   "icon": "orbitwright:iron_plate",
+   "x": 3.8,
+   "y": -1.6,
+   "big": false,
+   "xp": 10,
+   "needs": [
+    "copper"
+   ],
+   "tasks": [
+    {
+     "item": "orbitwright:iron_plate",
+     "count": 8
+    }
+   ],
+   "rewards": [
+    {
+     "item": "orbitwright:iron_plate",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "id": "servo",
+   "chapter": "start",
+   "icon": "orbitwright:servo_motor",
+   "x": 5,
+   "y": -1.6,
+   "big": false,
+   "xp": 15,
+   "needs": [
+    "plate",
+    "copper",
+    "redstone"
+   ],
+   "tasks": [
+    {
+     "item": "orbitwright:servo_motor",
+     "count": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "orbitwright:servo_motor",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "circuit",
+   "chapter": "start",
+   "icon": "orbitwright:precision_circuit",
+   "x": 5,
+   "y": -0.4,
+   "big": false,
+   "xp": 15,
+   "needs": [
+    "copper",
+    "redstone",
+    "gold"
+   ],
+   "tasks": [
+    {
+     "item": "orbitwright:precision_circuit",
+     "count": 4
+    }
+   ],
+   "rewards": [
+    {
+     "item": "orbitwright:precision_circuit",
+     "count": 2
+    },
+    {
+     "item": "minecraft:amethyst_shard",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "id": "flux",
+   "chapter": "start",
+   "icon": "orbitwright:mini_flux_core",
+   "x": 6.4,
+   "y": 0.6,
+   "big": true,
+   "xp": 50,
+   "needs": [
+    "circuit",
+    "palladium"
+   ],
+   "tasks": [
+    {
+     "item": "orbitwright:mini_flux_core",
+     "count": 1,
+     "done": "root"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:redstone",
+     "count": 16
+    },
+    {
+     "item": "minecraft:copper_ingot",
+     "count": 16
+    }
+   ]
+  },
+  {
+   "id": "cell",
+   "chapter": "start",
+   "icon": "orbitwright:power_cell",
+   "x": 6.4,
+   "y": -1.3,
+   "big": false,
+   "xp": 15,
+   "needs": [
+    "circuit"
+   ],
+   "tasks": [
+    {
+     "item": "orbitwright:power_cell",
+     "count": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:redstone_block",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "hammer",
+   "chapter": "scrap",
+   "icon": "orbitwright:forging_hammer",
+   "x": 0,
+   "y": 0,
+   "big": true,
+   "xp": 10,
+   "needs": [
+    "iron"
+   ],
+   "tasks": [
+    {
+     "item": "orbitwright:forging_hammer",
+     "count": 1,
+     "done": "mk_1"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:iron_ingot",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "id": "scrap",
+   "chapter": "scrap",
+   "icon": "orbitwright:scrap_metal",
+   "x": 1.4,
+   "y": -0.8,
+   "big": false,
+   "xp": 10,
+   "needs": [
+    "hammer"
+   ],
+   "tasks": [
+    {
+     "item": "orbitwright:scrap_metal",
+     "count": 24,
+     "done": "mk_1"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "orbitwright:scrap_metal",
+     "count": 12
+    },
+    {
+     "item": "minecraft:leather",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "forge",
+   "chapter": "scrap",
+   "icon": "orbitwright:forge_anvil",
+   "x": 1.4,
+   "y": 0.8,
+   "big": false,
+   "xp": 15,
+   "needs": [
+    "hammer"
+   ],
+   "tasks": [
+    {
+     "fact": "forge_lit"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:coal",
+     "count": 16
+    }
+   ]
+  },
+  {
+   "id": "part",
+   "chapter": "scrap",
+   "icon": "orbitwright:mk_1_helmet",
+   "x": 2.9,
+   "y": 0,
+   "big": false,
+   "xp": 25,
+   "needs": [
+    "scrap",
+    "forge",
+    "flux"
+   ],
+   "tasks": [
+    {
+     "fact": "forge_part"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "orbitwright:scrap_metal",
+     "count": 8
+    },
+    {
+     "item": "minecraft:piston",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "mk_1",
+   "chapter": "scrap",
+   "icon": "orbitwright:mk_1_chestplate",
+   "x": 4.3,
+   "y": 0,
+   "big": true,
+   "xp": 100,
+   "needs": [
+    "part"
+   ],
+   "tasks": [
+    {
+     "item": "orbitwright:mk_1_chestplate",
+     "count": 1,
+     "done": "mk_1"
+    },
+    {
+     "fact": "forge_all"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:cooked_beef",
+     "count": 16
+    },
+    {
+     "item": "orbitwright:data_chip",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "wear_1",
+   "chapter": "scrap",
+   "icon": "orbitwright:mk_1_right_arm",
+   "x": 5.7,
+   "y": -0.8,
+   "big": false,
+   "xp": 20,
+   "needs": [
+    "mk_1"
+   ],
+   "tasks": [
+    {
+     "fact": "wear_mk_1"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:iron_ingot",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "id": "flame",
+   "chapter": "scrap",
+   "icon": "minecraft:flint_and_steel",
+   "x": 5.7,
+   "y": 0.8,
+   "big": false,
+   "xp": 20,
+   "needs": [
+    "mk_1"
+   ],
+   "tasks": [
+    {
+     "fact": "special_flamethrower"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:coal",
+     "count": 16
+    }
+   ]
+  },
+  {
+   "id": "hop",
+   "chapter": "scrap",
+   "icon": "minecraft:feather",
+   "x": 7.1,
+   "y": 0,
+   "big": false,
+   "xp": 30,
+   "needs": [
+    "wear_1"
+   ],
+   "tasks": [
+    {
+     "fact": "fly"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:golden_apple",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "generator",
+   "chapter": "power",
+   "icon": "orbitwright:flux_core_generator",
+   "x": 0,
+   "y": 0,
+   "big": true,
+   "xp": 25,
+   "needs": [
+    "flux"
+   ],
+   "tasks": [
+    {
+     "item": "orbitwright:flux_core_generator",
+     "count": 1,
+     "done": "power"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "orbitwright:power_cable",
+     "count": 12
+    }
+   ]
+  },
+  {
+   "id": "power_on",
+   "chapter": "power",
+   "icon": "orbitwright:mini_flux_core",
+   "x": 1.4,
+   "y": 0,
+   "big": false,
+   "xp": 20,
+   "needs": [
+    "generator"
+   ],
+   "tasks": [
+    {
+     "fact": "power_on"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:redstone",
+     "count": 16
+    }
+   ]
+  },
+  {
+   "id": "cable",
+   "chapter": "power",
+   "icon": "orbitwright:power_cable",
+   "x": 2.8,
+   "y": 0,
+   "big": false,
+   "xp": 10,
+   "needs": [
+    "power_on"
+   ],
+   "tasks": [
+    {
+     "item": "orbitwright:power_cable",
+     "count": 12
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:copper_ingot",
+     "count": 12
+    }
+   ]
+  },
+  {
+   "id": "storage",
+   "chapter": "power",
+   "icon": "orbitwright:energy_storage",
+   "x": 4.2,
+   "y": -1.6,
+   "big": false,
+   "xp": 20,
+   "needs": [
+    "cable"
+   ],
+   "tasks": [
+    {
+     "item": "orbitwright:energy_storage",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "item": "orbitwright:power_cell",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "fabricator",
+   "chapter": "power",
+   "icon": "orbitwright:component_fabricator",
+   "x": 4.2,
+   "y": 0,
+   "big": false,
+   "xp": 30,
+   "needs": [
+    "cable",
+    "servo",
+    "circuit"
+   ],
+   "tasks": [
+    {
+     "item": "orbitwright:component_fabricator",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "item": "orbitwright:titanium_ingot",
+     "count": 6
+    },
+    {
+     "item": "minecraft:amethyst_shard",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "id": "print",
+   "chapter": "power",
+   "icon": "orbitwright:precision_circuit",
+   "x": 5.6,
+   "y": 0,
+   "big": false,
+   "xp": 20,
+   "needs": [
+    "fabricator"
+   ],
+   "tasks": [
+    {
+     "fact": "print"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:gold_ingot",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "id": "palladium_core",
+   "chapter": "power",
+   "icon": "orbitwright:palladium_core",
+   "x": 2.8,
+   "y": 1.6,
+   "big": false,
+   "xp": 30,
+   "needs": [
+    "power_on"
+   ],
+   "tasks": [
+    {
+     "item": "orbitwright:palladium_core",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "item": "orbitwright:titanium_plate",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "id": "flux_core",
+   "chapter": "power",
+   "icon": "orbitwright:flux_core",
+   "x": 7,
+   "y": 0,
+   "big": true,
+   "xp": 50,
+   "needs": [
+    "print",
+    "palladium_core"
+   ],
+   "tasks": [
+    {
+     "item": "orbitwright:flux_core",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:amethyst_shard",
+     "count": 8
+    },
+    {
+     "item": "minecraft:blaze_powder",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "charging",
+   "chapter": "power",
+   "icon": "orbitwright:charging_station",
+   "x": 4.2,
+   "y": 1.6,
+   "big": false,
+   "xp": 20,
+   "needs": [
+    "cable"
+   ],
+   "tasks": [
+    {
+     "item": "orbitwright:charging_station",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:copper_ingot",
+     "count": 16
+    }
+   ]
+  },
+  {
+   "id": "table",
+   "chapter": "power",
+   "icon": "orbitwright:assembly_table",
+   "x": 5.6,
+   "y": 1.6,
+   "big": false,
+   "xp": 20,
+   "needs": [
+    "cable"
+   ],
+   "tasks": [
+    {
+     "item": "orbitwright:assembly_table",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "item": "orbitwright:iron_plate",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "id": "upgrade",
+   "chapter": "power",
+   "icon": "orbitwright:reactor_upgrade",
+   "x": 7,
+   "y": 1.6,
+   "big": false,
+   "xp": 60,
+   "needs": [
+    "table",
+    "flux_core"
+   ],
+   "tasks": [
+    {
+     "fact": "upgrade"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:experience_bottle",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "id": "gantry",
+   "chapter": "workshop",
+   "icon": "orbitwright:assembly_gantry",
+   "x": 0,
+   "y": 0,
+   "big": true,
+   "xp": 40,
+   "needs": [
+    "cable",
+    "cell",
+    "servo"
+   ],
+   "tasks": [
+    {
+     "item": "orbitwright:assembly_gantry",
+     "count": 1,
+     "done": "gantry"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "orbitwright:iron_plate",
+     "count": 12
+    }
+   ]
+  },
+  {
+   "id": "gantry_power",
+   "chapter": "workshop",
+   "icon": "orbitwright:power_cable",
+   "x": 1.4,
+   "y": -0.9,
+   "big": false,
+   "xp": 20,
+   "needs": [
+    "gantry"
+   ],
+   "tasks": [
+    {
+     "fact": "gantry_power"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:redstone_block",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "computer",
+   "chapter": "workshop",
+   "icon": "orbitwright:research_computer",
+   "x": 1.4,
+   "y": 0.9,
+   "big": false,
+   "xp": 30,
+   "needs": [
+    "gantry"
+   ],
+   "tasks": [
+    {
+     "item": "orbitwright:research_computer",
+     "count": 1,
+     "done": "computer"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:paper",
+     "count": 8
+    },
+    {
+     "item": "minecraft:lapis_lazuli",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "id": "chips",
+   "chapter": "workshop",
+   "icon": "orbitwright:data_chip",
+   "x": 2.8,
+   "y": 0.9,
+   "big": false,
+   "xp": 20,
+   "needs": [
+    "computer"
+   ],
+   "tasks": [
+    {
+     "item": "orbitwright:data_chip",
+     "count": 4
+    }
+   ],
+   "rewards": [
+    {
+     "item": "orbitwright:data_chip",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "research_2",
+   "chapter": "workshop",
+   "icon": "orbitwright:mk_2_helmet",
+   "x": 4.2,
+   "y": 0.9,
+   "big": false,
+   "xp": 30,
+   "needs": [
+    "chips"
+   ],
+   "tasks": [
+    {
+     "fact": "research_mk_2"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "orbitwright:titanium_ingot",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "id": "parts",
+   "chapter": "workshop",
+   "icon": "orbitwright:pulsar_emitter",
+   "x": 4.2,
+   "y": -0.9,
+   "big": false,
+   "xp": 40,
+   "needs": [
+    "gantry_power",
+    "print"
+   ],
+   "tasks": [
+    {
+     "item": "orbitwright:hud_visor",
+     "count": 1,
+     "done": "mk_2"
+    },
+    {
+     "item": "orbitwright:pulsar_emitter",
+     "count": 2,
+     "done": "mk_2"
+    },
+    {
+     "item": "orbitwright:flight_thruster",
+     "count": 2,
+     "done": "mk_2"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:blaze_powder",
+     "count": 4
+    },
+    {
+     "item": "minecraft:amethyst_shard",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "id": "mk_2",
+   "chapter": "workshop",
+   "icon": "orbitwright:mk_2_chestplate",
+   "x": 5.8,
+   "y": 0,
+   "big": true,
+   "xp": 100,
+   "needs": [
+    "research_2",
+    "parts",
+    "palladium_core"
+   ],
+   "tasks": [
+    {
+     "item": "orbitwright:mk_2_chestplate",
+     "count": 1,
+     "done": "mk_2"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "orbitwright:titanium_ingot",
+     "count": 8
+    },
+    {
+     "item": "minecraft:cooked_beef",
+     "count": 16
+    }
+   ]
+  },
+  {
+   "id": "alloy",
+   "chapter": "workshop",
+   "icon": "orbitwright:gold_titanium_ingot",
+   "x": 7.2,
+   "y": -0.9,
+   "big": false,
+   "xp": 30,
+   "needs": [
+    "mk_2"
+   ],
+   "tasks": [
+    {
+     "item": "orbitwright:gold_titanium_ingot",
+     "count": 16
+    }
+   ],
+   "rewards": [
+    {
+     "item": "orbitwright:gold_titanium_ingot",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "id": "research_3",
+   "chapter": "workshop",
+   "icon": "orbitwright:mk_3_helmet",
+   "x": 7.2,
+   "y": 0.9,
+   "big": false,
+   "xp": 40,
+   "needs": [
+    "mk_2"
+   ],
+   "tasks": [
+    {
+     "fact": "research_mk_3"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "orbitwright:data_chip",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "id": "mk_3",
+   "chapter": "workshop",
+   "icon": "orbitwright:mk_3_chestplate",
+   "x": 8.8,
+   "y": 0,
+   "big": true,
+   "xp": 200,
+   "needs": [
+    "alloy",
+    "research_3",
+    "flux_core"
+   ],
+   "tasks": [
+    {
+     "item": "orbitwright:mk_3_chestplate",
+     "count": 1,
+     "done": "mk_3"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:diamond",
+     "count": 3
+    },
+    {
+     "item": "orbitwright:data_chip",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "id": "take_off",
+   "chapter": "pilot",
+   "icon": "minecraft:feather",
+   "x": 0,
+   "y": 0,
+   "big": true,
+   "xp": 15,
+   "needs": [
+    "wear_1"
+   ],
+   "tasks": [
+    {
+     "fact": "fly"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:bread",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "id": "boost",
+   "chapter": "pilot",
+   "icon": "orbitwright:flight_thruster",
+   "x": 1.5,
+   "y": -1,
+   "big": false,
+   "xp": 20,
+   "needs": [
+    "take_off"
+   ],
+   "tasks": [
+    {
+     "fact": "boost"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:cooked_beef",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "id": "hover",
+   "chapter": "pilot",
+   "icon": "minecraft:slime_ball",
+   "x": 1.5,
+   "y": 1,
+   "big": false,
+   "xp": 20,
+   "needs": [
+    "take_off"
+   ],
+   "tasks": [
+    {
+     "fact": "hover"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:arrow",
+     "count": 16
+    }
+   ]
+  },
+  {
+   "id": "pulsar",
+   "chapter": "pilot",
+   "icon": "orbitwright:pulsar_emitter",
+   "x": 3,
+   "y": -1,
+   "big": false,
+   "xp": 20,
+   "needs": [
+    "boost"
+   ],
+   "tasks": [
+    {
+     "fact": "pulsar"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:gunpowder",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "id": "target",
+   "chapter": "pilot",
+   "icon": "minecraft:spyglass",
+   "x": 3,
+   "y": 1,
+   "big": false,
+   "xp": 20,
+   "needs": [
+    "hover"
+   ],
+   "tasks": [
+    {
+     "fact": "target"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:ender_pearl",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "corebeam",
+   "chapter": "pilot",
+   "icon": "orbitwright:flux_core",
+   "x": 4.5,
+   "y": -1,
+   "big": false,
+   "xp": 30,
+   "needs": [
+    "pulsar"
+   ],
+   "tasks": [
+    {
+     "fact": "corebeam"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "orbitwright:power_cell",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "id": "special",
+   "chapter": "pilot",
+   "icon": "minecraft:tnt",
+   "x": 4.5,
+   "y": 1,
+   "big": false,
+   "xp": 30,
+   "needs": [
+    "target"
+   ],
+   "tasks": [
+    {
+     "fact": "special"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:tnt",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "id": "faceplate",
+   "chapter": "pilot",
+   "icon": "orbitwright:hud_visor",
+   "x": 6,
+   "y": -1,
+   "big": false,
+   "xp": 10,
+   "needs": [
+    "corebeam"
+   ],
+   "tasks": [
+    {
+     "fact": "faceplate"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:cookie",
+     "count": 16
+    }
+   ]
+  },
+  {
+   "id": "bay_key",
+   "chapter": "pilot",
+   "icon": "orbitwright:charging_station",
+   "x": 6,
+   "y": 1,
+   "big": false,
+   "xp": 10,
+   "needs": [
+    "special"
+   ],
+   "tasks": [
+    {
+     "fact": "suit_bay"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:experience_bottle",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "id": "mk_4",
+   "chapter": "suits",
+   "icon": "orbitwright:mk_4_chestplate",
+   "x": 0,
+   "y": 0,
+   "big": true,
+   "xp": 100,
+   "needs": [
+    "mk_3"
+   ],
+   "tasks": [
+    {
+     "item": "orbitwright:mk_4_chestplate",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:diamond",
+     "count": 2
+    },
+    {
+     "item": "orbitwright:data_chip",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "id": "mk_5",
+   "chapter": "suits",
+   "icon": "orbitwright:mk_5_case",
+   "x": 1.5,
+   "y": -1.3,
+   "big": false,
+   "xp": 100,
+   "needs": [
+    "mk_4"
+   ],
+   "tasks": [
+    {
+     "item": "orbitwright:mk_5_case",
+     "count": 1,
+     "done": "mk_5"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:leather",
+     "count": 8
+    },
+    {
+     "item": "orbitwright:data_chip",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "id": "quantum",
+   "chapter": "suits",
+   "icon": "orbitwright:quantum_processor",
+   "x": 1.5,
+   "y": 1.3,
+   "big": false,
+   "xp": 50,
+   "needs": [
+    "mk_4"
+   ],
+   "tasks": [
+    {
+     "item": "orbitwright:quantum_processor",
+     "count": 2
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:ender_pearl",
+     "count": 4
+    },
+    {
+     "item": "minecraft:amethyst_shard",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "id": "mk_42",
+   "chapter": "suits",
+   "icon": "orbitwright:mk_42_chestplate",
+   "x": 3,
+   "y": 0,
+   "big": true,
+   "xp": 150,
+   "needs": [
+    "mk_4",
+    "quantum"
+   ],
+   "tasks": [
+    {
+     "item": "orbitwright:mk_42_chestplate",
+     "count": 1,
+     "done": "mk_42"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:diamond",
+     "count": 4
+    },
+    {
+     "item": "orbitwright:data_chip",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "id": "recall",
+   "chapter": "suits",
+   "icon": "orbitwright:mk_42_right_arm",
+   "x": 3,
+   "y": -1.5,
+   "big": false,
+   "xp": 40,
+   "needs": [
+    "mk_42"
+   ],
+   "tasks": [
+    {
+     "fact": "recall"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:ender_pearl",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "id": "mk_43",
+   "chapter": "suits",
+   "icon": "orbitwright:mk_43_chestplate",
+   "x": 4.5,
+   "y": 0,
+   "big": false,
+   "xp": 150,
+   "needs": [
+    "mk_42"
+   ],
+   "tasks": [
+    {
+     "item": "orbitwright:mk_43_chestplate",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:diamond",
+     "count": 4
+    },
+    {
+     "item": "orbitwright:data_chip",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "id": "mk_44",
+   "chapter": "suits",
+   "icon": "orbitwright:mk_44_chestplate",
+   "x": 6,
+   "y": -1.3,
+   "big": true,
+   "xp": 300,
+   "needs": [
+    "mk_43"
+   ],
+   "tasks": [
+    {
+     "item": "orbitwright:mk_44_chestplate",
+     "count": 1,
+     "done": "mk_44"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:netherite_scrap",
+     "count": 2
+    },
+    {
+     "item": "orbitwright:data_chip",
+     "count": 10
+    }
+   ]
+  },
+  {
+   "id": "exotic",
+   "chapter": "suits",
+   "icon": "orbitwright:exotic_core",
+   "x": 4.5,
+   "y": 1.6,
+   "big": false,
+   "xp": 200,
+   "needs": [
+    "mk_43"
+   ],
+   "tasks": [
+    {
+     "item": "orbitwright:exotic_core",
+     "count": 1,
+     "done": "exotic"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:amethyst_shard",
+     "count": 16
+    }
+   ]
+  },
+  {
+   "id": "nanites",
+   "chapter": "suits",
+   "icon": "orbitwright:nanites",
+   "x": 6,
+   "y": 1.6,
+   "big": false,
+   "xp": 100,
+   "needs": [
+    "exotic"
+   ],
+   "tasks": [
+    {
+     "item": "orbitwright:nanites",
+     "count": 32,
+     "done": "nanotech"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "orbitwright:nanites",
+     "count": 16
+    }
+   ]
+  },
+  {
+   "id": "mk_50",
+   "chapter": "suits",
+   "icon": "orbitwright:mk_50_chestplate",
+   "x": 7.5,
+   "y": 0.8,
+   "big": true,
+   "xp": 400,
+   "needs": [
+    "nanites"
+   ],
+   "tasks": [
+    {
+     "item": "orbitwright:mk_50_chestplate",
+     "count": 1,
+     "done": "nanotech"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:diamond",
+     "count": 8
+    },
+    {
+     "item": "orbitwright:data_chip",
+     "count": 16
+    }
+   ]
+  },
+  {
+   "id": "mk_85",
+   "chapter": "suits",
+   "icon": "orbitwright:mk_85_chestplate",
+   "x": 9.2,
+   "y": 0.8,
+   "big": true,
+   "xp": 1000,
+   "needs": [
+    "mk_50"
+   ],
+   "tasks": [
+    {
+     "item": "orbitwright:mk_85_chestplate",
+     "count": 1,
+     "done": "mk_85"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:netherite_ingot",
+     "count": 2
+    },
+    {
+     "item": "minecraft:enchanted_golden_apple",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "bay",
+   "chapter": "gallery",
+   "icon": "orbitwright:armor_bay",
+   "x": 0,
+   "y": 0,
+   "big": true,
+   "xp": 40,
+   "needs": [
+    "charging",
+    "titanium"
+   ],
+   "tasks": [
+    {
+     "item": "orbitwright:armor_bay",
+     "count": 1,
+     "done": "armory"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "orbitwright:titanium_plate",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "id": "bay_store",
+   "chapter": "gallery",
+   "icon": "orbitwright:mk_2_helmet",
+   "x": 1.5,
+   "y": 0,
+   "big": false,
+   "xp": 30,
+   "needs": [
+    "bay"
+   ],
+   "tasks": [
+    {
+     "fact": "bay_store"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "orbitwright:power_cell",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "id": "earpiece",
+   "chapter": "gallery",
+   "icon": "orbitwright:jim_earpiece",
+   "x": 3,
+   "y": 0,
+   "big": false,
+   "xp": 40,
+   "needs": [
+    "bay_store"
+   ],
+   "tasks": [
+    {
+     "item": "orbitwright:jim_earpiece",
+     "count": 1,
+     "done": "jim"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:amethyst_shard",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "id": "jim_call",
+   "chapter": "gallery",
+   "icon": "orbitwright:mk_3_right_arm",
+   "x": 4.5,
+   "y": -0.9,
+   "big": true,
+   "xp": 60,
+   "needs": [
+    "earpiece"
+   ],
+   "tasks": [
+    {
+     "fact": "jim_call"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:golden_carrot",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "id": "jim_return",
+   "chapter": "gallery",
+   "icon": "orbitwright:jim_earpiece",
+   "x": 4.5,
+   "y": 0.9,
+   "big": false,
+   "xp": 20,
+   "needs": [
+    "earpiece"
+   ],
+   "tasks": [
+    {
+     "fact": "jim_return"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:cookie",
+     "count": 16
+    }
+   ]
+  },
+  {
+   "id": "step_out",
+   "chapter": "gallery",
+   "icon": "orbitwright:mk_3_left_leg",
+   "x": 3,
+   "y": 1.6,
+   "big": false,
+   "xp": 30,
+   "needs": [
+    "bay_store"
+   ],
+   "tasks": [
+    {
+     "fact": "step_out"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:iron_ingot",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "id": "uplink",
+   "chapter": "gallery",
+   "icon": "orbitwright:orbital_uplink",
+   "x": 6,
+   "y": 0,
+   "big": false,
+   "xp": 200,
+   "needs": [
+    "jim_call",
+    "mk_44"
+   ],
+   "tasks": [
+    {
+     "item": "orbitwright:orbital_uplink",
+     "count": 1,
+     "done": "orbital"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:experience_bottle",
+     "count": 16
+    }
+   ]
+  },
+  {
+   "id": "drop",
+   "chapter": "gallery",
+   "icon": "orbitwright:mk_44_helmet",
+   "x": 7.5,
+   "y": 0,
+   "big": true,
+   "xp": 100,
+   "needs": [
+    "uplink"
+   ],
+   "tasks": [
+    {
+     "fact": "orbital_drop"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:golden_apple",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "id": "orbit",
+   "chapter": "space",
+   "icon": "orbitwright:mk_3_helmet",
+   "x": 0,
+   "y": 0,
+   "big": true,
+   "xp": 150,
+   "needs": [
+    "mk_3"
+   ],
+   "tasks": [
+    {
+     "item": "orbitwright:mk_3_chestplate",
+     "count": 1,
+     "done": "mk_3"
+    },
+    {
+     "fact": "space"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:experience_bottle",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "id": "ship",
+   "chapter": "space",
+   "icon": "orbitwright:starship",
+   "x": 1.6,
+   "y": -1.2,
+   "big": true,
+   "xp": 100,
+   "needs": [
+    "orbit"
+   ],
+   "tasks": [
+    {
+     "item": "orbitwright:starship",
+     "count": 1,
+     "done": "starship"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:golden_carrot",
+     "count": 16
+    }
+   ]
+  },
+  {
+   "id": "ship_fly",
+   "chapter": "space",
+   "icon": "minecraft:phantom_membrane",
+   "x": 3.2,
+   "y": -2,
+   "big": false,
+   "xp": 40,
+   "needs": [
+    "ship"
+   ],
+   "tasks": [
+    {
+     "fact": "ship_fly"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:cooked_beef",
+     "count": 16
+    }
+   ]
+  },
+  {
+   "id": "ship_fire",
+   "chapter": "space",
+   "icon": "orbitwright:pulsar_upgrade",
+   "x": 4.8,
+   "y": -2,
+   "big": false,
+   "xp": 40,
+   "needs": [
+    "ship_fly"
+   ],
+   "tasks": [
+    {
+     "fact": "ship_fire"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:gunpowder",
+     "count": 16
+    }
+   ]
+  },
+  {
+   "id": "moon",
+   "chapter": "space",
+   "icon": "orbitwright:moon_dust",
+   "x": 3.2,
+   "y": 0,
+   "big": true,
+   "xp": 300,
+   "needs": [
+    "orbit"
+   ],
+   "tasks": [
+    {
+     "fact": "moon"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:diamond",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "id": "helium",
+   "chapter": "space",
+   "icon": "orbitwright:helium_3",
+   "x": 4.8,
+   "y": 0,
+   "big": false,
+   "xp": 100,
+   "needs": [
+    "moon"
+   ],
+   "tasks": [
+    {
+     "item": "orbitwright:helium_3",
+     "count": 12,
+     "done": "fusion"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "orbitwright:titanium_ingot",
+     "count": 16
+    }
+   ]
+  },
+  {
+   "id": "air",
+   "chapter": "space",
+   "icon": "orbitwright:life_support_unit",
+   "x": 4.8,
+   "y": 1.5,
+   "big": false,
+   "xp": 60,
+   "needs": [
+    "moon"
+   ],
+   "tasks": [
+    {
+     "fact": "breathe"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:oak_sapling",
+     "count": 4
+    },
+    {
+     "item": "minecraft:bread",
+     "count": 16
+    }
+   ]
+  },
+  {
+   "id": "landing",
+   "chapter": "space",
+   "icon": "orbitwright:gold_foil",
+   "x": 3.2,
+   "y": 1.5,
+   "big": false,
+   "xp": 60,
+   "needs": [
+    "moon"
+   ],
+   "tasks": [
+    {
+     "fact": "site_landing"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:gold_ingot",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "id": "station",
+   "chapter": "space",
+   "icon": "orbitwright:habitat_panel",
+   "x": 3.2,
+   "y": 2.9,
+   "big": false,
+   "xp": 80,
+   "needs": [
+    "landing"
+   ],
+   "tasks": [
+    {
+     "fact": "site_station"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "orbitwright:data_chip",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "id": "foundry",
+   "chapter": "space",
+   "icon": "orbitwright:habitat_lamp",
+   "x": 4.8,
+   "y": 2.9,
+   "big": false,
+   "xp": 120,
+   "needs": [
+    "station"
+   ],
+   "tasks": [
+    {
+     "fact": "site_foundry"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "orbitwright:quantum_processor",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "fusion",
+   "chapter": "space",
+   "icon": "orbitwright:fusion_core",
+   "x": 6.6,
+   "y": 0,
+   "big": true,
+   "xp": 500,
+   "needs": [
+    "helium",
+    "exotic"
+   ],
+   "tasks": [
+    {
+     "item": "orbitwright:fusion_core",
+     "count": 1,
+     "done": "fusion"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:nether_star",
+     "count": 1
+    }
+   ]
+  }
+ ]
+}

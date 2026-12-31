@@ -1,0 +1,35 @@
+{
+ "type": "orbitwright:fabricating",
+ "ingredients": [
+  {
+   "ingredient": {
+    "item": "orbitwright:gold_titanium_plate"
+   },
+   "count": 8
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:hydraulic_piston"
+   },
+   "count": 2
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:netherite_scrap"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:precision_circuit"
+   },
+   "count": 2
+  }
+ ],
+ "result": {
+  "id": "orbitwright:plating_upgrade",
+  "count": 1
+ },
+ "energy": 40000,
+ "time": 240
+}

@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PLP",
+  "GCG",
+  "PSP"
+ ],
+ "key": {
+  "P": {
+   "item": "orbitwright:titanium_plate"
+  },
+  "L": {
+   "item": "orbitwright:power_cell"
+  },
+  "G": {
+   "item": "minecraft:glass"
+  },
+  "C": {
+   "item": "orbitwright:charging_station"
+  },
+  "S": {
+   "item": "orbitwright:servo_motor"
+  }
+ },
+ "result": {
+  "id": "orbitwright:armor_bay",
+  "count": 1
+ }
+}

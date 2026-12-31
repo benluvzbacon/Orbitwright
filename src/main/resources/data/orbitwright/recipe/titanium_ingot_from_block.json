@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "orbitwright:titanium_block"
+  }
+ ],
+ "result": {
+  "id": "orbitwright:titanium_ingot",
+  "count": 9
+ }
+}

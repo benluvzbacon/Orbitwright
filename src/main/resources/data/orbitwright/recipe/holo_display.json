@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " A ",
+  "CGC",
+  "PPP"
+ ],
+ "key": {
+  "A": {
+   "item": "minecraft:amethyst_shard"
+  },
+  "C": {
+   "item": "orbitwright:precision_circuit"
+  },
+  "G": {
+   "item": "minecraft:glass"
+  },
+  "P": {
+   "item": "orbitwright:iron_plate"
+  }
+ },
+ "result": {
+  "id": "orbitwright:holo_display",
+  "count": 1
+ }
+}

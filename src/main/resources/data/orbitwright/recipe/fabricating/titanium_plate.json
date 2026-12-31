@@ -1,0 +1,17 @@
+{
+ "type": "orbitwright:fabricating",
+ "ingredients": [
+  {
+   "ingredient": {
+    "item": "orbitwright:titanium_ingot"
+   },
+   "count": 2
+  }
+ ],
+ "result": {
+  "id": "orbitwright:titanium_plate",
+  "count": 3
+ },
+ "energy": 1200,
+ "time": 50
+}

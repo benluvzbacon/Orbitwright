@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "T",
+  "T"
+ ],
+ "key": {
+  "T": {
+   "item": "orbitwright:gold_titanium_ingot"
+  }
+ },
+ "result": {
+  "id": "orbitwright:gold_titanium_plate",
+  "count": 2
+ }
+}

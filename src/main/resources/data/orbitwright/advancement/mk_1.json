@@ -1,0 +1,23 @@
+{
+ "parent": "orbitwright:root",
+ "display": {
+  "icon": {
+   "id": "orbitwright:mk_1_helmet"
+  },
+  "title": {
+   "translate": "advancements.orbitwright.mk_1.title"
+  },
+  "description": {
+   "translate": "advancements.orbitwright.mk_1.description"
+  },
+  "frame": "challenge"
+ },
+ "rewards": {
+  "experience": 100
+ },
+ "criteria": {
+  "forged": {
+   "trigger": "minecraft:impossible"
+  }
+ }
+}

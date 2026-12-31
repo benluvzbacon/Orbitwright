@@ -1,0 +1,30 @@
+{
+ "variants": {
+  "facing=up": {
+   "model": "orbitwright:block/helium_crystal"
+  },
+  "facing=down": {
+   "model": "orbitwright:block/helium_crystal",
+   "x": 180
+  },
+  "facing=north": {
+   "model": "orbitwright:block/helium_crystal",
+   "x": 90
+  },
+  "facing=south": {
+   "model": "orbitwright:block/helium_crystal",
+   "x": 90,
+   "y": 180
+  },
+  "facing=east": {
+   "model": "orbitwright:block/helium_crystal",
+   "x": 90,
+   "y": 90
+  },
+  "facing=west": {
+   "model": "orbitwright:block/helium_crystal",
+   "x": 90,
+   "y": 270
+  }
+ }
+}

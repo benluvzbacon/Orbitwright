@@ -1,0 +1,122 @@
+{
+ "type": "orbitwright:gantry_assembly",
+ "suit": "mk_4",
+ "helmet": [
+  {
+   "ingredient": {
+    "item": "orbitwright:gold_titanium_plate"
+   },
+   "count": 6
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:hud_visor"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:precision_circuit"
+   },
+   "count": 4
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:red_dye"
+   },
+   "count": 1
+  }
+ ],
+ "chest": [
+  {
+   "ingredient": {
+    "item": "orbitwright:gold_titanium_plate"
+   },
+   "count": 13
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:flux_core"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:power_cell"
+   },
+   "count": 4
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:precision_circuit"
+   },
+   "count": 6
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:red_dye"
+   },
+   "count": 3
+  }
+ ],
+ "arms": [
+  {
+   "ingredient": {
+    "item": "orbitwright:gold_titanium_plate"
+   },
+   "count": 10
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:pulsar_emitter"
+   },
+   "count": 3
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:servo_motor"
+   },
+   "count": 6
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:diamond"
+   },
+   "count": 4
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:red_dye"
+   },
+   "count": 2
+  }
+ ],
+ "legs": [
+  {
+   "ingredient": {
+    "item": "orbitwright:gold_titanium_plate"
+   },
+   "count": 12
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:flight_thruster"
+   },
+   "count": 3
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:servo_motor"
+   },
+   "count": 6
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:red_dye"
+   },
+   "count": 2
+  }
+ ],
+ "energy": 420000,
+ "time": 1300
+}

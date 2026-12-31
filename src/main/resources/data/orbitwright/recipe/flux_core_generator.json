@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PGP",
+  "CMC",
+  "PBP"
+ ],
+ "key": {
+  "P": {
+   "item": "orbitwright:iron_plate"
+  },
+  "G": {
+   "item": "minecraft:glass"
+  },
+  "C": {
+   "item": "orbitwright:precision_circuit"
+  },
+  "M": {
+   "item": "orbitwright:mini_flux_core"
+  },
+  "B": {
+   "item": "minecraft:iron_block"
+  }
+ },
+ "result": {
+  "id": "orbitwright:flux_core_generator",
+  "count": 1
+ }
+}

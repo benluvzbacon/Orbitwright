@@ -1,0 +1,27 @@
+{
+ "parent": "orbitwright:root",
+ "display": {
+  "icon": {
+   "id": "orbitwright:flux_core_generator"
+  },
+  "title": {
+   "translate": "advancements.orbitwright.power.title"
+  },
+  "description": {
+   "translate": "advancements.orbitwright.power.description"
+  },
+  "frame": "task"
+ },
+ "criteria": {
+  "done": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "orbitwright:flux_core_generator"
+     }
+    ]
+   }
+  }
+ }
+}

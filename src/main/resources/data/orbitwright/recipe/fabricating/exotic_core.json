@@ -1,0 +1,41 @@
+{
+ "type": "orbitwright:fabricating",
+ "ingredients": [
+  {
+   "ingredient": {
+    "item": "orbitwright:flux_core"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:nether_star"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:palladium_ingot"
+   },
+   "count": 8
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:amethyst_shard"
+   },
+   "count": 16
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:quantum_processor"
+   },
+   "count": 2
+  }
+ ],
+ "result": {
+  "id": "orbitwright:exotic_core",
+  "count": 1
+ },
+ "energy": 200000,
+ "time": 600
+}

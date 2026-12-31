@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "orbitwright:lunar_ice"
+  },
+  {
+   "item": "orbitwright:lunar_ice"
+  },
+  {
+   "item": "minecraft:bucket"
+  }
+ ],
+ "result": {
+  "id": "minecraft:water_bucket",
+  "count": 1
+ }
+}

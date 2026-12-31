@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "CRC",
+  "RPR",
+  "CRC"
+ ],
+ "key": {
+  "C": {
+   "item": "minecraft:copper_ingot"
+  },
+  "R": {
+   "item": "minecraft:redstone"
+  },
+  "P": {
+   "item": "orbitwright:palladium_ingot"
+  }
+ },
+ "result": {
+  "id": "orbitwright:mini_flux_core",
+  "count": 1
+ }
+}

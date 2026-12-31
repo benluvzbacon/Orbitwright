@@ -1,0 +1,47 @@
+{
+ "type": "orbitwright:fabricating",
+ "ingredients": [
+  {
+   "ingredient": {
+    "item": "orbitwright:heavy_servo"
+   },
+   "count": 6
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:flux_core"
+   },
+   "count": 3
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:quantum_processor"
+   },
+   "count": 6
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:netherite_ingot"
+   },
+   "count": 4
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:gold_titanium_plate"
+   },
+   "count": 48
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:flight_thruster"
+   },
+   "count": 6
+  }
+ ],
+ "result": {
+  "id": "orbitwright:orbital_uplink",
+  "count": 1
+ },
+ "energy": 900000,
+ "time": 900
+}

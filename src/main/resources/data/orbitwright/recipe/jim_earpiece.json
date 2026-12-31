@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " RC",
+  "PDA",
+  " P "
+ ],
+ "key": {
+  "R": {
+   "item": "minecraft:redstone"
+  },
+  "C": {
+   "item": "orbitwright:precision_circuit"
+  },
+  "P": {
+   "item": "orbitwright:iron_plate"
+  },
+  "D": {
+   "item": "orbitwright:data_chip"
+  },
+  "A": {
+   "item": "minecraft:amethyst_shard"
+  }
+ },
+ "result": {
+  "id": "orbitwright:jim_earpiece",
+  "count": 1
+ }
+}

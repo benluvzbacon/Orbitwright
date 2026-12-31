@@ -1,0 +1,7 @@
+{
+	"required": true,
+	"package": "dev.orbitwright.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"mixins": ["DimensionOptionsRegistryHolderMixin", "EntityTrackerMixin", "PlayerEntityMixin", "RangeChoiceAccessor", "ServerChunkLoadingManagerMixin", "ServerPlayNetworkHandlerMixin"],
+	"injectors": { "defaultRequire": 1 }
+}

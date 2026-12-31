@@ -1,0 +1,27 @@
+{
+ "parent": "orbitwright:exotic",
+ "display": {
+  "icon": {
+   "id": "orbitwright:mk_50_helmet"
+  },
+  "title": {
+   "translate": "advancements.orbitwright.nanotech.title"
+  },
+  "description": {
+   "translate": "advancements.orbitwright.nanotech.description"
+  },
+  "frame": "challenge"
+ },
+ "criteria": {
+  "done": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "orbitwright:mk_50_chestplate"
+     }
+    ]
+   }
+  }
+ }
+}

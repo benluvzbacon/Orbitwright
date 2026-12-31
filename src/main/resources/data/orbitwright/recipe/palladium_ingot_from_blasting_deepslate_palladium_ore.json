@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:blasting",
+ "category": "misc",
+ "ingredient": {
+  "item": "orbitwright:deepslate_palladium_ore"
+ },
+ "result": {
+  "id": "orbitwright:palladium_ingot"
+ },
+ "experience": 0.8,
+ "cookingtime": 100
+}

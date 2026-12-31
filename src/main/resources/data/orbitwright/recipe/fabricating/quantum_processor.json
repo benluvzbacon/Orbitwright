@@ -1,0 +1,35 @@
+{
+ "type": "orbitwright:fabricating",
+ "ingredients": [
+  {
+   "ingredient": {
+    "item": "orbitwright:precision_circuit"
+   },
+   "count": 3
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:diamond"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:ender_pearl"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:amethyst_shard"
+   },
+   "count": 4
+  }
+ ],
+ "result": {
+  "id": "orbitwright:quantum_processor",
+  "count": 1
+ },
+ "energy": 16000,
+ "time": 160
+}

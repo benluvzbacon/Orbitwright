@@ -1,0 +1,6 @@
+{
+ "parent": "orbitwright:block/lunar_cube",
+ "textures": {
+  "all": "orbitwright:block/moon_dust"
+ }
+}

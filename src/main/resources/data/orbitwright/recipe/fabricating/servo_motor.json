@@ -1,0 +1,29 @@
+{
+ "type": "orbitwright:fabricating",
+ "ingredients": [
+  {
+   "ingredient": {
+    "item": "orbitwright:iron_plate"
+   },
+   "count": 2
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:copper_ingot"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:redstone"
+   },
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "orbitwright:servo_motor",
+  "count": 4
+ },
+ "energy": 1200,
+ "time": 50
+}
