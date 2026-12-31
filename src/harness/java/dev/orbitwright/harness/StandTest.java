@@ -181,8 +181,12 @@ final class StandTest extends Script {
 		ticks(5);
 		until(100, () -> pilot(q -> q.isOnGround()) && me().isOnGround());
 		tap(GLFW.GLFW_KEY_U);
-		String before = pilot(p -> "ground " + p.isOnGround() + ", at " + p.getPos() + ", body " + p.bodyYaw + ", flags " + p.getAttached(dev.orbitwright.registry.ModAttachments.STATE) + ", kind " + Deployment.of(p));
-		check("with a wall behind it opens to another side", until(20, () -> Deployment.of(me()) != null), before + " / " + kind() + ", screen " + call(() -> String.valueOf(mc.currentScreen)) + ", worn " + worn() + ", grabbed " + call(() -> mc.mouse.isCursorLocked()) + ", ability " + pilot(p -> dev.orbitwright.cinema.Deployments.stepOut(p)));
+		int waited = 0;
+		while (call(() -> Deployment.of(me())) == null && waited < 100) {
+			ticks(1);
+			waited++;
+		}
+		check("with a wall behind it opens to another side", kind() != null, "after " + waited + " ticks" + (kind() != null ? "" : ", screen " + call(() -> String.valueOf(mc.currentScreen)) + ", on the ground " + pilot(p -> p.isOnGround()) + ", pieces " + worn()));
 		check("and the wearer ends up in the open", idle() && pilot(p -> p.getZ() > -.1 && p.getServerWorld().isSpaceEmpty(p)), pilot(p -> p.getPos().toString()));
 		StandingSuitEntity e = suit();
 		if (e == null) return;

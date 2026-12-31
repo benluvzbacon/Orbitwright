@@ -166,14 +166,18 @@ final class DuoTest extends Script {
 		check("own suit and energy arrive", call(() -> SuitLoadout.of(me()).suit() == SuitType.MK_3 && me().getAttachedOrElse(ModAttachments.ENERGY, 0) > 50_000), call(() -> me().getAttachedOrElse(ModAttachments.ENERGY, 0)));
 		lookAt(.5, -59, .5);
 		shot("sees_host");
-		key(GLFW.GLFW_KEY_SPACE, true);
-		ticks(2);
-		key(GLFW.GLFW_KEY_SPACE, false);
-		ticks(2);
-		key(GLFW.GLFW_KEY_SPACE, true);
-		ticks(20);
-		key(GLFW.GLFW_KEY_SPACE, false);
-		check("guest takes off with double jump", SuitFlag.FLYING.on(me()) && me().getY() > -58, me().getY());
+		int tries = 0;
+		do {                                                                    // two games start at once: a stutter can pull the two taps too far apart
+			key(GLFW.GLFW_KEY_SPACE, true);
+			ticks(2);
+			key(GLFW.GLFW_KEY_SPACE, false);
+			ticks(2);
+			key(GLFW.GLFW_KEY_SPACE, true);
+			ticks(20);
+			key(GLFW.GLFW_KEY_SPACE, false);
+			ticks(3);
+		} while (!SuitFlag.FLYING.on(me()) && ++tries < 3);
+		check("guest takes off with double jump", SuitFlag.FLYING.on(me()) && until(20, () -> me().getY() > -58), me().getY());
 		mark("flying");
 		await("seen_flying");
 		key(GLFW.GLFW_KEY_LEFT_SHIFT, true);

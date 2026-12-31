@@ -66,7 +66,7 @@ final class Scenarios {
 			int n = i;
 			m.put(jim[i], () -> new JimTest(n));
 		}
-		String[] ship = {"ship_ground", "ship_flight", "ship_moon", "ship_home", "ship_rules", "ship_far", "ship_wide", "ship_guns"};
+		String[] ship = {"ship_ground", "ship_flight", "ship_moon", "ship_home", "ship_rules", "ship_far", "ship_wide", "ship_guns", "ship_stall"};
 		for (int i = 0; i < ship.length; i++) {
 			int n = i;
 			m.put(ship[i], () -> new ShipTest(n));

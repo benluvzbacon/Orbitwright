@@ -39,6 +39,7 @@ final class ShipTest extends Script {
 			case 3 -> home();
 			case 5, 6 -> far();
 			case 7 -> guns();
+			case 8 -> stall();
 			default -> rules();
 		}
 	}
@@ -402,7 +403,12 @@ final class ShipTest extends Script {
 		float left = world(w -> w.getEntitiesByType(net.minecraft.entity.EntityType.IRON_GOLEM, e -> true).stream().findFirst().map(net.minecraft.entity.LivingEntity::getHealth).orElse(0f));
 		check("and hit what the pilot looks at", left < health - 30, health + " -> " + left);
 		check("nothing else is hurt", world(w -> w.getEntitiesByType(net.minecraft.entity.EntityType.COW, e -> e.getHealth() == e.getMaxHealth()).size()) == 1, "");
-		check("letting go stops the guns", world(w -> w.getEntitiesByType(dev.orbitwright.registry.ModEntities.PULSAR_BOLT, e -> true).size()) == 0, "");
+		boolean quiet = until(80, () -> bolts() == 0);                         // what is on its way may arrive
+		for (int i = 0; i < 20 && quiet; i++) {
+			ticks(1);
+			quiet = bolts() == 0;
+		}
+		check("letting go stops the guns", quiet, bolts() + " in the air");
 		check("nor the ship or its pilot", aboard() && pilot(p -> p.getHealth() == p.getMaxHealth()), "");
 		view(Perspective.THIRD_PERSON_BACK);
 		look(0, -30);
@@ -649,5 +655,45 @@ final class ShipTest extends Script {
 		check("floats on water", aboard() && ship(s -> s.getY()) > -59.5, ship(s -> s.getY()));
 		check("nobody drowns in the cockpit", pilot(p -> p.getAir() == p.getMaxAir()), pilot(p -> p.getAir()));
 		shot("water");
+	}
+
+	/** At full speed the server stands still for some seconds, as it does when a PC is overloaded; then it catches up in one go. */
+	private void stall() {
+		run(() -> mc.options.getViewDistance().setValue(12));
+		create("ship_stall", false, GameMode.SURVIVAL);
+		cmd("time set 2600");
+		int top = top();
+		cmd("tp @s 0 " + (top + 1) + " 0 0 0");
+		start(0, top + 60, 0, 75);
+		ticks(60);
+		look(75, 0);
+		thrust(true);
+		ticks(80);
+		for (int seconds : new int[]{1, 3, 6}) {
+			int[] out = {0};
+			Vec3d from = ship(s -> s.getPos());
+			mc.getServer().execute(() -> sleep(seconds * 1000L));
+			for (int i = 0; i < seconds * 20 + 60; i++) {
+				ticks(1);
+				run(() -> {
+					if (mine() == null) out[0]++;
+				});
+			}
+			check("the crew stays aboard when the server stands still for " + seconds + " s", out[0] == 0, out[0] + " ticks outside, " + call(() -> mine() == null ? "gone" : Math.round(mine().getPos().distanceTo(from)) + " blocks further"));
+			if (call(() -> mine() == null)) {
+				ticks(60);
+				check("and is back in it later", aboard(), pilot(p -> StarshipEntity.of(p) != null));
+				return;
+			}
+		}
+		thrust(false);
+		until(300, () -> mine().speed() < .1);
+		double gap = pilot(p -> StarshipEntity.of(p).getPos()).distanceTo(ship(s -> s.getPos()));
+		check("the server kept up", gap < 2, gap);
+		check("the crew is unharmed", pilot(p -> p.getHealth() == p.getMaxHealth()), "");
+	}
+
+	private int bolts() {
+		return world(w -> w.getEntitiesByType(dev.orbitwright.registry.ModEntities.PULSAR_BOLT, e -> true).size());
 	}
 }

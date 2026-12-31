@@ -15,11 +15,13 @@ Tested jar: `Orbitwright-1.21.1.jar`, {{SIZE}}, SHA-256 `{{SHA}}`
 - **Jim:** commands typed into the chat, wrong names, full bays, unloaded chunks and other players' suits.
 - **Distant land:** the time to make it and what it costs per frame were measured alone, with no other game running.
 - **Bad moments:** leaving, being hit and dying in the middle of a suit-up, on a dedicated server. No piece was lost.
-- Four games ran at the same time on this PC, so times such as "the server charts the world" are longer than in normal play. The tests that measure frames per second ran alone, in a window of 1280 x 720.
+- **A server that stands still:** in the middle of a flight at full speed, the server was frozen for up to six seconds. The crew stays aboard.
+- The last change to the jar only touched how the server keeps the crew of the starfighter aboard. After it, all tests with the ship, with several players and on the server ran again. The others ran on the build before it.
+- Five games ran at the same time on this PC, so times such as "the server charts the world" are longer than in normal play. The tests that measure frames per second ran alone, in a window of 1280 x 720.
 
 ## Seen and not explained
 
-- **Stepping out of a suit with a wall behind you** did not react to the key in 3 of 20 runs. All three happened while other copies of the game were rendering film scenes on the same PC. It could not be brought back in 17 later runs, some of them under the same load, so the cause is not known. If it happens to you, press U again.
+- **Stepping out of a suit with a wall behind you** did not react to the key in 3 of 23 runs. All three happened while other copies of the game were rendering film scenes on the same PC. It could not be brought back in 19 later runs, some of them under the same load, so the cause is not known. If it happens to you, press U again.
 
 ## Not tested
 
