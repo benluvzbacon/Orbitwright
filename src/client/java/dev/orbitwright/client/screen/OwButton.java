@@ -21,7 +21,7 @@ public class OwButton extends PressableWidget {
 	public OwButton(int x, int y, int w, int h, Supplier<Text> label, int color, BooleanSupplier shown, BooleanSupplier enabled, Runnable action) {
 		super(x, y, w, h, label.get());
 		this.label = label;
-		this.color = color;
+		this.color = color | 0xFF000000;
 		this.shown = shown;
 		this.enabled = enabled;
 		this.action = action;

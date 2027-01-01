@@ -15,13 +15,13 @@ layout(std140) uniform Frame {
 	vec4 Light;       // direction to what casts the shadows, their strength
 	vec4 Direct;      // its colour; 1 at night
 	vec4 Ambient;     // colour of the light from the sky; how used to daylight the eye is
-	vec4 Zenith;
+	vec4 Zenith;      // with w of these three: ground of another Earth far away, black at home
 	vec4 Horizon;
 	vec4 Glow;
 	vec4 Screen;      // size, 1 / size
 	vec4 Weather;     // rain, thunder, clouds, wet ground
 	vec4 CloudBox;    // lower and upper edge, blackness of the sky, whether there are any
-	vec4 Bend;        // 1 / radius of the ground, flat up to, height of the sea, render distance
+	vec4 Bend;        // -, -, height of the sea, render distance
 	vec4 GameFog;     // colour the game would use
 	vec4 Air;         // thickness at the ground, height at which it has thinned to a third, camera under water, place 0 Earth 1 Moon 2 other
 	vec4 Still;       // water in the texture atlas
@@ -29,6 +29,15 @@ layout(std140) uniform Frame {
 	vec4 Mode;        // 1 with the light of the mod, brightness of the sky, random, number of the picture
 	vec4 Drift;       // way of the clouds, camera modulo 8192
 	vec4 Map;         // blocks covered by the shadow map, its size, is there one, its depth
+	vec4 Storm;       // how hard the storm is, thin high clouds, wind, -
+	vec4 Rift;        // direction to the Earth that comes near, width of the hole it makes in the clouds (0 none)
+	vec4 RiftHue;     // its colour, how much the clouds turn around it
+	vec4 Flash;       // place of a lightning bolt relative to the camera, its brightness
+	vec4 FlashHue;    // its colour, how bright the whole sky is
+	vec4 Twist[4];    // two tornadoes, for each: foot relative to the camera and width; how far down, strength, phase, height of the clouds above the foot
+	vec4 Lamp[24];    // twelve lights, for each: place relative to the camera and reach; colour
+	vec4 Count;       // lights, tornadoes, steps of a reflection, steps of the high clouds
+	vec4 Edge;        // the world is a cube: middle of its upper face relative to the camera (x z), half its edge
 };
 
 
@@ -50,6 +59,7 @@ vec3 heaven(vec3 d) {
 	c += Glow.rgb * (pow(s, 6.0) * 0.42 * low + pow(s, 48.0) * 0.55 + pow(s, 900.0) * 1.4);
 	// the light of dusk opposite to the sun
 	c += vec3(0.16, 0.07, 0.10) * low * pow(max(-dot(d.xz, Sun.xz), 0.0), 2.0) * (1.0 - smoothstep(0.0, 0.25, abs(Sun.y)));
+	c += FlashHue.rgb * FlashHue.a * (0.10 + 0.25 * low);
 	return c * (1.0 - CloudBox.z);
 }
 
@@ -58,6 +68,19 @@ vec3 clear(vec3 p) {
 	float d = length(p), h = Air.y, y0 = max(Cam.y - Bend.z, 0.0), y1 = max(y0 + p.y, 0.0), a = exp(-y0 / h), b = exp(-y1 / h);
 	float mean = abs(y1 - y0) < 1.0 ? a : h * abs(a - b) / abs(y1 - y0);
 	return exp(-vec3(0.72, 1.0, 1.42) * Air.x * d * mean);
+}
+
+// the sky, and below it, on another Earth, land that goes on under the haze where the game has none any more
+vec3 beyond(vec3 d) {
+	vec3 flat_ = normalize(vec3(d.x, max(d.y, 0.0), d.z) + vec3(1e-5, 0.0, 0.0)), soil = vec3(Zenith.w, Horizon.w, Glow.w);
+	vec3 h = heaven(flat_);
+	if (d.y > -0.004 || soil.r + soil.g + soil.b <= 0.0) return h;
+	float t = max(Cam.y - Bend.z + 6.0, 8.0) / -d.y;
+	vec3 p = d * t;
+	vec2 g = (Cam.xz + p.xz) * 0.00153398;                       // whole waves in 4096 blocks
+	float hills = sin(g.x * 9.0 + 2.0 * sin(g.y * 5.0)) + sin(g.y * 13.0 + 2.0 * sin(g.x * 7.0)) + 0.6 * sin(g.x * 31.0 + g.y * 23.0 + 1.5 * sin(g.y * 17.0));
+	vec3 c = soil * (1.0 + 0.13 * hills * exp(-t * 0.0006)) * (Direct.rgb * max(Light.y, 0.12) * 0.75 + Ambient.rgb);
+	return mix(h, c, clear(p) * smoothstep(0.004, 0.05, -d.y));
 }
 
 vec3 misty(vec3 c, vec3 p) {
@@ -83,7 +106,24 @@ vec3 lit(vec3 n, float open, float sky, float lamp, float soft) {
 	// the sky above is brighter than the ground below, and walls get some light back from it
 	vec3 around = Ambient.rgb * (0.62 + 0.38 * n.y) + Direct.rgb * 0.045 * Light.w * (1.0 - n.y);
 	float l = lamp * lamp * (0.35 + 0.65 * lamp * lamp);
-	return Direct.rgb * d * open + around * sky * sky * (0.25 + 0.75 * sky) + vec3(1.0, 0.70, 0.42) * 1.5 * l;
+	vec3 flash = Flash.w > 0.0 ? FlashHue.rgb * Flash.w / (1.0 + dot(Flash.xyz, Flash.xyz) / 90000.0) * (0.25 + max(dot(n, normalize(Flash.xyz)), 0.0)) * 1.5 : vec3(0.0);
+	return Direct.rgb * d * open + (around + flash) * sky * sky * (0.25 + 0.75 * sky) + vec3(1.0, 0.70, 0.42) * 1.5 * l;
+}
+
+/** Reactors, thrusters, beams: light that moves. @param p place relative to the camera @param v direction from the camera to it @param gloss how much of them is mirrored */
+vec3 lamps_near(vec3 p, vec3 n, vec3 v, float gloss, inout vec3 shine) {
+	vec3 sum = vec3(0.0);
+	for (int i = 0; i < int(Count.x); i++) {
+		vec4 a = Lamp[i * 2];
+		vec3 to = a.xyz - p;
+		float d2 = dot(to, to), x = d2 / (a.w * a.w);
+		if (x >= 1.0) continue;
+		to *= inversesqrt(max(d2, 1e-4));
+		vec3 c = Lamp[i * 2 + 1].rgb * ((1.0 - x) * (1.0 - x) / (0.35 + d2 * 0.28));
+		sum += c * (0.18 + 0.82 * max(dot(n, to), 0.0));
+		if (gloss > 0.0) shine += c * pow(max(dot(normalize(to - v), n), 0.0), 60.0) * gloss * 3.0;
+	}
+	return sum;
 }
 
 // The map is drawn with more detail near the camera; both sides bend it the same way.
@@ -118,6 +158,41 @@ float shadow_at(vec3 p, vec3 n, float noise, int taps, float spread) {
 	return mix(1.0, sum / float(taps), fade);
 }
 
+#ifdef METAL
+uniform sampler2D Scene;
+uniform sampler2D SceneDepth;
+
+// the glass is drawn when this picture has been copied already, everything else before
+#ifdef BLEND
+#define SEEN Both
+#else
+#define SEEN Last
+#endif
+
+/** What the last picture shows where a mirrored ray goes. @return its colour, and how much of it can be trusted */
+vec4 mirrored(vec3 p, vec3 r, float noise) {
+	int n = int(Count.z);
+	float t = 0.35 + length(p) * 0.03, grow = n > 20 ? 1.22 : 1.36;
+	for (int i = 0; i < n; i++) {
+		vec3 q = p + r * (t * (0.8 + 0.4 * noise));
+		vec4 s = SEEN * vec4(q, 1.0);
+		if (s.w <= 0.05) break;
+		vec2 k = s.xy / s.w * 0.5 + 0.5;
+		if (k.x < 0.0 || k.y < 0.0 || k.x > 1.0 || k.y > 1.0) break;
+		float z = texture(SceneDepth, k).r;
+		if (z < 1.0) {
+			float d = 1.0 / (Inverse[2][3] * (z * 2.0 - 1.0) + Inverse[3][3]), l = s.w;              // depth along the view
+			if (l > d + 0.06 && l < d + 1.2 + t * 0.5) {
+				vec2 edge = smoothstep(0.0, 0.10, k) * smoothstep(0.0, 0.10, 1.0 - k);
+				return vec4(linear(textureLod(Scene, k, 0.0).rgb), edge.x * edge.y);
+			}
+		}
+		t *= grow;
+	}
+	return vec4(0.0);
+}
+
+#endif
 
 uniform sampler2D Sampler0;
 uniform sampler2D Sampler2;
@@ -133,6 +208,12 @@ in vec2 texCoord;
 in vec2 lamps;
 in vec3 side;
 out vec4 fragColor;
+
+#ifdef METAL
+#define GLOSS tint.a
+#else
+#define GLOSS 0.0
+#endif
 
 vec3 least_() { return linear(texture(Sampler2, vec2(0.5 / 16.0)).rgb) * 0.5; }
 
@@ -153,7 +234,9 @@ void main() {
 	else light = lit(n, open, lamps.y, lamps.x, 0.0);
 	light = max(light, linear(texture(Sampler2, vec2(0.5 / 16.0)).rgb) * 0.9);
 	light = max(light, vec3(smoothstep(0.995, 1.0, lamps.x) * smoothstep(0.995, 1.0, lamps.y)) * 0.9);         // drawn at full brightness on purpose
-	vec3 col = albedo * light;
+	vec3 shine = vec3(0.0);
+	if (Count.x > 0.5) light += lamps_near(place, n, v, GLOSS, shine);
+	vec3 col = albedo * light + shine;
 #ifdef METAL
 	// gloss arrives in the alpha of the colour: the sky, the ground and the sun in a painted, curved metal plate
 	float gloss = tint.a;
@@ -166,6 +249,10 @@ void main() {
 		float lamp = smoothstep(0.86, 0.95, sin(r.y * 9.0 + 1.2) * 0.5 + 0.5) * 0.5;
 		vec3 room = vec3(1.0, 0.86, 0.70) * (0.10 + lamp) * lamps.x * lamps.x + least_();
 		world = world * lamps.y * lamps.y + room * (1.0 - 0.7 * lamps.y);
+		if (Count.z > 0.5 && dist < 24.0) {                           // what stands around it
+			vec4 m = mirrored(place, r, noise);
+			world = mix(world, m.rgb, m.a * 0.85);
+		}
 		vec3 paint = mix(vec3(1.0), albedo / max(0.05, max(albedo.r, max(albedo.g, albedo.b))), 0.72);
 		col = col * (1.0 - 0.35 * gloss) + world * paint * f * gloss * 1.9;
 		vec3 half_ = normalize(Light.xyz - v);

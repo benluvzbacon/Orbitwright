@@ -13,7 +13,7 @@ final class InstalledTest extends Script {
 		var mod = FabricLoader.getInstance().getModContainer("orbitwright").orElseThrow();
 		String from = mod.getOrigin().getPaths().getFirst().toString();
 		check("game version", SharedConstants.getGameVersion().getName().equals("1.21.1"), SharedConstants.getGameVersion().getName() + ", loader " + FabricLoader.getInstance().getModContainer("fabricloader").orElseThrow().getMetadata().getVersion() + ", Java " + Runtime.version().feature());
-		check("mod is loaded from the installed file", from.contains(".minecraft") && from.endsWith("Orbitwright-1.21.1.jar"), ".minecraft/mods/" + mod.getOrigin().getPaths().getFirst().getFileName() + ", version " + mod.getMetadata().getVersion());
+		check("mod is loaded from the installed file", from.contains(".minecraft") && from.endsWith("StarkSolutions-1.21.1.jar"), ".minecraft/mods/" + mod.getOrigin().getPaths().getFirst().getFileName() + ", version " + mod.getMetadata().getVersion());
 		create("installed", true, GameMode.CREATIVE);
 		cmd("time set 6000");
 		cmd("orbitwright suit @s mk_85");

@@ -22,10 +22,12 @@ import org.joml.Vector3f;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
-/** Paints the charts the server sent: the land below the pilot and the whole globe. Alpha tells water, plains and mountains apart. */
+/** Paints the charts the server sent: the land below the pilot and all six faces. Alpha tells water, plains and mountains apart. */
 public final class Planet {
 	private static final int NEAR = PlanetMap.NEAR, GLOBE = PlanetMap.GLOBE, PLAIN = 140;
 	@Nullable static Planet now, before;
+	/** Number of the Earth it shows. */
+	private static int home = 1;
 	/** When the current map replaced the previous one. */
 	static long since;
 
@@ -51,11 +53,20 @@ public final class Planet {
 		MinecraftClient mc = MinecraftClient.getInstance();
 		ClientWorld world = mc.world;
 		if (world == null) return;
+		if (map.home() != home) forget();
+		home = map.home();
 		Registry<Biome> biomes = world.getRegistryManager().get(RegistryKeys.BIOME);
 		CompletableFuture.supplyAsync(() -> paint(map, biomes), Util.getMainWorkerExecutor()).thenAcceptAsync(img -> {
-			if (mc.getNetworkHandler() != null && mc.getNetworkHandler().getRegistryManager().get(RegistryKeys.BIOME) == biomes) show(new Planet(map.x(), map.z(), img[0], img[1], true));
+			if (home == map.home() && mc.getNetworkHandler() != null && mc.getNetworkHandler().getRegistryManager().get(RegistryKeys.BIOME) == biomes) show(new Planet(map.x(), map.z(), img[0], img[1], true));
 			else for (NativeImage i : img) i.close();                         // left that world meanwhile
 		}, mc);
+	}
+
+	/** The chart of another Earth is of no use here. */
+	static void on(int number) {
+		if (number <= 0 || number == home) return;
+		home = number;
+		forget();
 	}
 
 	private static void show(Planet p) {
@@ -78,21 +89,20 @@ public final class Planet {
 		int[] near = new int[NEAR * NEAR], far = new int[GLOBE * GLOBE];
 		Vector3f d = new Vector3f();
 		for (int i = 0; i < near.length; i++) {
-			float px = ((i % NEAR + .5f) / NEAR - .5f) * PlanetMap.SPAN / Cosmos.EARTH, pz = ((i / NEAR + .5f) / NEAR - .5f) * PlanetMap.SPAN / Cosmos.EARTH, a = MathHelper.sqrt(px * px + pz * pz);
-			near[i] = invented(d.set(px, a < 1e-4f ? 1 : a / (float) Math.tan(a), pz).normalize(), 0);
+			near[i] = invented(d.set(((i % NEAR + .5f) / NEAR - .5f) * PlanetMap.SPAN / Cosmos.EARTH, 1, ((i / NEAR + .5f) / NEAR - .5f) * PlanetMap.SPAN / Cosmos.EARTH), 0);
 		}
-		for (int i = 0; i < far.length; i++) far[i] = invented(Cosmos.direction((i % GLOBE + .5f) / GLOBE, (i / GLOBE + .5f) / GLOBE, d), 0);
+		for (int i = 0; i < far.length; i++) far[i] = invented(Cosmos.cube(Cosmos.direction((i % GLOBE + .5f) / GLOBE, (i / GLOBE + .5f) / GLOBE, d)), 0);
 		show(new Planet(cx, cz, SkyTextures.image(near, NEAR), SkyTextures.image(far, GLOBE), false));
 	}
 
-	/** Continents out of noise; {@code land} > 0 keeps the surroundings of the pole dry. */
+	/** Continents out of noise, for a point of the cube; {@code land} > 0 is the colour of its upper face and keeps the edges around it dry. */
 	private static int invented(Vector3f d, int land) {
-		float h = Noise.fbm(d.x * 1.5f + 2.3f, d.y * 1.5f, d.z * 1.5f, 7, 600), lat = Math.abs(d.z), wet = Noise.fbm(d.x * 2.4f, d.y * 2.4f + 5, d.z * 2.4f, 5, 620);
-		if (land != 0) h += 1.1f * (1 - Cosmos.smooth(.35f, .80f, (float) Math.acos(MathHelper.clamp(d.y, -1, 1))));
+		float h = Noise.fbm(d.x * 1.5f + 2.3f, d.y * 1.5f, d.z * 1.5f, 7, 600), lat = Math.abs(d.z) / d.length(), wet = Noise.fbm(d.x * 2.4f, d.y * 2.4f + 5, d.z * 2.4f, 5, 620);
+		if (land != 0) h += 1.1f * (1 - Cosmos.smooth(.05f, .9f, 1 - d.y));
 		int c;
 		float rough = 0;
 		if (h < .03f) c = Planet.mix(0x2E6FB8, 0x123A78, Cosmos.smooth(.03f, -.12f, h));
-		else if (land != 0 && d.y > .86f) c = land;
+		else if (land != 0 && 1 - d.y < .1f + .25f * wet) c = land;
 		else {
 			float hot = 1 - lat + wet * .1f;
 			c = hot > .62f ? wet > .02f ? 0x3E7A2C : Planet.mix(0xD9C48A, 0x9A9A50, Cosmos.smooth(-.25f, .02f, wet)) : hot > .36f ? wet > -.1f ? 0x5C8A3C : 0x9AA55A : 0x5A6E4A;
@@ -106,9 +116,9 @@ public final class Planet {
 		return PLAIN + Math.round((255 - PLAIN) * MathHelper.clamp(rough, 0, 1)) << 24 | rgb & 0xFFFFFF;
 	}
 
-	/** Both poles of the globe, at -z (north) and +z, are frozen. */
+	/** Both poles, in the middle of the northern and the southern face, are frozen. */
 	private static int ice(Vector3f d, int c) {
-		float lat = Math.abs(d.z) + .07f * Noise.fbm(d.x * 5, d.y * 5, d.z * 5, 5, 640) - (c >>> 24 == 0 ? .035f : 0), k = Cosmos.smooth(.885f, .925f, lat);
+		float lat = Math.abs(d.z) / d.length() + .07f * Noise.fbm(d.x * 5, d.y * 5, d.z * 5, 5, 640) - (c >>> 24 == 0 ? .035f : 0), k = Cosmos.smooth(.885f, .925f, lat);
 		return k <= 0 ? c : alpha(mix(c, 0xF2F7FA, k), .1f);
 	}
 
@@ -136,7 +146,7 @@ public final class Planet {
 		boolean single = map.flat() && n == 1;                                // a superflat world has no seas of its own
 		Vector3f d = new Vector3f();
 		for (int i = 0; i < far.length; i++) {
-			Cosmos.direction((i % GLOBE + .5f) / GLOBE, (i / GLOBE + .5f) / GLOBE, d);
+			Cosmos.cube(Cosmos.direction((i % GLOBE + .5f) / GLOBE, (i / GLOBE + .5f) / GLOBE, d));
 			far[i] = single ? invented(d, near[0]) : ice(d, far[i]);
 		}
 		return new NativeImage[]{SkyTextures.image(near, NEAR), SkyTextures.image(far, GLOBE)};

@@ -14,8 +14,8 @@ flat out float cellSize;
 flat out int layer;
 flat out ivec2 corner0;    // where in the texture the patch begins
 out vec2 grid;             // place in the texture, in cells
-out vec3 place;            // relative to the camera, bent
-out vec3 spot;             // modulo 4096, unbent, for patterns
+out vec3 place;            // relative to the camera
+out vec3 spot;             // modulo 4096, for patterns
 out float below;           // blocks under the edge of the top side
 
 const int NONE = -32768;
@@ -24,14 +24,6 @@ const int NONE = -32768;
 bool real(vec2 p) {
 	ivec2 chunk = Chunk + ivec2(floor((p + Inside) / 16.0));
 	return texelFetch(Mask, chunk & 127, 0).r > 0.5;
-}
-
-vec3 bent(vec3 p) {
-	if (Bend.x <= 0.0) return p;
-	float d = length(p.xz), R = 1.0 / Bend.x, a = max(0.0, d - Bend.y) * Bend.x;
-	if (d < 0.01 || a <= 0.0) return p;
-	float r = R + p.y + Cam.y - Bend.z;
-	return vec3(p.xz / d * (min(d, Bend.y) + r * sin(a)), p.y - r * (1.0 - cos(a))).xzy;
 }
 
 void main() {
@@ -51,12 +43,12 @@ void main() {
 	grid = vec2(0.0);
 	vec3 p;
 #ifdef CALM
-	// open water: eight by eight squares are enough to follow the bend of the world
+	// open water: eight by eight squares are enough
 	vec2 at = (vec2(quad & 7, quad >> 3) + q) * 4.0;
 	grid = vec2(base) + at;
 	at += (at - 16.0) * 0.004;                                                       // a little over the edge, or gaps as thin as a hair stay
 	p = vec3(patchData.x + at.x * size, float(texelFetch(Heights, ivec3(base, level), 0).r) - 0.11, patchData.y + at.y * size);
-	if (Cam.y < p.y && Bend.x <= 0.0) return;
+	if (Cam.y < p.y) return;
 #elif defined(SMOOTH)
 	// far away the steps of single blocks cannot be seen, so there is a net over the corners of the cells, with a hem all around
 	int id = gl_VertexID, hem = id - 33 * 33;
@@ -106,7 +98,7 @@ void main() {
 		}
 	}
 	if (face == 0) {
-		if (Cam.y < top && Bend.x <= 0.0) return;
+		if (Cam.y < top) return;
 		p = vec3(at.x + q.x * size, top, at.y + q.y * size);
 		grid = vec2(t) + q;
 	} else {
@@ -128,6 +120,6 @@ void main() {
 	}
 #endif
 	spot = vec3(p.x + Cam.x, p.y, p.z + Cam.z);
-	place = bent(vec3(p.x, p.y - Cam.y, p.z));
+	place = vec3(p.x, p.y - Cam.y, p.z);
 	gl_Position = FarBoth * vec4(place, 1.0);
 }

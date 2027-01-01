@@ -127,4 +127,15 @@ public abstract class OwScreen<H extends ScreenHandler> extends HandledScreen<H>
 		}
 		if (mx >= x && my >= y && mx < x + w && my < y + h) hint(List.of(tr("energy"), Text.literal(String.format("%,d / %,d SE", stored, capacity)).withColor(0x8FE8FF)));
 	}
+
+	/** The screen of a machine without slots. */
+	public static OwScreen<dev.orbitwright.screen.MachineScreenHandlers.Panel> panel(dev.orbitwright.screen.MachineScreenHandlers.Panel h, PlayerInventory inv, Text title) {
+		return switch (h.machine) {
+			case dev.orbitwright.block.entity.ScannerBlockEntity b -> new ScannerScreen(h, inv, title);
+			case dev.orbitwright.block.entity.AnchorBlockEntity b -> new AnchorScreen(h, inv, title);
+			case dev.orbitwright.block.entity.StabilizerBlockEntity b -> new StabilizerScreen(h, inv, title);
+			case dev.orbitwright.block.entity.RobotDockBlockEntity b -> new DockScreen(h, inv, title);
+			default -> new MonitorScreen(h, inv, title);
+		};
+	}
 }

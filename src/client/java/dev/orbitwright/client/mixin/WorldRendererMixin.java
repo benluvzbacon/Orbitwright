@@ -56,14 +56,52 @@ abstract class WorldRendererMixin {
 		if (SpaceRenderer.skipsClouds() || Clouds.on()) ci.cancel();
 	}
 
+	@org.spongepowered.asm.mixin.Unique private boolean orbitwright$leaning;
+
 	@Inject(method = "renderWeather", at = @At("HEAD"), cancellable = true, require = 0)
 	private void orbitwright$weather(LightmapTextureManager light, float delta, double x, double y, double z, CallbackInfo ci) {
-		if (SpaceRenderer.skipsWeather()) ci.cancel();
-		else if (Pipeline.lights()) com.mojang.blaze3d.systems.RenderSystem.setShaderColor(2.1f, 1.75f, 1.15f, .5f);        // rain is not blue in this light
+		// it falls out of the clouds, not on top of them
+		orbitwright$fall = !Clouds.on() ? 1 : 1 - net.minecraft.util.math.MathHelper.clamp((float) (y - Clouds.BASE - 20) / 70, 0, 1);
+		if (SpaceRenderer.skipsWeather() || orbitwright$fall <= 0) {
+			ci.cancel();
+			return;
+		}
+		float wind = dev.orbitwright.client.weather.Weather.wind() * .55f, a = dev.orbitwright.client.weather.Weather.windAngle();
+		org.joml.Matrix4fStack m = com.mojang.blaze3d.systems.RenderSystem.getModelViewStack();         // the wind blows the rain aside
+		m.pushMatrix();
+		orbitwright$leaning = true;
+		m.mul(new Matrix4f().m10(-net.minecraft.util.math.MathHelper.cos(a) * wind).m12(-net.minecraft.util.math.MathHelper.sin(a) * wind));
+		com.mojang.blaze3d.systems.RenderSystem.applyModelViewMatrix();
+		orbitwright$tone(1, 1, 1, 1);
 	}
 
-	@Inject(method = "renderWeather", at = @At("TAIL"), require = 0)
+	@org.spongepowered.asm.mixin.Unique private float orbitwright$fall = 1;
+
+	@org.spongepowered.asm.mixin.Unique
+	private void orbitwright$tone(float r, float g, float b, float a) {
+		com.mojang.blaze3d.systems.RenderSystem.setShaderColor(r, g, b, a * orbitwright$fall);
+	}
+
+	/** Rain is not as blue in this light, and not bright at night. */
+	@Inject(method = "renderWeather", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/systems/RenderSystem;setShaderTexture(ILnet/minecraft/util/Identifier;)V", ordinal = 0, shift = At.Shift.AFTER), require = 0)
+	private void orbitwright$rain(LightmapTextureManager light, float delta, double x, double y, double z, CallbackInfo ci) {
+		float k = .35f + .65f * dev.orbitwright.client.gfx.Frame.dayness;
+		if (Pipeline.lights()) orbitwright$tone(2.1f * k, 1.75f * k, 1.15f * k, .5f);
+	}
+
+	@Inject(method = "renderWeather", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/systems/RenderSystem;setShaderTexture(ILnet/minecraft/util/Identifier;)V", ordinal = 1, shift = At.Shift.AFTER), require = 0)
+	private void orbitwright$snow(LightmapTextureManager light, float delta, double x, double y, double z, CallbackInfo ci) {
+		float k = .4f + .6f * dev.orbitwright.client.gfx.Frame.dayness;
+		if (Pipeline.lights()) orbitwright$tone(k, k, k, .9f);
+	}
+
+	/** At every way out: without rain the game leaves early. */
+	@Inject(method = "renderWeather", at = @At("RETURN"), require = 0)
 	private void orbitwright$weatherDone(LightmapTextureManager light, float delta, double x, double y, double z, CallbackInfo ci) {
+		if (!orbitwright$leaning) return;
+		orbitwright$leaning = false;
+		com.mojang.blaze3d.systems.RenderSystem.getModelViewStack().popMatrix();
+		com.mojang.blaze3d.systems.RenderSystem.applyModelViewMatrix();
 		com.mojang.blaze3d.systems.RenderSystem.setShaderColor(1, 1, 1, 1);
 	}
 }

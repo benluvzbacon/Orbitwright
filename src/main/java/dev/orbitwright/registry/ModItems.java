@@ -42,6 +42,8 @@ public final class ModItems {
 	public static final Item COMPUTER = block("research_computer", ModBlocks.COMPUTER);
 	public static final Item HOLO_DISPLAY = block("holo_display", ModBlocks.HOLO_DISPLAY);
 	public static final Item CHARGING_STATION = block("charging_station", ModBlocks.CHARGING_STATION);
+	public static final Item WORKSHOP_BOT = register("workshop_bot", new dev.orbitwright.item.WorkshopBotItem());
+	public static final Item ROBOT_DOCK = block("robot_dock", ModBlocks.ROBOT_DOCK);
 	public static final Item ARMOR_BAY = block("armor_bay", ModBlocks.ARMOR_BAY);
 	public static final Item TITANIUM_ORE = block("titanium_ore", ModBlocks.TITANIUM_ORE);
 	public static final Item DEEPSLATE_TITANIUM_ORE = block("deepslate_titanium_ore", ModBlocks.DEEPSLATE_TITANIUM_ORE);
@@ -59,6 +61,20 @@ public final class ModItems {
 	public static final Item HABITAT_LAMP = block("habitat_lamp", ModBlocks.HABITAT_LAMP);
 	public static final Item GOLD_FOIL = block("gold_foil", ModBlocks.GOLD_FOIL);
 	public static final Item LIFE_SUPPORT = block("life_support_unit", ModBlocks.LIFE_SUPPORT);
+	// the other Earths
+	public static final Item ASH = block("ash", ModBlocks.ASH);
+	public static final Item CINDER_ROCK = block("cinder_rock", ModBlocks.CINDER_ROCK);
+	public static final Item EMBER_ORE = block("ember_ore", ModBlocks.EMBER_ORE);
+	public static final Item LUMEN_MOSS = block("lumen_moss", ModBlocks.LUMEN_MOSS);
+	public static final Item VIRIDIAN_ROCK = block("viridian_rock", ModBlocks.VIRIDIAN_ROCK);
+	public static final Item LUMEN_ORE = block("lumen_ore", ModBlocks.LUMEN_ORE);
+	public static final Item LUMEN_STEM = block("lumen_stem", ModBlocks.LUMEN_STEM);
+	public static final Item LUMEN_CAP = block("lumen_cap", ModBlocks.LUMEN_CAP);
+	public static final Item RIME_ROCK = block("rime_rock", ModBlocks.RIME_ROCK);
+	public static final Item CRYON_ORE = block("cryon_ore", ModBlocks.CRYON_ORE);
+	public static final Item PRISM_SAND = block("prism_sand", ModBlocks.PRISM_SAND);
+	public static final Item PRISMITE = block("prismite", ModBlocks.PRISMITE);
+	public static final Item PRISM_ORE = block("prism_ore", ModBlocks.PRISM_ORE);
 	// materials
 	public static final Item RAW_TITANIUM = simple("raw_titanium");
 	public static final Item TITANIUM_INGOT = simple("titanium_ingot");
@@ -87,6 +103,9 @@ public final class ModItems {
 	public static final Item EXOTIC_CORE = register("exotic_core", new Item(new Item.Settings().maxCount(16).rarity(Rarity.EPIC).fireproof()));
 	public static final Item HELIUM_3 = register("helium_3", new Item(new Item.Settings().rarity(Rarity.UNCOMMON)));
 	public static final Item FUSION_CORE = register("fusion_core", new Item(new Item.Settings().maxCount(16).rarity(Rarity.EPIC).fireproof()));
+	// what other Earths leave behind, and what can be made of it
+	public static final Item RIFT_SHARD = rare("rift_shard"), EMBER_CRYSTAL = rare("ember_crystal"), LUMEN_SPORE = rare("lumen_spore"), CRYON_CRYSTAL = rare("cryon_crystal"), PRISM_CRYSTAL = rare("prism_crystal");
+	public static final Item OMEGA_ALLOY = rare("omega_alloy"), ENTANGLED_CORE = rare("entangled_core"), QUANTUM_CELL = rare("quantum_cell"), FIELD_COIL = rare("field_coil"), SINGULARITY_LENS = rare("singularity_lens");
 	// upgrades
 	public static final Item REACTOR_UPGRADE = register("reactor_upgrade", new UpgradeItem(SuitUpgrades.Kind.REACTOR));
 	public static final Item THRUSTER_UPGRADE = register("thruster_upgrade", new UpgradeItem(SuitUpgrades.Kind.THRUSTERS));
@@ -123,8 +142,29 @@ public final class ModItems {
 		return s;
 	}
 
+	private static Item rare(String name) {
+		return register(name, new Item(new Item.Settings().rarity(Rarity.RARE).fireproof()));
+	}
+
 	private static Item simple(String name) {
 		return register(name, new Item(new Item.Settings()));
+	}
+
+	public static final Item MULTIVERSE_MONITOR = device("multiverse_monitor", ModBlocks.MULTIVERSE_MONITOR), DIMENSIONAL_SCANNER = device("dimensional_scanner", ModBlocks.DIMENSIONAL_SCANNER), SPATIAL_ANCHOR = device("spatial_anchor", ModBlocks.SPATIAL_ANCHOR);
+	public static final Item OMEGA_FORGE = big("omega_forge", ModBlocks.OMEGA_FORGE), REALITY_STABILIZER = big("reality_stabilizer", ModBlocks.REALITY_STABILIZER), EARTHBREAKER = big("earthbreaker", ModBlocks.EARTHBREAKER);
+
+	private static Item device(String name, Block block) {
+		return register(name, new BlockItem(block, new Item.Settings().rarity(Rarity.RARE)) {
+			@Override
+			public void appendTooltip(ItemStack stack, TooltipContext context, java.util.List<net.minecraft.text.Text> tooltip, net.minecraft.item.tooltip.TooltipType type) {
+				tooltip.add(net.minecraft.text.Text.translatable("tooltip.orbitwright." + name).formatted(net.minecraft.util.Formatting.GRAY));
+				super.appendTooltip(stack, context, tooltip, type);
+			}
+		});
+	}
+
+	private static Item big(String name, Block block) {
+		return register(name, new dev.orbitwright.item.BigMachineItem(block, new Item.Settings().maxCount(1).rarity(Rarity.EPIC).fireproof()));
 	}
 
 	private static Item block(String name, Block block) {

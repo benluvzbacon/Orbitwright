@@ -120,7 +120,7 @@ public final class Orbital {
 	}
 
 	public static ItemStack service(ItemStack s) {
-		if (s.isDamageable()) s.setDamage(0);
+		if (s.isDamageable()) dev.orbitwright.suit.SuitWear.mend(s, s.getMaxDamage());
 		int cap = SuitPieceItem.capacity(s);
 		if (cap > 0) s.set(ModComponents.ENERGY, cap);
 		return s;

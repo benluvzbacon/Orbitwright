@@ -214,7 +214,7 @@ final class CrewTest extends Script {
 		key(GLFW.GLFW_KEY_W, true);
 		key(GLFW.GLFW_KEY_LEFT_CONTROL, true);
 		until(1200, () -> mine() == null || mine().getY() > StarshipEntity.top() + 70);
-		Vec3d m = call(() -> new Vec3d(dev.orbitwright.space.Journey.moon()));
+		Vec3d m = call(() -> new Vec3d(dev.orbitwright.space.Journey.moon(me().getY())));
 		for (int i = 0; i < 400 && !call(() -> mc.world != null && mc.world.getRegistryKey() == Voyage.DEEP); i++) {
 			look(Math.toDegrees(Math.atan2(-m.x, m.z)), -Math.toDegrees(Math.asin(m.y)));       // no further than one can turn in the seat; the ship follows
 			ticks(1);

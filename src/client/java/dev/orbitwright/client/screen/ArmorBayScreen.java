@@ -44,6 +44,7 @@ public final class ArmorBayScreen extends OwScreen<MachineScreenHandlers.ArmorBa
 		Ui.arc(ctx, 73, 172, 28, .7f, -spin * 1.4f, -spin * 1.4f + 130, 0x605FD8FF);
 		if (t != null) {
 			for (SuitSlot s : SuitSlot.VALUES) rig.type[s.ordinal()] = be.heldPiece(s).getItem() instanceof SuitPieceItem p ? p.suit : null;
+			for (SuitSlot s : SuitSlot.VALUES) dev.orbitwright.client.mesh.Wear.put(rig.wear, s, be.heldPiece(s));
 			rig.relax(t);
 			rig.power = be.working() ? .6f + .4f * MathHelper.sin(time() * 3) : 1;
 			Ui.model(ctx, rig, null, 73, 176, 62, 200 + MathHelper.sin(time() * .6f) * 26, 0, 0);

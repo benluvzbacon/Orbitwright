@@ -28,8 +28,8 @@ public final class MeshRenderer {
 	private static final float NANO_LEAD = 4, NANO_TAIL = NANO_LEAD + Nanites.PLATE + 2;
 	private static final int BASE_EDGE = 0x8FE8FF, NET = 0x9FE4FF;
 	private static final int MAX_BONES = 32;
-	private static final Matrix4f[] POS = new Matrix4f[MAX_BONES];
-	private static final Matrix3f[] NOR = new Matrix3f[MAX_BONES];
+	static final Matrix4f[] POS = new Matrix4f[MAX_BONES];
+	static final Matrix3f[] NOR = new Matrix3f[MAX_BONES];
 	private static final Matrix4f[] FROM = new Matrix4f[MAX_BONES];
 	private static final Matrix3f[] FROM_NOR = new Matrix3f[MAX_BONES];
 	/** the same for back halves that have a way of their own */
@@ -136,7 +136,7 @@ public final class MeshRenderer {
 
 	/** Are nanites at work here, or has their armour closed this very moment? */
 	private static boolean forming(Mesh mesh, MeshPose pose) {
-		for (int i = 0; i < mesh.bones.length; i++) if (pose.visible[i] && pose.nano[i] && pose.reveal[i] > 0 && (pose.reveal[i] < 1 && pose.still < .99f || pose.pulse >= 0)) return true;
+		for (int i = 0; i < mesh.bones.length; i++) if (pose.visible[i] && pose.nano[i] && pose.reveal[i] > 0 && (pose.wear[i] != null || pose.reveal[i] < 1 && pose.still < .99f || pose.pulse >= 0)) return true;
 		return false;
 	}
 
@@ -319,11 +319,12 @@ public final class MeshRenderer {
 			Coil coil = pose.coil[i];
 			boolean moving = coil == null && pose.carry[i] != null && pose.settle[i] < TAIL;
 			float settle = pose.settle[i], wide = pose.spreadX[i], deep = pose.spreadZ[i], open = pose.open[i];
-			if (kind == 5 && !wave && !moving && !mech && coil == null || kind == 6 && !nano && !pulse) continue;
+			if (kind == 5 && !wave && !moving && !mech && coil == null || kind == 6 && !nano && !pulse && pose.wear[i] == null) continue;
+			Wear torn = solid || nano ? null : pose.wear[i];
 			for (int group = 0; group < b.groups.length; group++) {
 				Mesh.Group g = b.groups[group];
 				boolean base = g.base(), fly = mech && !base;
-				if (base && kind > 1 && (kind != 6 || pulse)) continue;
+				if (base && kind > 1 && (kind != 6 || pulse && torn == null)) continue;
 				Matrix4f m = POS[i];
 				Matrix3f n = NOR[i];
 				boolean loose = open > .01f;                      // its inside can be seen
@@ -409,6 +410,18 @@ public final class MeshRenderer {
 					int flags = (int) d[q + Mesh.FLAGS];
 					if (loose && (flags & Mesh.CAP) != 0) continue;
 					float edge = 0, alive = 1;
+					if (torn != null) {
+						if (torn.torn(q)) {
+							if (kind < 2 || kind == 6) torn.cells(out, q, m, n, kind, metal, base, tint, k, light, overlay);
+							if (kind != 6 || !base) continue;
+						}
+						if (kind == 6 && base) {
+							float fall = torn.lit(d, q, b);
+							if (fall > .03f) Nanites.net(out, d, q, m, n, fall * .55f, NET);
+							continue;
+						}
+						if (kind == 6 && !pulse) continue;
+					}
 					if (nano || kind == 6) {
 						float dist = d[q + Mesh.NANO], age = (base ? front : plates) - dist;
 						if (kind == 6) {

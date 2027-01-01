@@ -1,0 +1,68 @@
+{
+ "has_precipitation": true,
+ "temperature": 2.0,
+ "downfall": 0.6,
+ "effects": {
+  "fog_color": 5913134,
+  "sky_color": 8014386,
+  "water_color": 3806216,
+  "water_fog_color": 2755076,
+  "mood_sound": {
+   "sound": "minecraft:ambient.cave",
+   "tick_delay": 6000,
+   "block_search_extent": 8,
+   "offset": 2.0
+  },
+  "particle": {
+   "options": {
+    "type": "minecraft:ash"
+   },
+   "probability": 0.03
+  }
+ },
+ "carvers": {},
+ "spawn_costs": {},
+ "features": [
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [
+   "orbitwright:cinder_ember_ore",
+   "orbitwright:cinder_rich",
+   "orbitwright:cinder_deep"
+  ]
+ ],
+ "spawners": {
+  "monster": [
+   {
+    "type": "minecraft:magma_cube",
+    "weight": 30,
+    "minCount": 1,
+    "maxCount": 3
+   },
+   {
+    "type": "minecraft:wither_skeleton",
+    "weight": 12,
+    "minCount": 1,
+    "maxCount": 2
+   },
+   {
+    "type": "minecraft:blaze",
+    "weight": 8,
+    "minCount": 1,
+    "maxCount": 2
+   }
+  ],
+  "creature": [
+   {
+    "type": "minecraft:strider",
+    "weight": 20,
+    "minCount": 1,
+    "maxCount": 3
+   }
+  ]
+ }
+}

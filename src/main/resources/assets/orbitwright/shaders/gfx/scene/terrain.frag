@@ -8,10 +8,7 @@ uniform vec4 ColorModulator;
 uniform float FogStart;
 uniform float FogEnd;
 uniform vec4 FogColor;
-#ifdef BLEND
-uniform sampler2D Scene;
-uniform sampler2D SceneDepth;
-#endif
+#include mirror
 
 in vec3 place;
 in vec4 tint;
@@ -27,7 +24,7 @@ vec3 finish(vec3 c, float dist) {
 		e = encode(misty(c, place));
 		// without any distant land the world ends at the render distance, and the haze hides it
 		float f = smoothstep(FogStart, FogEnd, max(length(place.xz), abs(place.y)));
-		return mix(e, encode(heaven(normalize(vec3(place.x, max(place.y, 0.0), place.z)))), f);
+		return mix(e, encode(beyond(normalize(place))), f);
 	}
 	e = encode(c);
 	return mix(e, FogColor.rgb, smoothstep(FogStart, FogEnd, max(length(place.xz), abs(place.y))) * FogColor.a);
@@ -189,20 +186,26 @@ void main() {
 		light = vec3(1.18) * mix(0.10, 1.0, sun) * lamps.y * lamps.y * linear(vec3(shaded)) + vec3(1.0, 0.86, 0.66) * 1.3 * pow(lamps.x, 3.0);
 	} else light = lit(n, open, lamps.y, lamps.x, plant ? 0.55 : leaves ? 0.40 : 0.0);
 	light = max(light, least());
-	vec3 col = albedo * light;
+	vec3 shine = vec3(0.0);
+	if (Count.x > 0.5) light += lamps_near(place, n, place / dist, kind == 6.0 ? 1.0 : 0.0, shine);
+	vec3 col = albedo * light + shine;
 	if (stuff.y > 0.0) {
 		float bright = dot(t.rgb, vec3(0.3, 0.55, 0.15));
 		col = mix(col, linear(t.rgb * min(c, 1.4)) * 2.6, stuff.y * smoothstep(0.35, 0.80, bright));
 	}
 	// wet ground and polished blocks mirror the sky
-	float wet = Weather.w * smoothstep(0.93, 1.0, lamps.y) * step(0.5, n.y) * (plant || leaves ? 0.0 : 1.0) * (Air.w < 0.5 ? 1.0 : 0.0), smooth_ = kind == 6.0 ? 0.55 : 0.0;
+	float wet = Weather.w * smoothstep(0.93, 1.0, lamps.y) * step(0.5, n.y) * (plant || leaves ? 0.0 : 1.0) * (Air.w < 0.5 ? 1.0 : 0.0), smooth_ = kind == 6.0 ? 0.62 : 0.0;
 	if (wet + smooth_ > 0.0) {
 		vec3 v = place / dist, r = reflect(v, n);
 		float puddle = smoothstep(0.42, 0.62, hash(floor((place.xz + Cam.xz) * 0.5)) * 0.35 + 0.5 * (sin((place.x + Cam.x) * 0.31) * sin((place.z + Cam.z) * 0.27) * 0.5 + 0.5) + 0.2);
-		float f = (0.04 + 0.96 * pow(1.0 - max(dot(n, -v), 0.0), 5.0)) * max(wet * (0.35 + 0.65 * puddle), smooth_);
+		float f = (mix(0.04, 0.20, smooth_) + 0.90 * pow(1.0 - max(dot(n, -v), 0.0), 5.0)) * max(wet * (0.35 + 0.65 * puddle), smooth_);
 		col *= 1.0 - 0.28 * wet;
-		r.y = abs(r.y);
-		col = mix(col, heaven(r) * lamps.y * lamps.y, f * 0.75);
+		vec3 up = vec3(r.x, abs(r.y), r.z), world = heaven(up) * lamps.y * lamps.y * (Air.w < 0.5 ? 1.0 : 0.0);
+		if (Count.z > 0.5 && dist < 48.0) {
+			vec4 m = mirrored(place, r, noise);
+			world = mix(world, m.rgb, m.a * (1.0 - smoothstep(32.0, 48.0, dist)));
+		}
+		col = mix(col, world, f * 0.75);
 		float s = max(dot(normalize(Light.xyz - v), n), 0.0);
 		col += Direct.rgb * open * pow(s, 90.0) * 0.8 * max(wet, smooth_);
 	}

@@ -104,7 +104,7 @@ final class LifeTest extends Script {
 			ItemStack arm = l.get(SuitSlot.RIGHT_ARM).copy();
 			arm.setDamage(arm.getMaxDamage() - 1);
 			SuitManager.setLoadout(p, l.with(SuitSlot.RIGHT_ARM, arm));
-			for (int i = 0; i < 12; i++) SuitManager.damage(p, 8);
+			for (int i = 0; i < 12; i++) dev.orbitwright.suit.SuitWear.hit(p, p.getDamageSources().generic(), 8);
 			return null;
 		});
 		ticks(5);

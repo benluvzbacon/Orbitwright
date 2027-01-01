@@ -193,9 +193,16 @@ final class SkyTextures {
 
 	private static final float[][] CRATERS = {{2.6f, .60f, .060f}, {5.8f, .72f, .075f}, {12.5f, .80f, .085f}, {27, .85f, .09f}, {58, .9f, .09f}};
 
-	/** Height of the ground (radius = 1) and its brightness; the side that faces the Earth is +y. */
+	/** Direction of the Earth, seen from the Moon: that side has the dark seas. */
+	private static final Vector3f HOME = dev.orbitwright.space.Voyage.turn(1).transform(new Vector3f(dev.orbitwright.space.Voyage.DIRECTION).negate());
+
+	private static float size(Vector3f v) {
+		return Math.max(Math.abs(v.x), Math.max(Math.abs(v.y), Math.abs(v.z)));
+	}
+
+	/** Height of the ground on a point of the cube (half an edge = 1) and its brightness. */
 	private static float lunar(Vector3f d, float[] light) {
-		float near = Cosmos.smooth(-.35f, .75f, d.y), basin = Noise.fbm(d.x * 1.55f + 4, d.y * 1.55f, d.z * 1.55f, 6, 510) + .42f * near - .30f;
+		float near = Cosmos.smooth(-.35f, .75f, d.dot(HOME) / d.length()), basin = Noise.fbm(d.x * 1.55f + 4, d.y * 1.55f, d.z * 1.55f, 6, 510) + .42f * near - .30f;
 		float sea = Cosmos.smooth(.02f, .20f, basin), rough = Noise.fbm(d.x * 6, d.y * 6, d.z * 6, 6, 520);
 		float h = rough * .0055f * (1 - .86f * sea) - sea * .004f, bright = .80f + .10f * Noise.fbm(d.x * 9, d.y * 9, d.z * 9, 5, 530) - sea * (.36f + .07f * rough);
 		Vector3f c = new Vector3f();
@@ -206,7 +213,7 @@ final class SkyTextures {
 				int cx = ix + a, cy = iy + b, cz = iz + e, seed = 540 + s * 10;
 				if (Noise.unit(cx, cy, cz * 31 + seed) > CRATERS[s][1] * (1 - .62f * sea)) continue;
 				c.set(cx + Noise.unit(cx, cy, cz * 31 + seed + 1), cy + Noise.unit(cx, cy, cz * 31 + seed + 2), cz + Noise.unit(cx, cy, cz * 31 + seed + 3));
-				float len = c.length();
+				float len = size(c);
 				if (Math.abs(len - f) > .5f) continue;
 				c.mul(f / len);
 				float u = Noise.unit(cx, cy, cz * 31 + seed + 4), r = .13f + .36f * u * u, t = c.distance(x, y, z) / r;
@@ -230,6 +237,18 @@ final class SkyTextures {
 		return h;
 	}
 
+	/** Direction the face looks that this point is on. */
+	private static void face(Vector3f p) {
+		float x = Math.abs(p.x), y = Math.abs(p.y), z = Math.abs(p.z);
+		if (y >= x && y >= z) p.set(0, Math.signum(p.y), 0);
+		else if (x >= z) p.set(Math.signum(p.x), 0, 0);
+		else p.set(0, 0, Math.signum(p.z));
+	}
+
+	private static Vector3f place(int px, int py, int n, Vector3f face, float height, Vector3f out) {
+		return Cosmos.cube(Cosmos.direction(edge(px, n), edge(py, n), out)).fma(height, face);
+	}
+
 	private static Rows moon(int n) {
 		return (out, from, to) -> {
 			int rows = to - from + 2;
@@ -237,17 +256,20 @@ final class SkyTextures {
 			float[] light = new float[1];
 			Vector3f d = new Vector3f(), a = new Vector3f(), b = new Vector3f(), c = new Vector3f();
 			for (int y = 0; y < rows; y++) for (int x = 0; x < n + 2; x++) {
-				h[y][x] = lunar(Cosmos.direction(edge(x - 1, n), edge(y + from - 1, n), d), light);
+				h[y][x] = lunar(Cosmos.cube(Cosmos.direction(edge(x - 1, n), edge(y + from - 1, n), d)), light);
 				l[y][x] = light[0];
 			}
 			for (int y = 1; y < rows - 1; y++) for (int x = 1; x <= n; x++) {
 				int px = x - 1, py = y + from - 1;
-				Cosmos.direction(edge(px + 1, n), edge(py, n), a).mul(1 + h[y][x + 1]).sub(Cosmos.direction(edge(px - 1, n), edge(py, n), d).mul(1 + h[y][x - 1]));
-				Cosmos.direction(edge(px, n), edge(py + 1, n), b).mul(1 + h[y + 1][x]).sub(Cosmos.direction(edge(px, n), edge(py - 1, n), d).mul(1 + h[y - 1][x]));
-				Cosmos.direction(edge(px, n), edge(py, n), c);
+				Cosmos.cube(Cosmos.direction(edge(px, n), edge(py, n), c));
+				face(c);
+				place(px + 1, py, n, c, h[y][x + 1], a).sub(place(px - 1, py, n, c, h[y][x - 1], d));
+				place(px, py + 1, n, c, h[y + 1][x], b).sub(place(px, py - 1, n, c, h[y - 1][x], d));
 				b.cross(a);
 				if (b.dot(c) < 0) b.negate();
-				b.normalize().lerp(c, -.9f).normalize();                          // relief a little stronger than real
+				b.normalize();
+				if (b.dot(c) < .6f) b.set(c);                                     // a neighbour around the edge is no slope
+				else b.lerp(c, -.9f).normalize();                                 // relief a little stronger than real
 				out[py * n + px] = argb(l[y][x], b.x * .5f + .5f, b.y * .5f + .5f, b.z * .5f + .5f);
 			}
 		};

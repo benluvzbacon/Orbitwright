@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PCP",
+  "LSL",
+  "PPP"
+ ],
+ "key": {
+  "P": {
+   "item": "orbitwright:iron_plate"
+  },
+  "C": {
+   "item": "orbitwright:precision_circuit"
+  },
+  "L": {
+   "item": "orbitwright:power_cell"
+  },
+  "S": {
+   "item": "orbitwright:servo_motor"
+  }
+ },
+ "result": {
+  "id": "orbitwright:robot_dock",
+  "count": 1
+ }
+}

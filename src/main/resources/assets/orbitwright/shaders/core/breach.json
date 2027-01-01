@@ -1,0 +1,104 @@
+{
+ "vertex": "orbitwright:space",
+ "fragment": "orbitwright:breach",
+ "samplers": [],
+ "uniforms": [
+  {
+   "name": "Inv",
+   "type": "matrix4x4",
+   "count": 16,
+   "values": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "Rift",
+   "type": "float",
+   "count": 3,
+   "values": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Air",
+   "type": "float",
+   "count": 3,
+   "values": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Gate",
+   "type": "float",
+   "count": 4,
+   "values": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Front",
+   "type": "float",
+   "count": 3,
+   "values": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Look",
+   "type": "float",
+   "count": 4,
+   "values": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Time",
+   "type": "float",
+   "count": 4,
+   "values": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Sky",
+   "type": "float",
+   "count": 4,
+   "values": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

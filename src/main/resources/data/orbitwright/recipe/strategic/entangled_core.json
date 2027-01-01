@@ -1,0 +1,35 @@
+{
+ "type": "orbitwright:strategic",
+ "ingredients": [
+  {
+   "ingredient": {
+    "item": "orbitwright:quantum_processor"
+   },
+   "count": 2
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:prism_crystal"
+   },
+   "count": 6
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:exotic_core"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:omega_alloy"
+   },
+   "count": 2
+  }
+ ],
+ "result": {
+  "id": "orbitwright:entangled_core",
+  "count": 1
+ },
+ "energy": 300000,
+ "time": 600
+}

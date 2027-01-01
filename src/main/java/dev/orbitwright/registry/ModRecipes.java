@@ -15,6 +15,9 @@ public final class ModRecipes {
 	public static final RecipeSerializer<FabricatingRecipe> FABRICATING_SERIALIZER = Registry.register(Registries.RECIPE_SERIALIZER, Orbitwright.id("fabricating"), new FabricatingRecipe.Serializer());
 	public static final RecipeSerializer<GantryRecipe> GANTRY_SERIALIZER = Registry.register(Registries.RECIPE_SERIALIZER, Orbitwright.id("gantry_assembly"), new GantryRecipe.Serializer());
 
+	public static final RecipeType<dev.orbitwright.recipe.StrategicRecipe> STRATEGIC = type("strategic");
+	public static final RecipeSerializer<dev.orbitwright.recipe.StrategicRecipe> STRATEGIC_SERIALIZER = Registry.register(Registries.RECIPE_SERIALIZER, Orbitwright.id("strategic"), new dev.orbitwright.recipe.StrategicRecipe.Serializer());
+
 	private static <T extends Recipe<?>> RecipeType<T> type(String name) {
 		return Registry.register(Registries.RECIPE_TYPE, Orbitwright.id(name), new RecipeType<T>() {
 			@Override

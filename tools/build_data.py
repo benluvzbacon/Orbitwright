@@ -1,6 +1,6 @@
 """Writes every JSON file of the mod: models, block states, language, recipes, loot, tags, world generation, advancements."""
 import json, os, shutil
-import quests
+import quests, multiverse
 BASE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'src/main/resources')
 NS = 'orbitwright'
 n_files = 0
@@ -20,7 +20,7 @@ ID = lambda n: n if ':' in n else (S(n) if n in OWN else 'minecraft:' + n)
 SUITS = ['mk_1', 'mk_2', 'mk_3', 'mk_4', 'mk_5', 'mk_42', 'mk_43', 'mk_44', 'mk_50', 'mk_85']
 SLOTS = ['helmet', 'chestplate', 'left_arm', 'right_arm', 'left_leg', 'right_leg']
 MACHINES = {'flux_core_generator': 'Flux Core Generator', 'energy_storage': 'Energy Storage Unit', 'component_fabricator': 'Suit Component Fabricator', 'assembly_table': 'Advanced Assembly Table',
-            'research_computer': 'Research Computer', 'holo_display': 'Holographic Suit Display', 'charging_station': 'Suit Charging Station', 'armor_bay': 'Armor Bay', 'forge_anvil': 'Forge Anvil'}
+            'research_computer': 'Research Computer', 'holo_display': 'Holographic Suit Display', 'charging_station': 'Suit Charging Station', 'armor_bay': 'Armor Bay', 'robot_dock': 'Robot Charging Station', 'forge_anvil': 'Forge Anvil'}
 ORES = {'titanium_ore': ('Titanium Ore', 'stone', 'titanium'), 'deepslate_titanium_ore': ('Deepslate Titanium Ore', 'deepslate', 'titanium'),
         'palladium_ore': ('Palladium Ore', 'stone', 'palladium'), 'deepslate_palladium_ore': ('Deepslate Palladium Ore', 'deepslate', 'palladium')}
 ITEMS = dict(quest_book='Quest Book', scrap_metal='Scrap Metal', raw_titanium='Raw Titanium', titanium_ingot='Titanium Ingot', raw_palladium='Raw Palladium', palladium_ingot='Palladium Ingot', gold_titanium_ingot='Gold-Titanium Alloy Ingot',
@@ -29,9 +29,9 @@ ITEMS = dict(quest_book='Quest Book', scrap_metal='Scrap Metal', raw_titanium='R
              power_cell='Power Cell', data_chip='Research Data Chip', mini_flux_core='Miniature Flux Core', palladium_core='Palladium Reactor Core', flux_core='Flux Core', exotic_core='Exotic Matter Core',
              orbital_uplink='Orbital Uplink "Cradle"', jim_earpiece='JIM Earpiece', helium_3='Helium-3', fusion_core='Helium-3 Fusion Core', reactor_upgrade='Reactor Output Upgrade', thruster_upgrade='Thruster Efficiency Upgrade', pulsar_upgrade='Pulsar Focus Upgrade', plating_upgrade='Reinforced Plating Upgrade')
 MOON = dict(moon_dust='Moon Dust', lunar_rock='Lunar Rock', lunar_basalt='Lunar Basalt', lunar_titanium_ore='Lunar Titanium Ore', lunar_ice='Lunar Ice', helium_crystal='Helium-3 Crystal', habitat_panel='Habitat Panel', habitat_lamp='Habitat Lamp', gold_foil='Gold Foil', life_support_unit='Life Support Unit')
-SITES = dict(lunar_landing_site=(14, 5, 730114, 'Landing Site'), lunar_research_station=(26, 9, 730226, 'Abandoned Research Station'), lunar_foundry=(38, 14, 730338, 'Orbitwright Foundry'))
+SITES = dict(lunar_landing_site=(14, 5, 730114, 'Landing Site'), lunar_research_station=(26, 9, 730226, 'Abandoned Research Station'), lunar_foundry=(38, 14, 730338, 'Stark Solutions Foundry'))
 PIECES = [f'{s}_{p}' for s in SUITS for p in SLOTS]
-OWN = {*ITEMS, *MACHINES, *ORES, *PIECES, *MOON, 'assembly_gantry', 'power_cable', 'titanium_block', 'mk_5_case', 'starship', 'forging_hammer'}
+OWN = {*multiverse.ITEMS, *multiverse.BLOCKS, *multiverse.MACHINES, *ITEMS, *MACHINES, *ORES, *PIECES, *MOON, 'assembly_gantry', 'power_cable', 'titanium_block', 'mk_5_case', 'starship', 'forging_hammer', 'workshop_bot'}
 
 
 # ---------------------------------------------------------------- models
@@ -43,7 +43,7 @@ def models():
     block_display = {'gui': {'rotation': [30, 45, 0], 'translation': [0, 0, 0], 'scale': [.625] * 3}, 'ground': {'rotation': [0, 0, 0], 'translation': [0, 3, 0], 'scale': [.3] * 3}, 'fixed': {'rotation': [0, 180, 0], 'translation': [0, 0, 0], 'scale': [.5] * 3},
                      'thirdperson_righthand': {'rotation': [75, 45, 0], 'translation': [0, 2.5, 0], 'scale': [.375] * 3}, 'firstperson_righthand': {'rotation': [0, 45, 0], 'translation': [0, 0, 0], 'scale': [.4] * 3},
                      'firstperson_lefthand': {'rotation': [0, 225, 0], 'translation': [0, 0, 0], 'scale': [.4] * 3}, 'head': {'scale': [1, 1, 1]}}
-    for m in (*MACHINES, 'assembly_gantry', 'mk_5_case', 'starship'): w(f'{A}/models/item/{m}.json', {'parent': 'minecraft:builtin/entity', 'textures': {'particle': S('block/machine')}, 'display': block_display})
+    for m in (*MACHINES, *multiverse.MACHINES, 'assembly_gantry', 'mk_5_case', 'starship', 'workshop_bot'): w(f'{A}/models/item/{m}.json', {'parent': 'minecraft:builtin/entity', 'textures': {'particle': S('block/machine')}, 'display': block_display})
     # held like any tool, but it is a real model
     w(f'{A}/models/item/forging_hammer.json', {'parent': 'minecraft:builtin/entity', 'textures': {'particle': S('block/machine')}, 'display': {
         'thirdperson_righthand': {'rotation': [0, -90, 55], 'translation': [0, 4, .5], 'scale': [.95] * 3}, 'thirdperson_lefthand': {'rotation': [0, 90, -55], 'translation': [0, 4, .5], 'scale': [.95] * 3},
@@ -54,7 +54,7 @@ def models():
     for p in PIECES: w(f'{A}/models/item/{p}.json', {'parent': 'minecraft:builtin/entity', 'textures': {'particle': S('block/machine')}, 'display': piece_display})
     # machines are drawn by block entity renderers; the model only supplies break particles
     w(f'{A}/models/block/machine.json', {'textures': {'particle': S('block/machine')}})
-    for m in (*MACHINES, 'assembly_gantry', 'mk_5_case'): w(f'{A}/blockstates/{m}.json', {'variants': {'': {'model': S('block/machine')}}})
+    for m in (*MACHINES, *multiverse.MACHINES, 'assembly_gantry', 'mk_5_case'): w(f'{A}/blockstates/{m}.json', {'variants': {'': {'model': S('block/machine')}}})
     faces = lambda t: {d: {'uv': [0, 0, 16, 16], 'texture': t, 'cullface': d} for d in ('north', 'south', 'east', 'west', 'up', 'down')}
     for o, (_, base, metal) in ORES.items():
         side = 'minecraft:block/' + base; f = faces('#base')
@@ -88,7 +88,7 @@ def models():
         for f in m['faces'].values(): f.pop('cullface', None)
     w(f'{A}/models/item/power_cable.json', {'parent': 'minecraft:block/block', 'textures': {'cable': S('block/power_cable'), 'core': S('block/power_cable_core'), 'particle': S('block/power_cable')}, 'elements': [core, arm, back],
                                             'display': {'gui': {'rotation': [30, 225, 0], 'scale': [.9] * 3}}})
-    for p, k in dict(thruster=[f'thruster_{i}' for i in range(6)], plasma=[f'plasma_{i}' for i in range(4)], shockwave=['shockwave'], spark=['spark'], nanite=['nanite'], steam=[f'steam_{i}' for i in range(4)], haze=[f'steam_{i}' for i in range(4)], moon_dust=[f'moon_dust_{i}' for i in range(3)], arc=[f'arc_{i}' for i in range(4)]).items(): w(f'{A}/particles/{p}.json', {'textures': [S(x) for x in k]})
+    for p, k in dict(thruster=[f'thruster_{i}' for i in range(6)], plasma=[f'plasma_{i}' for i in range(4)], shockwave=['shockwave'], spark=['spark'], nanite=['nanite'], flake=['flake'], steam=[f'steam_{i}' for i in range(4)], haze=[f'steam_{i}' for i in range(4)], moon_dust=[f'moon_dust_{i}' for i in range(3)], arc=[f'arc_{i}' for i in range(4)]).items(): w(f'{A}/particles/{p}.json', {'textures': [S(x) for x in k]})
 
 
 # ---------------------------------------------------------------- recipes
@@ -113,6 +113,7 @@ CRAFT.update(
     holo_display=([' A ', 'CGC', 'PPP'], dict(A='amethyst_shard', C='precision_circuit', G='glass', P='iron_plate'), 'holo_display', 1),
     charging_station=(['L L', 'SCS', 'PPP'], dict(L='power_cell', S='servo_motor', C='precision_circuit', P='iron_plate'), 'charging_station', 1),
     armor_bay=(['PLP', 'GCG', 'PSP'], dict(P='titanium_plate', L='power_cell', G='glass', C='charging_station', S='servo_motor'), 'armor_bay', 1),
+    robot_dock=(['PCP', 'LSL', 'PPP'], dict(P='iron_plate', C='precision_circuit', L='power_cell', S='servo_motor'), 'robot_dock', 1),
     forging_hammer=(['III', 'ISI', ' S '], dict(I='iron_ingot', S='stick'), 'forging_hammer', 1), forge_anvil=(['SBS', 'SFS', 'CCC'], dict(S='scrap_metal', B='iron_block', F='campfire', C='cobblestone'), 'forge_anvil', 1),
     jim_earpiece=([' RC', 'PDA', ' P '], dict(R='redstone', C='precision_circuit', P='iron_plate', D='data_chip', A='amethyst_shard'), 'jim_earpiece', 1),
     starship=(['TGT', 'FRF', 'HCH'], dict(T='gold_titanium_plate', G='glass', F='flight_thruster', R='flux_core', H='heavy_servo', C='research_computer'), 'starship', 1),
@@ -129,6 +130,7 @@ FAB = dict(     # ingredients, result count, energy, ticks
     hud_visor=(dict(glass_pane=3, precision_circuit=2, amethyst_shard=1, titanium_plate=1), 1, 4000, 80), pulsar_emitter=(dict(titanium_plate=2, precision_circuit=1, power_cell=1, amethyst_shard=2), 1, 8000, 120),
     flight_thruster=(dict(titanium_plate=3, servo_motor=1, power_cell=1, blaze_powder=2), 1, 8000, 120), flux_core=(dict(palladium_core=1, power_cell=2, precision_circuit=3, titanium_plate=4), 1, 20000, 200),
     quantum_processor=(dict(precision_circuit=3, diamond=1, ender_pearl=1, amethyst_shard=4), 1, 16000, 160), nanites=(dict(gold_titanium_ingot=3, quantum_processor=1, redstone=8, netherite_scrap=1), 16, 40000, 240),
+    workshop_bot=(dict(minecart=1, heavy_servo=2, servo_motor=6, precision_circuit=4, iron_plate=8, power_cell=4), 1, 30000, 300),
     orbital_uplink=(dict(heavy_servo=6, flux_core=3, quantum_processor=6, netherite_ingot=4, gold_titanium_plate=48, flight_thruster=6), 1, 900000, 900),
     exotic_core=(dict(flux_core=1, nether_star=1, palladium_ingot=8, amethyst_shard=16, quantum_processor=2), 1, 200000, 600),
     fusion_core=(dict(exotic_core=1, helium_3=12, quantum_processor=2, gold_titanium_plate=6), 1, 400000, 900),
@@ -136,6 +138,8 @@ FAB = dict(     # ingredients, result count, energy, ticks
     pulsar_upgrade=(dict(pulsar_emitter=2, quantum_processor=1, gold_titanium_plate=2), 1, 40000, 240), plating_upgrade=(dict(gold_titanium_plate=8, hydraulic_piston=2, netherite_scrap=1, precision_circuit=2), 1, 40000, 240))
 G = lambda h, c, a, l, e, t: dict(helmet=h, chest=c, arms=a, legs=l, energy=e, time=t)
 IP, TP, GT, SV, HY, CI, VI, EM, TH, QP, NA = 'iron_plate', 'titanium_plate', 'gold_titanium_plate', 'servo_motor', 'hydraulic_piston', 'precision_circuit', 'hud_visor', 'pulsar_emitter', 'flight_thruster', 'quantum_processor', 'nanites'
+FAB.update(multiverse.FAB)
+
 GANTRY = dict(
     # not made in the gantry at all, but on an anvil: see ForgeBlockEntity
     mk_1=G({'scrap_metal': 6, 'leather': 1}, {'scrap_metal': 12, 'mini_flux_core': 1, 'leather': 2}, {'scrap_metal': 16, 'redstone': 4, 'flint_and_steel': 1}, {'scrap_metal': 18, 'piston': 2}, 0, 900),
@@ -190,8 +194,8 @@ def world():
             {'type': 'minecraft:item', 'name': S(o), 'conditions': [{'condition': 'minecraft:match_tool', 'predicate': {'predicates': {'minecraft:enchantments': [{'enchantments': 'minecraft:silk_touch', 'levels': {'min': 1}}]}}}]},
             {'type': 'minecraft:item', 'name': S(drop), 'functions': [*([{'function': 'minecraft:set_count', 'count': {'type': 'minecraft:uniform', 'min': many[0], 'max': many[1]}}] if many else []), {'function': 'minecraft:apply_bonus', 'enchantment': 'minecraft:fortune', 'formula': 'minecraft:ore_drops'}, {'function': 'minecraft:explosion_decay'}]}]}]}]})
     tag = lambda path, vals: w(f'data/{path}.json', {'replace': False, 'values': vals})
-    tag('minecraft/tags/block/mineable/pickaxe', [S(b) for b in (*blocks, *ORES, 'lunar_titanium_ore', 'helium_crystal') if b != 'moon_dust'])
-    tag('minecraft/tags/block/mineable/shovel', [S('moon_dust')])
+    tag('minecraft/tags/block/mineable/pickaxe', [S(b) for b in (*blocks, *ORES, 'lunar_titanium_ore', 'helium_crystal', *(b for b in (*multiverse.BLOCKS, *multiverse.MACHINES) if b not in ('ash', 'lumen_moss', 'lumen_stem', 'lumen_cap', 'prism_sand'))) if b != 'moon_dust'])
+    tag('minecraft/tags/block/mineable/shovel', [S('moon_dust'), S('ash'), S('prism_sand')]); tag('minecraft/tags/block/mineable/hoe', [S('lumen_moss'), S('lumen_cap')]); tag('minecraft/tags/block/mineable/axe', [S('lumen_stem')]); tag('minecraft/tags/block/needs_diamond_tool', [S(o) for o in multiverse.ORES])
     tag('minecraft/tags/block/needs_iron_tool', [S(o) for o in (*ORES, 'lunar_titanium_ore')] + [S('titanium_block')]); tag('minecraft/tags/block/needs_stone_tool', [S(b) for b in (*MACHINES, 'assembly_gantry')])
     tag('minecraft/tags/block/beacon_base_blocks', [S('titanium_block')]); tag('minecraft/tags/block/features_cannot_replace', [S('assembly_gantry')])
     for kind in ('block', 'item'):
@@ -209,14 +213,14 @@ def world():
         w(f'{DT}/worldgen/placed_feature/{m}_ore.json', {'feature': S(f'{m}_ore'), 'placement': [{'type': 'minecraft:count', 'count': count}, {'type': 'minecraft:in_square'},
             {'type': 'minecraft:height_range', 'height': {'type': 'minecraft:trapezoid', 'min_inclusive': {'absolute': lo}, 'max_inclusive': {'absolute': hi}}}, {'type': 'minecraft:biome'}]})
 
-    moon()
+    moon(); multiverse.write(w, S, ID)
 
 
 # ---------------------------------------------------------------- the Moon
 LOGS = {
     'lunar_landing_site': ('Checklist, Page 40', 'Unknown', ['Flag: planted. Took both of us. The ground is hard as concrete a hand below the dust.', 'If you read this: the Earth never moves in this sky. Keep it at the same place in your visor and you will never be lost.']),
-    'lunar_research_station': ('Station Log', 'Dr. E. Halvorsen', ['Day 212. The drill broke through again. There are halls down there, old lava tubes. Some have an opening in the plain. Look for the round, black holes.', 'Day 219. Blue crystals on the walls, where the sun has never been. They glow. The lab says helium-3. Orbitwright wants all of it.', 'Day 240. Micrometeorites in module A. We leave with the last lander. The dust is already on the floor.']),
-    'lunar_foundry': ('Site 7 Briefing', 'Orbitwright', ['Welcome to Site 7. The hall and the garden have air as long as the Life Support Unit runs. Outside they do not.', 'Helium-3 goes into the fabricator with an Exotic Matter Core. The result runs a generator at 2400 SE per tick and never burns out.', 'You weigh a sixth up here. Your boots do not know that. Land early.'])}
+    'lunar_research_station': ('Station Log', 'Dr. E. Halvorsen', ['Day 212. The drill broke through again. There are halls down there, old lava tubes. Some have an opening in the plain. Look for the round, black holes.', 'Day 219. Blue crystals on the walls, where the sun has never been. They glow. The lab says helium-3. Stark Solutions wants all of it.', 'Day 240. Micrometeorites in module A. We leave with the last lander. The dust is already on the floor.']),
+    'lunar_foundry': ('Site 7 Briefing', 'Stark Solutions', ['Welcome to Site 7. The hall and the garden have air as long as the Life Support Unit runs. Outside they do not.', 'Helium-3 goes into the fabricator with an Exotic Matter Core. The result runs a generator at 2400 SE per tick and never burns out.', 'You weigh a sixth up here. Your boots do not know that. Land early.'])}
 
 
 def moon():
@@ -246,7 +250,7 @@ LOOT = dict(lunar_landing_site=(4, 7, [('gold_foil', 10, 2, 6), ('iron_plate', 1
 
 
 ADV = [  # id, parent, icon, title, text, frame, item that completes it
-    ('root', None, 'mini_flux_core', 'Orbitwright', 'Build a miniature flux core', 'task', 'mini_flux_core'),
+    ('root', None, 'mini_flux_core', 'Stark Solutions', 'Build a miniature flux core', 'task', 'mini_flux_core'),
     ('titanium', 'root', 'titanium_ingot', 'Better Than Iron', 'Smelt a titanium ingot', 'task', 'titanium_ingot'),
     ('power', 'root', 'flux_core_generator', 'Clean Energy', 'Craft a Flux Core Generator', 'task', 'flux_core_generator'),
     ('gantry', 'power', 'assembly_gantry', 'The Workshop', 'Craft the Assembly Gantry', 'goal', 'assembly_gantry'),
@@ -260,6 +264,9 @@ ADV = [  # id, parent, icon, title, text, frame, item that completes it
     ('orbital', 'mk_44', 'orbital_uplink', 'Long Way Down', 'Link up with the Mammoth carrier in orbit', 'challenge', 'orbital_uplink'),
     ('armory', 'mk_3', 'armor_bay', 'Suit Gallery', 'Craft an Armor Bay to put a suit away in', 'task', 'armor_bay'),
     ('jim', 'armory', 'jim_earpiece', 'Good Company', 'Craft a JIM Earpiece. Write "Jim call MK 3" into the chat', 'goal', 'jim_earpiece'),
+    ('bot', 'gantry', 'workshop_bot', 'Dummy, Come Here', 'Build DUM-E, a robot that repairs your suits', 'goal', 'workshop_bot'),
+    ('bot_repair', 'bot', 'iron_plate', 'Good as New', 'Let DUM-E repair the suit you are wearing', 'task', None),
+    ('bot_spray', 'bot', 'sponge', 'I Was Barely on Fire', 'Have DUM-E put you out', 'goal', None),
     ('exotic', 'computer', 'exotic_core', 'Exotic Matter', 'Create a reactor core that never burns out', 'goal', 'exotic_core'),
     ('nanotech', 'exotic', 'mk_50_helmet', 'Liquid Metal', 'Assemble the nanotech MK 50', 'challenge', 'mk_50_chestplate'),
     ('mk_85', 'nanotech', 'mk_85_helmet', 'The Last Word', 'Assemble the MK 85', 'challenge', 'mk_85_chestplate'),
@@ -270,9 +277,9 @@ ADV = [  # id, parent, icon, title, text, frame, item that completes it
 
 
 def advancements(lang):
-    for i, par, icon, title, text, frame, item in ADV:
+    for i, par, icon, title, text, frame, item in (*ADV, *multiverse.ADV):
         lang[f'advancements.{NS}.{i}.title'] = title; lang[f'advancements.{NS}.{i}.description'] = text
-        w(f'{DT}/advancement/{i}.json', {**({'parent': S(par)} if par else {}), 'display': {'icon': {'id': S(icon)}, 'title': {'translate': f'advancements.{NS}.{i}.title'}, 'description': {'translate': f'advancements.{NS}.{i}.description'}, 'frame': frame,
+        w(f'{DT}/advancement/{i}.json', {**({'parent': S(par)} if par else {}), 'display': {'icon': {'id': ID(icon)}, 'title': {'translate': f'advancements.{NS}.{i}.title'}, 'description': {'translate': f'advancements.{NS}.{i}.description'}, 'frame': frame,
             **({} if par else {'background': S('textures/block/machine.png')})}, **({'rewards': {'experience': 100}} if i == 'mk_1' else {}), 'criteria': {'forged': {'trigger': 'minecraft:impossible'}} if i == 'mk_1' else {'done': {'trigger': 'minecraft:inventory_changed', 'conditions': {'items': [{'items': S(item)}]}} if item else {'trigger': 'minecraft:impossible'}}})
 
 
@@ -281,7 +288,8 @@ def language():
     for k, v in MACHINES.items(): B(k, v)
     for k, v in (*((k, v[0]) for k, v in ORES.items()), *MOON.items()): B(k, v)
     L[f'item.{NS}.starship'] = 'Peregrine Starfighter'; B('assembly_gantry', 'Assembly Gantry'); B('power_cable', 'Industrial Power Cable'); B('titanium_block', 'Block of Titanium')
-    L[f'itemGroup.{NS}.main'] = 'Orbitwright'; L[f'item.{NS}.suit_piece'] = '%s %s'; L[f'item.{NS}.mk_5_case'] = 'MK 5 Case'; B('mk_5_case', 'MK 5 Case')
+    L[f'item.{NS}.workshop_bot'] = 'DUM-E'
+    L[f'itemGroup.{NS}.main'] = 'Stark Solutions'; L[f'item.{NS}.suit_piece'] = '%s %s'; L[f'item.{NS}.mk_5_case'] = 'MK 5 Case'; B('mk_5_case', 'MK 5 Case')
     num = dict(mk_1='MK 1', mk_2='MK 2', mk_3='MK 3', mk_4='MK 4', mk_5='MK 5', mk_42='MK 42', mk_43='MK 43', mk_44='MK 44', mk_50='MK 50', mk_85='MK 85')
     role = dict(mk_1='Prototype', mk_2='Test Flight', mk_3='Combat', mk_4='Refined', mk_5='Portable', mk_42='Modular', mk_43='Advanced', mk_44='Mammoth', mk_50='Nanotech', mk_85='Flagship')
     info = dict(mk_1='Hand-hammered iron and a flamethrower. Slow, heavy, unforgettable.', mk_2='Bare titanium with real thrusters. Fast, but it ices up at altitude.', mk_3='The first real fighter: corebeam and shoulder missiles.',
@@ -321,11 +329,13 @@ def language():
     Z('mount', 'MOUNT SUIT'); Z('by_hand', 'FORGED BY HAND'); Z('by_hand_1', 'No machine makes this one. Hit an anvil with a Forging Hammer and beat scrap metal into shape.'); Z('by_hand_2', 'Carry all six parts to mount the suit here.')
     L[f'tooltip.{NS}.core'] = 'Generator core: %s SE/t'
     Z('computer.idle', 'SYSTEMS NOMINAL')
+    for k, v in dict(free='FREE', out='AWAY', call='COME TO ME', home='GO HOME', nobody='NO ROBOT', nobody_text='Put a DUM-E near this station and it will move in by itself.', about='Charges a workshop robot. It comes back by itself when its battery runs low, and repairs every damaged suit within 16 blocks.',
+                     battery='Battery', state='Doing', place='Where', orders='Orders', here='here', far='far away', away='%s m away', follows='follows you', stays='stays here').items(): Z('dock.' + k, v)
     for k, v in dict(step_out='STEP OUT', suit_bay='Suit Bay', start='START', pause='PAUSE', resume='RESUME', cancel='CANCEL', collect='COLLECT', suit_up='SUIT UP', materials='REQUIRED COMPONENTS', storage='COMPONENT BAY', suits='SUIT SELECTION', stage='STAGE', power='POWER', draw='Draw: %s SE/t', time_left='%s left', job='%s SE, %s',
                      locked='LOCKED', blueprints='BLUEPRINTS', output='OUTPUT', select_blueprint='Select a blueprint', needs='%s SE, %s s', upgrade='INSTALL', repair='REPAIR', component='COMPONENT', module='MODULE', working='WORKING', insert_piece='Insert a component and an upgrade or plating', cannot='These do not fit together',
                      will_upgrade='Installs: %s', will_repair='Restores 25%% durability per plate', durability='Durability %s / %s', levels='Upgrades', research='RESEARCH', network='POWER NETWORK', generators='Generators', storages='Storage units', consumers='Consumers', production='Output', stored='Stored', gantry='Gantry',
                      researched='UNLOCKED', chips='%s data chips', begin='RESEARCH', researching='RESEARCHING', requires='Requires %s', core='REACTOR CORE', no_core='No core installed', output_rate='%s SE/t', lifetime='Core life', infinite='unlimited', full='Buffer full', charge_slot='CHARGE', network_hint='Connect with power cables',
-                     speed='Top speed', armor='Armor', capacity='Reactor', recharge='Recharge', damage='Pulsar', energy='Energy', special='Special', no_suit='No suit components worn', bay_owner='Listens to %s', bay_empty='This bay is empty', bay_wear='SUIT UP', bay_store='STORE MY SUIT', bay_mending='REPAIRING AND CHARGING', bay_ready='READY', controls='Controls', settings='Settings', gameplay='GAMEPLAY', hud='HUD', picture='PICTURE', done='Done', reset='Defaults', server_only='Gameplay values are set by the server').items(): Z(k, v)
+                     speed='Top speed', armor='Armor', capacity='Reactor', recharge='Recharge', damage='Pulsar', energy='Energy', special='Special', no_suit='No suit components worn', bay_owner='Listens to %s', bay_empty='This bay is empty', bay_wear='SUIT UP', bay_store='STORE MY SUIT', bay_mending='REPAIRING AND CHARGING', bay_ready='READY', controls='Controls', settings='Settings', gameplay='RULES', hud='HUD', picture='PICTURE', events='WORLD', sky='SKY', done='Done', reset='Defaults', server_only='Gameplay values are set by the server').items(): Z(k, v)
     for k, v in {'title': 'CRADLE - ORBITAL DEPLOYMENT', 'pilot': 'PILOT LOCATED: %s', 'search': 'LOCATING PILOT...', 'site': 'LANDING SITE: %s  %s  %s', 'deploy': 'DEPLOY MAMMOTH', 'return': 'RETURN TO ORBIT', 'carrier': 'ORBITAL CARRIER CRADLE', 'energy': 'Energy', 'integrity': 'Integrity',
                  'confirmed': 'Request confirmed. Look up.', 'status.ready': 'In position. Click the map to choose another landing site.', 'status.empty': 'The bay is empty: the Mammoth is not in orbit.', 'status.locked': 'Research the MK 44 at a Research Computer first.', 'status.no_sky': 'No line of sight to orbit from here.',
                  'status.no_site': 'No level, open ground within 40 blocks.', 'status.inbound': 'Your package is already on its way.', 'status.servicing': 'The carrier is repairing and charging the suit.', 'status.worn': 'You are wearing it. Send it back to be repaired and charged.'}.items(): Z('orbital.' + k, v)
@@ -333,18 +343,21 @@ def language():
     C = lambda k, v: L.__setitem__(f'config.{NS}.{k}', v)
     for k, v in dict(flightSpeed='Flight speed', flightAcceleration='Flight acceleration', pulsarDamage='Weapon damage', energyConsumption='Energy consumption', reactorCapacity='Reactor capacity', reactorRecharge='Reactor recharge', abilityCooldown='Ability cooldowns', suitDurability='Suit durability',
                      assemblyTime='Gantry assembly time', weaponsBreakBlocks='Weapons break blocks', requireResearch='Require research', spaceAltitude='Space begins at Y', vacuum='Deadly vacuum', spaceView='Space and planet view', cinematicCamera='Suit-up camera', cameraShake='Camera shake', questTracker='Next quest on screen', hum='Engine and machine hum', jimVoice='JIM speaks aloud', horizon='Distant land', shaders='Light and water', shadows='Shadows', clouds='Volumetric clouds', bloom='Glow', exposure='Brightness', distantLand='Send distant land to players', level_0='Off', level_1='Low', level_2='High', level_3='Ultra', horizon_1='4 km', horizon_2='8 km', horizon_3='16 km', visible='Show HUD', targetBoxes='Target boxes', customCrosshair='Suit crosshair', helmetFrame='Helmet frame', metallicSheen='Metallic reflections', scale='HUD scale', opacity='HUD opacity',
-                     offsetX='Horizontal inset', offsetY='Vertical inset', on='ON', off='OFF').items(): C(k, v)
-    L[f'key.category.{NS}'] = 'Orbitwright'
+                     preset='Graphics preset', preset_0='Low', preset_1='Medium', preset_2='High', preset_3='Ultra', preset_4='Own choice', quality_1='Medium', quality_2='High', quality_3='Ultra', lighting='Advanced lighting', cloudQuality='Cloud quality', cloudDistance='Cloud distance',
+                     volumetric='Light shafts and haze', lightningEffects='Lightning effects', particles='Weather particles', tornadoQuality='Tornado quality', incursionEffects='Incursion effects', celestial='Planet quality', incursions='Incursions', probability='Chance per check (%)', interval='Minutes between checks', scars='Impact swaps some ground',
+                     icing='Icing speed', tornadoChance='Tornado chance (%/min)', tornadoStrength='Tornado strength', tornadoDamage='Tornado damage', tornadoEntities='Tornadoes move creatures', lightningRate='Lightning frequency', offsetX='Horizontal inset', offsetY='Vertical inset', on='ON', off='OFF').items(): C(k, v)
+    L[f'key.category.{NS}'] = 'Stark Solutions'
     for k, v in dict(pulsar_right='Right Pulsar (hold to charge)', pulsar_left='Left Pulsar (hold to charge)', corebeam='Corebeam (hold)', special='Suit Special', flight='Toggle Flight', hover='Hover', target='Lock Target', faceplate='Faceplate / Nanotech', recall='Recall Suit', step_out='Step Out / Leave Suit Standing', suit_bay='Suit Bay', quests='Quest Book').items(): L[f'key.{NS}.{k}'] = v
-    for k, v in dict(locked='Blueprints reset', charged='Suit charged', reloaded='Orbitwright config reloaded', quests_reset='Quest book emptied', quests_done='Quests completed', quests_unknown='Unknown quest: %s', unknown='Unknown suit: %s', done='%s applied to %s player(s)').items(): L[f'command.{NS}.{k}'] = v
+    for k, v in dict(locked='Blueprints reset', charged='Suit charged', reloaded='Stark Solutions config reloaded', quests_reset='Quest book emptied', quests_done='Quests completed', quests_unknown='Unknown quest: %s', unknown='Unknown suit: %s', done='%s applied to %s player(s)').items(): L[f'command.{NS}.{k}'] = v
     for k, a, b in (('pulsar', '%1$s was blasted by a pulsar', '%1$s was blasted by %2$s'), ('corebeam', '%1$s was vaporized', '%1$s was vaporized by %2$s\'s corebeam'), ('flamethrower', '%1$s was roasted', '%1$s was roasted by %2$s'), ('impact', '%1$s was flattened', '%1$s was flattened by %2$s'), ('vacuum', '%1$s ran out of air in space', '%1$s ran out of air in space while fighting %2$s')):
         for suffix, v in (('', a), ('.player', b), ('.item', b)): L[f'death.attack.{NS}.{k}{suffix}'] = v
     for k, v in dict(pulsar_charge='Pulsar charges', pulsar_fire='Pulsar fires', pulsar_impact='Pulsar hits', thruster_start='Thrusters ignite', thruster_loop='Thrusters roar', thruster_stop='Thrusters shut down', sonic_boom='Sonic boom', corebeam_charge='Corebeam charges', corebeam_loop='Corebeam fires',
+                     suit_scratch='Armor is scratched', nano_shed='Nanites crumble', bot_move='Robot drives', bot_chirp='Robot chirps', bot_proud='Robot is proud', bot_sad='Robot is sad', bot_weld='Robot welds', bot_spray='Extinguisher hisses', dock_plug='Robot docks', portal_open='Portal tears open', portal_close='Portal collapses', portal_hum='Portal hums', portal_pulse='Portal pulses', ground_lift='The ground comes loose', world_break='A world breaks apart', new_earth='A new world',
                      laser_loop='Laser cuts', flame_loop='Flamethrower burns', missile_launch='Missiles launch', faceplate='Faceplate moves', equip='Armor locks in place', nano_flow='Nanites flow over the body', nano_retract='Nanites flow back', nano_form='Nanites take shape', nano_spray='Nanites pour out', arm_swing='Robot arm swings', arm_reach='Robot arm reaches', ring_spin='Assembly rings turn', bolt_gun='Bolts are driven in', plate_shut='Armor plates close', frame_dock='Back frame locks on', floor_open='Floor hatches open', recall='Suit answers', power_up='Systems power up', power_down='Systems power down', alarm='Suit alarm', heavy_step='Mammoth stomps',
                      slam='Ground shakes', forge_load='Scrap clatters', forge_bellows='Bellows blow', forge_strike='Hammer strikes', forge_ring='Anvil rings', forge_dull='Cold iron clanks', forge_quench='Hot metal hisses', forge_triumph='Something heavy begins', shield='Shield hums', gantry_servo='Gantry arm moves', gantry_weld='Gantry welds', gantry_stage='Assembly stage completes', gantry_complete='Assembly completes', reactor_hum='Flux core hums',
                      rig_hydraulic='Hydraulics hiss', rig_ratchet='Ratchet clicks', rig_clamp='Clamp closes', rig_hammer='Hammer strikes armor', rig_wrench='Bolts are tightened', rig_steam='Steam escapes', rig_drill='Screws are driven', rig_latch='Latch snaps shut', rig_whir='Servos whir', rig_unfold='Armor unfolds', suit_boot_old='Reactor coughs to life', suit_boot='Suit comes online',
                      case_latch='Case unlatches', case_set='Case is moved', orbital_request='Uplink connects', orbital_entry='Something falls from the sky', retro_burn='Landing thrusters roar', pod_impact='Orbital package lands', pod_open='Armored shell opens', pod_launch='Shell lifts off', trans_lunar='Engines burn', moon_step='Dust crunches', jim_talk='JIM speaks', ship_engine='Ship engines hum', ship_ignite='Ship engines ignite', ship_boost='Ship accelerates', ship_warp='Ship leaps through space', ship_hatch='Canopy moves', ship_cannon='Ship cannon fires', quest_done='Quest completed', quest_claim='Reward collected', ship_land='Ship touches down').items(): L[f'subtitles.{NS}.{k}'] = v
-    for k, v in dict(pulsar_bolt='Pulsar Blast', micro_missile='Micro Missile', suit_piece='Suit Section', orbital_pod='Mammoth Pod', starship='Peregrine Starfighter', standing_suit='Standing Suit').items(): L[f'entity.{NS}.{k}'] = v
+    for k, v in dict(pulsar_bolt='Pulsar Blast', micro_missile='Micro Missile', suit_piece='Suit Section', orbital_pod='Mammoth Pod', starship='Peregrine Starfighter', standing_suit='Standing Suit', workshop_bot='DUM-E').items(): L[f'entity.{NS}.{k}'] = v
     L.update({f'entity.{NS}.standing_suit.state': 'Charge %s%%   Condition %s%%', f'entity.{NS}.standing_suit.use': '%s: step in', f'entity.{NS}.standing_suit.pack': '%s + %s: pack up', f'entity.{NS}.standing_suit.no_charge': 'Charges only in an Armor Bay'})
     for k, v in {'c.ores.titanium': 'Titanium Ores', 'c.ores.palladium': 'Palladium Ores', 'c.ingots.titanium': 'Titanium Ingots', 'c.ingots.palladium': 'Palladium Ingots', 'c.raw_materials.titanium': 'Raw Titanium', 'c.raw_materials.palladium': 'Raw Palladium', 'c.storage_blocks.titanium': 'Titanium Blocks'}.items(): L['tag.item.' + k] = v
     for k, v in dict(moon='The Moon', deep_space='Deep Space').items(): L[f'biome.{NS}.{k}'] = v; L[f'dimension.{NS}.{k}'] = v
@@ -359,11 +372,17 @@ def language():
                      mammoth_servicing='Cradle is still being repaired and charged.', mammoth_no_bay='The Mammoth does not fit in a bay. It goes back into orbit with the Orbital Uplink.', nothing_worn='You are not wearing a suit.', no_free_bay='There is no empty bay for it.', return_mixed='Those parts belong to different suits. I can only store a whole one.',
                      return_ground='Please land first.', return_orbit='Returning the Mammoth to orbit.', **{'return': 'Taking the %s back to its bay.'}, list='%s of %s bays hold a suit:', list_one='%s of %s bays holds a suit:', list_line='%s   charge %s%%, condition %s%%, %s m away', list_far='%s   charge %s%%, condition %s%%, %s', list_orbit='MK 44   in orbit').items(): J(k, v)
     J('in', 'on %s')
+    for k, v in dict(bot_none='You have no robot yet. A fabricator can print one.', bot_lost='I cannot find DUM-E anywhere.', bot_far='DUM-E is far away. I am fetching it.', bot_comes='DUM-E is on its way.', bot_there='DUM-E is right behind you.', bot_no_room='There is no room for DUM-E here.',
+                     bot_flat='DUM-E has an empty battery. Put it on its charging station or give it a power cell.', bot_home='Sending DUM-E back to its charging station.', bot_stays='DUM-E will wait here.', bot_nothing='Your suit looks fine to me, but DUM-E is coming anyway.',
+                     help_bot='Jim call DUM-E, Jim repair my suit, Jim send DUM-E home').items(): J(k, v)
+    T('workshop_bot_1', 'Follows you and repairs the suit you wear'); T('workshop_bot_2', 'Also looks after suits in bays and stands nearby'); T('workshop_bot_3', 'Lives on a Robot Charging Station'); T('workshop_bot_battery', 'Battery %s%%')
+    M('bot_flat', '%s has an empty battery'); M('bot_done', '%s has repaired your suit'); M('bot_not_yours', '%s only listens to %s'); M('bot_follow', '%s follows you'); M('bot_home', '%s drives home'); M('bot_stay', '%s waits here'); M('bot_room', 'There is no room for the robot')
+    for k, v in {'state': 'Battery %s%%   %s', 'stay': '%s: send it home', 'come': '%s: follow me', 'pack': '%s + %s: pack it up', 'job.idle': 'Waiting', 'job.drive': 'Driving', 'job.repair': 'Repairing', 'job.spray': 'Putting out a fire', 'job.docked': 'At its station', 'job.flat': 'Battery empty', 'job.charging': 'Charging', 'job.unknown': 'Out of sight'}.items(): L[f'entity.{NS}.workshop_bot.{k}'] = v
     for k, v in dict(overworld='Earth', the_nether='the Nether', the_end='the End', moon='the Moon', deep_space='Deep Space').items(): L[f'place.{NS}.{k}'] = v
     for k, v in dict(title='JIM', call='CALL', back='SEND IT BACK', orbit='CALL FROM ORBIT', none='No suits stored. Build an Armor Bay and use it while you wear a suit.', hint='or write in the chat:  Jim call MK 42', charge='CHARGE', condition='CONDITION', away='%s m away', standing='STANDING', here='In storage', parts='%s of 6 parts', wearing='You are wearing the %s').items(): Z('jim.' + k, v)
     T('earpiece_1', 'Carry it, then write in the chat:'); T('earpiece_2', '"Jim call MK 42"  "Jim send it back"  "Jim status"'); T('earpiece_3', 'Use it to see every stored suit')
     L[f'cinema.{NS}.hint'] = 'Hold %s to skip, hold %s to stop'; L[f'cinema.{NS}.hint_skip'] = 'Hold %s to skip'
-    T('quest_book', 'Tells you what to do next, and how everything is made'); quests.language(L)
+    T('quest_book', 'Tells you what to do next, and how everything is made'); quests.language(L); multiverse.strings(L)
     return L
 
 

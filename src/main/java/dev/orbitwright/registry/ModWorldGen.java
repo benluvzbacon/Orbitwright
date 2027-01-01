@@ -20,6 +20,7 @@ public final class ModWorldGen {
 
 	public static void init() {
 		Registry.register(Registries.CHUNK_GENERATOR, Orbitwright.id("moon"), MoonChunkGenerator.CODEC);
+		Registry.register(Registries.CHUNK_GENERATOR, Orbitwright.id("alternate_earth"), dev.orbitwright.multiverse.AlienChunkGenerator.CODEC);
 		for (String ore : new String[]{"titanium_ore", "palladium_ore"})
 			BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), GenerationStep.Feature.UNDERGROUND_ORES, RegistryKey.of(RegistryKeys.PLACED_FEATURE, Orbitwright.id(ore)));
 	}

@@ -68,7 +68,7 @@ public final class SuitAbilities {
 	static void tick(ServerPlayerEntity p, SuitRuntime r, SuitLoadout l) {
 		for (int i = 0; i < 2; i++) {
 			if (r.cooldown[i] > 0) r.cooldown[i]--;
-			if (r.charge[i] >= 0) r.charge[i]++;
+			if (r.charge[i] >= 0 && p.getRandom().nextFloat() >= .45f * Icing.burden(p)) r.charge[i]++;       // cold emitters load slowly
 			else if (r.held[i] && r.cooldown[i] <= 0 && l.canFire(i == 0)) beginCharge(p, r, i);       // key was pressed while still cooling
 		}
 		if (r.supercharge > 0 && --r.supercharge == 0) SuitFlag.SUPERCHARGED.set(p, false);

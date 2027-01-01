@@ -10,6 +10,7 @@ import dev.orbitwright.registry.ModSounds;
 import dev.orbitwright.suit.SuitLoadout;
 import dev.orbitwright.suit.SuitSlot;
 import dev.orbitwright.suit.SuitType;
+import dev.orbitwright.suit.SuitWear;
 import net.minecraft.component.DataComponentTypes;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityDimensions;
@@ -62,6 +63,9 @@ public class StandingSuitEntity extends Entity {
 	private static final TrackedData<Integer> HULL = DataTracker.registerData(StandingSuitEntity.class, TrackedDataHandlerRegistry.INTEGER);
 	private static final TrackedData<Optional<UUID>> OWNER = DataTracker.registerData(StandingSuitEntity.class, TrackedDataHandlerRegistry.OPTIONAL_UUID);
 
+	/** for each slot how damaged it is in percent, and the marks on it */
+	private static final TrackedData<NbtCompound> WEAR = DataTracker.registerData(StandingSuitEntity.class, TrackedDataHandlerRegistry.NBT_COMPOUND);
+
 	private List<ItemStack> pieces = List.of();
 	private boolean known;
 	/** Client only: whatever the renderer wants to remember. */
@@ -89,9 +93,36 @@ public class StandingSuitEntity extends Entity {
 		}
 		pieces = List.copyOf(all);
 		dataTracker.set(PARTS, parts);
+		show();
+		calculateDimensions();
+	}
+
+	/** Tells the clients how it is doing. */
+	private void show() {
 		dataTracker.set(CHARGE, Jim.charge(pieces));
 		dataTracker.set(HULL, Jim.integrity(pieces));
-		calculateDimensions();
+		NbtCompound wear = new NbtCompound();
+		for (int i = 0; i < pieces.size(); i++) if (pieces.get(i).isDamaged()) {
+			wear.putFloat("d" + i, SuitWear.level(pieces.get(i)));
+			wear.putIntArray("m" + i, SuitWear.marks(pieces.get(i)));
+		}
+		dataTracker.set(WEAR, wear);
+	}
+
+	public float worn(SuitSlot s) {
+		return dataTracker.get(WEAR).getFloat("d" + s.ordinal());
+	}
+
+	public List<Integer> marks(SuitSlot s) {
+		return java.util.Arrays.stream(dataTracker.get(WEAR).getIntArray("m" + s.ordinal())).boxed().toList();
+	}
+
+	/** Somebody works on it. @return whether there was something to repair */
+	public boolean mend(SuitSlot s, int points) {
+		if (phase() != Phase.STANDING || pieces.size() <= s.ordinal() || !SuitWear.mend(pieces.get(s.ordinal()), points)) return false;
+		show();
+		if (getWorld() instanceof ServerWorld w) register(w);
+		return true;
 	}
 
 	// ------------------------------------------------------------------ what it is
@@ -133,6 +164,10 @@ public class StandingSuitEntity extends Entity {
 		return dataTracker.get(OWNER).filter(p.getUuid()::equals).isPresent();
 	}
 
+	public Optional<UUID> owner() {
+		return dataTracker.get(OWNER);
+	}
+
 	public List<ItemStack> pieces() {
 		return pieces;
 	}
@@ -149,6 +184,7 @@ public class StandingSuitEntity extends Entity {
 		builder.add(PARTS, 0);
 		builder.add(CHARGE, 0);
 		builder.add(HULL, 100);
+		builder.add(WEAR, new NbtCompound());
 		builder.add(OWNER, Optional.empty());
 	}
 

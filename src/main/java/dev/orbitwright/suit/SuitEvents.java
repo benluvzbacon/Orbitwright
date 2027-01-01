@@ -14,6 +14,8 @@ import net.minecraft.util.math.Vec3d;
 public final class SuitEvents {
 	public static void init() {
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
+			dev.orbitwright.multiverse.Multiverse.tick(server);
+			dev.orbitwright.workshop.Bots.tick(server);
 			for (ServerPlayerEntity p : server.getPlayerManager().getPlayerList()) {
 				Deployments.tick(p);
 				Space.tick(p);
@@ -22,11 +24,15 @@ public final class SuitEvents {
 				dev.orbitwright.quest.QuestEngine.tick(p);
 			}
 		});
+		ServerLifecycleEvents.SERVER_STARTED.register(dev.orbitwright.multiverse.Homes::open);
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
+			dev.orbitwright.multiverse.Homes.close();
+			dev.orbitwright.multiverse.Escape.clear();
 			SuitManager.clear();
 			Deployments.clear();
 			Space.clear();
 			dev.orbitwright.jim.Jim.clear();
+			dev.orbitwright.workshop.Bots.clear();
 		});
 		ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
 			if (!(entity instanceof ServerPlayerEntity p)) return;

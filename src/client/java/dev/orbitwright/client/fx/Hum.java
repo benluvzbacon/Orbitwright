@@ -1,8 +1,10 @@
 package dev.orbitwright.client.fx;
 
 import dev.orbitwright.block.entity.ChargingStationBlockEntity;
+import dev.orbitwright.block.entity.AnchorBlockEntity;
 import dev.orbitwright.block.entity.GeneratorBlockEntity;
 import dev.orbitwright.block.entity.MachineBlockEntity;
+import dev.orbitwright.block.entity.OmegaForgeBlockEntity;
 import dev.orbitwright.config.OwConfig;
 import dev.orbitwright.registry.ModSounds;
 import net.minecraft.client.MinecraftClient;
@@ -33,7 +35,7 @@ public final class Hum {
 	}
 
 	private static boolean running(MachineBlockEntity be) {
-		return be instanceof GeneratorBlockEntity g ? g.currentOutput() > 0 : be instanceof ChargingStationBlockEntity c && c.charging();
+		return be instanceof GeneratorBlockEntity g ? g.currentOutput() > 0 : be instanceof ChargingStationBlockEntity c ? c.charging() : be instanceof dev.orbitwright.block.entity.RobotDockBlockEntity d ? d.charging() : be instanceof OmegaForgeBlockEntity f ? f.running() : be instanceof AnchorBlockEntity a && a.holding();
 	}
 
 	public static void clear() {
@@ -45,13 +47,13 @@ public final class Hum {
 		private int age;
 
 		Playing(MachineBlockEntity be) {
-			super(ModSounds.REACTOR_HUM, SoundCategory.BLOCKS, SoundInstance.createRandom());
+			super(be instanceof OmegaForgeBlockEntity ? ModSounds.FORGE_RUN : be instanceof AnchorBlockEntity ? ModSounds.ANCHOR_HUM : ModSounds.REACTOR_HUM, SoundCategory.BLOCKS, SoundInstance.createRandom());
 			this.be = be;
 			repeat = true;
 			repeatDelay = 0;
 			volume = .005f;
 			// no two machines side by side in tune
-			pitch = (be instanceof ChargingStationBlockEntity ? 1.38f : 1f) * (.94f + (be.getPos().hashCode() * 31 >>> 8 & 63) / 63f * .12f);
+			pitch = (be instanceof ChargingStationBlockEntity ? 1.38f : be instanceof dev.orbitwright.block.entity.RobotDockBlockEntity ? 1.62f : 1f) * (.94f + (be.getPos().hashCode() * 31 >>> 8 & 63) / 63f * .12f);
 			x = be.getPos().getX() + .5;
 			y = be.getPos().getY() + .5;
 			z = be.getPos().getZ() + .5;

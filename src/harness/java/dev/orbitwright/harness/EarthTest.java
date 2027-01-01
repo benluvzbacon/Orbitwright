@@ -97,6 +97,7 @@ final class EarthTest extends Script {
 		cmd("execute in orbitwright:moon run tp @s 0.5 " + y + " 0.5 0 0");
 		ticks(20);
 		until(600, () -> mc.worldRenderer.isTerrainRenderComplete() && mc.player.isOnGround());
+		until(900, () -> SpaceProbe.charted() && SpaceProbe.ready());             // until then it shows a made-up surface, and the real one blends in over 1.6 s
 		ticks(40);
 		float[] at = call(() -> {
 			Vector3f d = new Vector3f(SpaceProbe.earth()).negate().normalize();

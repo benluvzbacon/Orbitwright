@@ -1,0 +1,11 @@
+{
+ "type": "orbitwright:earth_prisma",
+ "generator": {
+  "type": "orbitwright:alternate_earth",
+  "earth": "prisma",
+  "biome_source": {
+   "type": "minecraft:fixed",
+   "biome": "orbitwright:prisma"
+  }
+ }
+}

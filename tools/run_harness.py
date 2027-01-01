@@ -36,7 +36,7 @@ def launch(name):
     if name == 'installed': extra = ['-Dfabric.modsFolder=' + str(MC / 'mods'), '-Dfabric.addMods=' + str(ROOT / 'build/harness/harness.jar')]
     else:
         extra = []
-        for m in (pathlib.Path(os.environ.get('OW_JAR', ROOT / 'build/libs/Orbitwright-1.21.1.jar')), pathlib.Path(os.environ.get('OW_HARNESS', ROOT / 'build/harness/harness.jar')), MC / 'mods/fabric-api-0.116.17+1.21.1.jar'): shutil.copy2(m, game / 'mods')
+        for m in (pathlib.Path(os.environ.get('OW_JAR', ROOT / 'build/libs/StarkSolutions-1.21.1.jar')), pathlib.Path(os.environ.get('OW_HARNESS', ROOT / 'build/harness/harness.jar')), MC / 'mods/fabric-api-0.116.17+1.21.1.jar'): shutil.copy2(m, game / 'mods')
         # worlds from before version 2 need the private add-on
         if world.exists() and (ROOT / 'build/legacy/Orbitwright-OldWorlds.jar').exists(): shutil.copy2(ROOT / 'build/legacy/Orbitwright-OldWorlds.jar', game / 'mods')
     (game / 'options.txt').write_text('version:3955\npauseOnLostFocus:false\nonboardAccessibility:false\ntutorialStep:none\nskipMultiplayerWarning:true\nrenderDistance:8\nsimulationDistance:6\nguiScale:3\nsoundCategory_master:0.02\nmaxFps:60\nenableVsync:false\njoinedFirstServer:true\nautosaveIndicator:false\nfullscreen:false\ntelemetryOptInExtra:false\n')

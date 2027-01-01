@@ -146,6 +146,7 @@ public final class BayRenderer implements BlockEntityRenderer<ArmorBayBlockEntit
 			int i = slot.ordinal();
 			rig.type[i] = moving ? (be.movingMask() >> i & 1) != 0 ? be.moving() : null : be.heldPiece(slot).getItem() instanceof SuitPieceItem p ? p.suit : null;
 			rig.reveal[i] = 1;
+			dev.orbitwright.client.mesh.Wear.put(rig.wear, slot, moving ? net.minecraft.item.ItemStack.EMPTY : be.heldPiece(slot));
 		}
 	}
 

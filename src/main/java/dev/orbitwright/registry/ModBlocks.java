@@ -29,6 +29,7 @@ public final class ModBlocks {
 	public static final Block COMPUTER = machine("research_computer", Block.createCuboidShape(0, 0, 0, 16, 11, 16), 9, ComputerBlockEntity::new);
 	public static final Block HOLO_DISPLAY = machine("holo_display", Block.createCuboidShape(0, 0, 0, 16, 4, 16), 8, HoloDisplayBlockEntity::new);
 	public static final Block CHARGING_STATION = machine("charging_station", Block.createCuboidShape(0, 0, 0, 16, 3, 16), 9, ChargingStationBlockEntity::new);
+	public static final Block ROBOT_DOCK = machine("robot_dock", VoxelShapes.union(Block.createCuboidShape(0, 0, 0, 16, 2.7, 16), Block.createCuboidShape(1, 2.7, 0, 15, 21, 3)), 8, dev.orbitwright.block.entity.RobotDockBlockEntity::new);
 	public static final Block ARMOR_BAY = register("armor_bay", new ArmorBayBlock(machine().nonOpaque().luminance(s -> 11).pistonBehavior(net.minecraft.block.piston.PistonBehavior.BLOCK)));
 	public static final Block POWER_CABLE = register("power_cable", new PowerCableBlock(AbstractBlock.Settings.create().mapColor(MapColor.BLACK).strength(.6f).sounds(BlockSoundGroup.COPPER).nonOpaque().luminance(s -> 3)));
 	public static final Block SUITCASE = register("mk_5_case", new SuitcaseBlock(AbstractBlock.Settings.create().mapColor(MapColor.RED).strength(.6f, 1200f).sounds(BlockSoundGroup.NETHERITE).nonOpaque().pistonBehavior(net.minecraft.block.piston.PistonBehavior.BLOCK)));
@@ -50,6 +51,41 @@ public final class ModBlocks {
 	public static final Block HABITAT_LAMP = register("habitat_lamp", new Block(AbstractBlock.Settings.create().mapColor(MapColor.WHITE).requiresTool().strength(1.5f, 6f).luminance(s -> 15).sounds(BlockSoundGroup.METAL)));
 	public static final Block GOLD_FOIL = register("gold_foil", new Block(AbstractBlock.Settings.create().mapColor(MapColor.GOLD).strength(.8f, 2f).sounds(BlockSoundGroup.METAL)));
 	public static final Block LIFE_SUPPORT = register("life_support_unit", new LifeSupportBlock(machine().luminance(s -> 10)));
+
+	// machines of the multiverse
+	public static final Block MULTIVERSE_MONITOR = machine("multiverse_monitor", Block.createCuboidShape(0, 0, 0, 16, 14, 16), 9, MonitorBlockEntity::new);
+	public static final Block DIMENSIONAL_SCANNER = machine("dimensional_scanner", Block.createCuboidShape(0, 0, 0, 16, 15, 16), 9, ScannerBlockEntity::new);
+	public static final Block SPATIAL_ANCHOR = machine("spatial_anchor", Block.createCuboidShape(2, 0, 2, 14, 16, 14), 10, AnchorBlockEntity::new);
+	public static final Block OMEGA_FORGE = big("omega_forge", dev.orbitwright.block.BigMachineBlock.FORGE, OmegaForgeBlockEntity::new);
+	public static final Block REALITY_STABILIZER = big("reality_stabilizer", dev.orbitwright.block.BigMachineBlock.STABILIZER, StabilizerBlockEntity::new);
+	public static final Block EARTHBREAKER = big("earthbreaker", dev.orbitwright.block.BigMachineBlock.BREAKER, EarthbreakerBlockEntity::new);
+
+	private static Block big(String name, dev.orbitwright.block.BigMachineBlock.Plan plan, BiFunction<BlockPos, BlockState, ? extends MachineBlockEntity> factory) {
+		return register(name, new dev.orbitwright.block.BigMachineBlock(machine().strength(5f, 1200f).luminance(s -> 9).nonOpaque().pistonBehavior(net.minecraft.block.piston.PistonBehavior.BLOCK), plan, factory));
+	}
+
+	// the other Earths
+	public static final Block ASH = register("ash", new Block(AbstractBlock.Settings.create().mapColor(MapColor.BLACK).strength(.6f).sounds(BlockSoundGroup.SAND)));
+	public static final Block CINDER_ROCK = rock("cinder_rock", MapColor.DARK_RED, BlockSoundGroup.BASALT, 0);
+	public static final Block EMBER_ORE = ore("ember_ore", MapColor.DARK_RED, BlockSoundGroup.BASALT, 7);
+	public static final Block LUMEN_MOSS = register("lumen_moss", new Block(AbstractBlock.Settings.create().mapColor(MapColor.TEAL).strength(.6f).luminance(s -> 3).sounds(BlockSoundGroup.MOSS_BLOCK)));
+	public static final Block VIRIDIAN_ROCK = rock("viridian_rock", MapColor.DARK_AQUA, BlockSoundGroup.TUFF, 0);
+	public static final Block LUMEN_ORE = ore("lumen_ore", MapColor.DARK_AQUA, BlockSoundGroup.TUFF, 8);
+	public static final Block LUMEN_STEM = register("lumen_stem", new net.minecraft.block.PillarBlock(AbstractBlock.Settings.create().mapColor(MapColor.TEAL).strength(1.6f).luminance(s -> 4).sounds(BlockSoundGroup.NETHER_STEM)));
+	public static final Block LUMEN_CAP = register("lumen_cap", new Block(AbstractBlock.Settings.create().mapColor(MapColor.EMERALD_GREEN).strength(.5f).luminance(s -> 12).sounds(BlockSoundGroup.WART_BLOCK)));
+	public static final Block RIME_ROCK = rock("rime_rock", MapColor.LIGHT_BLUE, BlockSoundGroup.CALCITE, 0);
+	public static final Block CRYON_ORE = ore("cryon_ore", MapColor.LIGHT_BLUE, BlockSoundGroup.GLASS, 7);
+	public static final Block PRISM_SAND = register("prism_sand", new Block(AbstractBlock.Settings.create().mapColor(MapColor.PINK).strength(.5f).sounds(BlockSoundGroup.SAND)));
+	public static final Block PRISMITE = rock("prismite", MapColor.PURPLE, BlockSoundGroup.AMETHYST_BLOCK, 2);
+	public static final Block PRISM_ORE = ore("prism_ore", MapColor.PURPLE, BlockSoundGroup.AMETHYST_BLOCK, 9);
+
+	private static Block rock(String name, MapColor colour, BlockSoundGroup sound, int light) {
+		return register(name, new Block(AbstractBlock.Settings.create().mapColor(colour).requiresTool().strength(1.8f, 6f).luminance(s -> light).sounds(sound)));
+	}
+
+	private static Block ore(String name, MapColor colour, BlockSoundGroup sound, int light) {
+		return register(name, new ExperienceDroppingBlock(UniformIntProvider.create(3, 7), AbstractBlock.Settings.create().mapColor(colour).requiresTool().strength(4.5f, 6f).luminance(s -> light).sounds(sound)));
+	}
 
 	private static AbstractBlock.Settings machine() {
 		return AbstractBlock.Settings.create().mapColor(MapColor.IRON_GRAY).requiresTool().sounds(BlockSoundGroup.NETHERITE).strength(3f, 8f);

@@ -26,10 +26,12 @@ import org.joml.Vector3f;
 
 public final class EntityRenderers {
 	public static void init() {
+		EntityRendererRegistry.register(ModEntities.RIFT, RiftRenderer::new);
 		EntityRendererRegistry.register(ModEntities.PULSAR_BOLT, Bolt::new);
 		EntityRendererRegistry.register(ModEntities.MICRO_MISSILE, Missile::new);
 		EntityRendererRegistry.register(ModEntities.SUIT_PIECE, Piece::new);
 		EntityRendererRegistry.register(ModEntities.ORBITAL_POD, PodRenderer::new);
+		EntityRendererRegistry.register(ModEntities.WORKSHOP_BOT, BotRenderer::new);
 		EntityRendererRegistry.register(ModEntities.STANDING_SUIT, StandingSuitRenderer::new);
 		PodRenderer.init();
 		dev.orbitwright.client.ship.StarshipRenderer.init();

@@ -101,7 +101,10 @@ public final class StandingSuitRenderer extends EntityRenderer<StandingSuitEntit
 		boolean heavy = e.heavy(), leaving = e.phase() == StandingSuitEntity.Phase.LEAVING;
 		float t = e.clock(delta), time = e.age + delta, awake = MathHelper.lerp(delta, s.lastAwake, s.awake), breathe = MathHelper.sin(time * .07f);
 		SuitRig rig = s.rig;
-		for (SuitSlot slot : SuitSlot.VALUES) rig.type[slot.ordinal()] = e.type(slot);
+		for (SuitSlot slot : SuitSlot.VALUES) {
+			rig.type[slot.ordinal()] = e.type(slot);
+			dev.orbitwright.client.mesh.Wear.put(rig.wear, slot, e.type(slot), e.worn(slot), e.worn(slot) > 0 ? e.marks(slot) : java.util.List.of());
+		}
 		float look = MathHelper.lerp(delta, s.lastYaw, s.yaw) * MathHelper.RADIANS_PER_DEGREE, tilt = MathHelper.lerp(delta, s.lastPitch, s.pitch) * MathHelper.RADIANS_PER_DEGREE;
 		if (heavy) {
 			float open = MathHelper.lerp(delta, s.lastOpen, s.open);

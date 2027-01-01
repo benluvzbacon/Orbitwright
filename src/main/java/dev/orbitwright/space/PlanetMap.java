@@ -1,5 +1,6 @@
 package dev.orbitwright.space;
 
+import dev.orbitwright.multiverse.Homes;
 import dev.orbitwright.Orbitwright;
 import dev.orbitwright.net.PlanetPayload;
 import dev.orbitwright.net.OwNetworking;
@@ -20,54 +21,71 @@ import java.util.*;
 import java.util.concurrent.CompletableFuture;
 
 /**
- * The planet seen from space is the world itself. The land around the pilot is charted one to one; the rest of the globe is
- * made of the biomes further out, enlarged into continents. The generator can tell the biome of any place without creating a chunk.
+ * The planet seen from space is the world itself. The land around the pilot is charted one to one and is the upper face of
+ * the cube. The other faces carry on from there: the world is folded over the edges. The generator can tell the biome of any place without creating a chunk.
  */
 public final class PlanetMap {
 	/** Pixels along an edge of the chart of the land below, blocks per pixel, blocks along the edge. */
-	public static final int NEAR = 512, STEP = 16, SPAN = NEAR * STEP;
-	/** Pixels along an edge of the octahedral map of the whole globe, and how much larger its features are than in the world. */
-	public static final int GLOBE = 512;
-	private static final float ENLARGED = 3;
+	public static final int NEAR = 1024, STEP = 16, SPAN = NEAR * STEP;
+	/** Pixels along an edge of the octahedral map of the whole cube. */
+	public static final int GLOBE = 768;
 	/** Centres snap to this grid, so pilots who fly together share a chart. */
 	private static final int GRID = 512, KEEP = 4, TASKS = 16;
 
-	private static final Map<Long, PlanetPayload> CACHE = new LinkedHashMap<>(8, .75f, true) {
+	/** A chart belongs to one of the Earths. */
+	private record Spot(int home, int x, int z) { }
+
+	private static final Map<Spot, PlanetPayload> CACHE = new LinkedHashMap<>(8, .75f, true) {
 		@Override
-		protected boolean removeEldestEntry(Map.Entry<Long, PlanetPayload> eldest) {
+		protected boolean removeEldestEntry(Map.Entry<Spot, PlanetPayload> eldest) {
 			return size() > KEEP;
 		}
 	};
-	private static final Map<UUID, Long> SENT = new HashMap<>();
+	private static final Map<UUID, Spot> SENT = new HashMap<>();
 	private static final Set<UUID> BUSY = new HashSet<>();
 
-	/** Offset in the world of a point on the globe, relative to the centre of the chart (which is the +y pole). */
+	/** Offset in the world of a point on the cube, relative to the centre of its upper face. */
 	public static void offset(Vector3f d, int[] out) {
-		float flat = MathHelper.sqrt(d.x * d.x + d.z * d.z), angle = (float) MathHelper.atan2(flat, d.y), k = flat < 1e-6f ? 0 : 1 / flat;
-		// a sphere cannot be unrolled without a cut: the two halves meet along a ragged line that looks like any other border of biomes
-		boolean far = angle > 1.8f + .42f * Noise.fbm(d.x * 2.6f, d.y * 2.6f, d.z * 2.6f, 5, 77);
-		float r = Cosmos.EARTH * (far ? MathHelper.PI - angle : angle) / ENLARGED;
-		out[0] = Math.round(d.x * k * r);
-		out[1] = Math.round(d.z * k * r) + (far ? 14_000 : 0);
+		Cosmos.cube(d);
+		float ax = Math.abs(d.x), az = Math.abs(d.z), sx = d.x < 0 ? -1 : 1, sz = d.z < 0 ? -1 : 1, x = d.x, z = d.z;
+		if (d.y < .9999f) {
+			// A cube cannot be unfolded without cuts. They follow ragged lines that look like any other border of biomes, not the edges.
+			float down = 1 - d.y, rag = Noise.fbm(d.x * 2.6f, d.y * 2.6f, d.z * 2.6f, 5, 77), low = d.y + 1;
+			if (d.y < -.9999f || low < .16f + .5f * rag) {                       // the lower face, and what of it reaches around its edges
+				if (d.y > -.9999f) {
+					if (ax > az) x = sx * (1 + low);
+					else z = sz * (1 + low);
+				}
+				z += 6;
+			} else if (ax - az + .5f * rag * Math.min(1, down * 2.5f) > 0) {
+				z = az >= 1 ? sz * (1 + 1 - ax) : z;
+				x = sx * (1 + down);
+			} else {
+				x = ax >= 1 ? sx * (1 + 1 - az) : x;
+				z = sz * (1 + down);
+			}
+		}
+		out[0] = Math.round(x * Cosmos.EARTH);
+		out[1] = Math.round(z * Cosmos.EARTH);
 	}
 
 	static void tick(ServerPlayerEntity p, boolean away) {
-		ServerWorld earth = p.server.getOverworld();
+		ServerWorld earth = Homes.of(p);
 		if (!away && p.getY() < (earth.isFlat() ? -30 : 120) || BUSY.contains(p.getUuid())) return;
-		Long sent = SENT.get(p.getUuid());
+		Spot sent = SENT.get(p.getUuid());
+		if (sent != null && sent.home != Homes.number(earth.getRegistryKey())) sent = null;            // that was another Earth
 		if (away && sent != null) return;
 		BlockPos at = away ? earth.getSpawnPos() : p.getBlockPos();
 		if (sent != null) {
-			double dx = at.getX() - (int) (sent >> 32), dz = at.getZ() - (int) (long) sent;
-			// far above the ground passes by much slower, see Cosmos.DRIFT
-			if (Math.max(Math.abs(dx), Math.abs(dz)) < (Space.contains(p) ? SPAN * .7 : SPAN / 8.0)) return;
+			double dx = at.getX() - sent.x, dz = at.getZ() - sent.z;
+			// up there the cube is seen as a whole and must not slide under the pilot
+			if (Space.contains(p) || Math.max(Math.abs(dx), Math.abs(dz)) < SPAN / 8.0) return;
 		}
 		chart(p, earth, at.getX(), at.getZ());
 	}
 
 	private static void chart(ServerPlayerEntity p, ServerWorld earth, int x, int z) {
-		int cx = MathHelper.floor((double) x / GRID + .5) * GRID, cz = MathHelper.floor((double) z / GRID + .5) * GRID;
-		long key = (long) cx << 32 | cz & 0xFFFFFFFFL;
+		Spot key = spot(earth, x, z);
 		PlanetPayload known = CACHE.get(key);
 		if (known != null) {
 			SENT.put(p.getUuid(), key);
@@ -77,7 +95,7 @@ public final class PlanetMap {
 		UUID id = p.getUuid();
 		BUSY.add(id);
 		var server = p.server;
-		scan(earth, cx, cz).whenCompleteAsync((map, error) -> {
+		scan(earth, key).whenCompleteAsync((map, error) -> {
 			BUSY.remove(id);
 			if (error != null) {
 				Orbitwright.LOGGER.warn("Could not chart the planet: {}", error.toString());
@@ -92,7 +110,40 @@ public final class PlanetMap {
 		}, server);
 	}
 
-	private static CompletableFuture<PlanetPayload> scan(ServerWorld world, int cx, int cz) {
+	private static Spot spot(ServerWorld earth, int x, int z) {
+		return new Spot(Homes.number(earth.getRegistryKey()), MathHelper.floor((double) x / GRID + .5) * GRID, MathHelper.floor((double) z / GRID + .5) * GRID);
+	}
+
+	/** Charts an Earth nobody has seen yet. */
+	public static void prepare(ServerWorld earth, int x, int z) {
+		Spot key = spot(earth, x, z);
+		scan(earth, key).whenCompleteAsync((map, error) -> {
+			if (error == null) CACHE.put(key, map);
+		}, earth.getServer());
+	}
+
+	private interface Place {
+		Identifier at(int u, int v);
+	}
+
+	/** One of the stripes of a picture. Every other pixel is asked for; those in between only where their neighbours differ. */
+	private static void fill(Identifier[] all, int from, int size, int task, Place place) {
+		int rows = size / TASKS, v0 = task * rows, v1 = v0 + rows;
+		Identifier[] edge = new Identifier[size];                                // the first row of the next stripe, which another thread works on
+		for (int v = v0; v <= v1 && v < size; v += 2) for (int u = 0; u < size; u += 2) {
+			Identifier b = place.at(u, v);
+			if (v < v1) all[from + v * size + u] = b;
+			else edge[u] = b;
+		}
+		for (int v = v0; v < v1; v++) for (int u = (v & 1) == 0 ? 1 : 0; u < size; u += (v & 1) == 0 ? 2 : 1) {
+			int ul = u & ~1, ur = Math.min(ul + 2, size - 2), vu = v & ~1, vd = Math.min(vu + 2, size - 2);
+			Identifier a = all[from + vu * size + ul], b = all[from + vu * size + ur], c = vd < v1 ? all[from + vd * size + ul] : edge[ul], e = vd < v1 ? all[from + vd * size + ur] : edge[ur];
+			all[from + v * size + u] = a == b && a == c && a == e ? a : place.at(u, v);
+		}
+	}
+
+	private static CompletableFuture<PlanetPayload> scan(ServerWorld world, Spot spot) {
+		int cx = spot.x, cz = spot.z;
 		BiomeSource source = world.getChunkManager().getChunkGenerator().getBiomeSource();
 		MultiNoiseUtil.MultiNoiseSampler sampler = world.getChunkManager().getNoiseConfig().getMultiNoiseSampler();
 		boolean flat = world.isFlat();
@@ -103,13 +154,13 @@ public final class PlanetMap {
 			tasks[t] = CompletableFuture.runAsync(() -> {
 				Vector3f d = new Vector3f();
 				int[] at = new int[2];
-				for (int v = task; v < NEAR; v += TASKS) for (int u = 0; u < NEAR; u++) {
-					all[v * NEAR + u] = biome(source, sampler, cx + u * STEP - SPAN / 2 + STEP / 2, cz + v * STEP - SPAN / 2 + STEP / 2);
-				}
-				for (int v = task; v < GLOBE; v += TASKS) for (int u = 0; u < GLOBE; u++) {
+				Place near = (u, v) -> biome(source, sampler, cx + u * STEP - SPAN / 2 + STEP / 2, cz + v * STEP - SPAN / 2 + STEP / 2);
+				Place whole = (u, v) -> {
 					offset(Cosmos.direction((u + .5f) / GLOBE, (v + .5f) / GLOBE, d), at);
-					all[NEAR * NEAR + v * GLOBE + u] = biome(source, sampler, cx + at[0], cz + at[1]);
-				}
+					return biome(source, sampler, cx + at[0], cz + at[1]);
+				};
+				fill(all, 0, NEAR, task, near);
+				fill(all, NEAR * NEAR, GLOBE, task, whole);
 			}, Util.getMainWorkerExecutor());
 		}
 		return CompletableFuture.allOf(tasks).thenApplyAsync(done -> {
@@ -125,7 +176,7 @@ public final class PlanetMap {
 				}
 				cells[n] = (byte) (int) i;
 			}
-			return new PlanetPayload(cx, cz, flat, palette, PlanetPayload.pack(cells));
+			return new PlanetPayload(spot.home, cx, cz, flat, palette, PlanetPayload.pack(cells));
 		}, Util.getMainWorkerExecutor());
 	}
 
@@ -142,6 +193,11 @@ public final class PlanetMap {
 
 	static void forget(UUID player) {
 		SENT.remove(player);
+	}
+
+	/** Everybody gets a new chart. */
+	public static void forgetAll() {
+		SENT.clear();
 	}
 
 	static void clear() {

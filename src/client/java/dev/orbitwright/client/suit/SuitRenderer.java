@@ -152,7 +152,9 @@ public final class SuitRenderer extends FeatureRenderer<AbstractClientPlayerEnti
 		p[4] = arm.yaw;
 		p[5] = arm.roll;
 		if (type == SuitType.MK_44) p[0] = left ? -2.6f : 2.6f;
+		rig.near = true;
 		rig.draw(matrices, buffers, light, net.minecraft.client.render.OverlayTexture.DEFAULT_UV, MeshRenderer.View.WORLD);
+		rig.near = false;
 		float charge = (left ? anim.chargeLeft : anim.chargeRight).get(delta), power = Math.min(1, rig.power);
 		Matrix4f hand = rig.bone(matrices, slot, left ? "left_forearm" : "right_forearm");
 		if (hand != null && type.has(Ability.PULSARS) && (charge > .01f || aim > .02f)) palm(buffers, hand, type, left, charge, aim, 0, power, .36f, player.age + delta);

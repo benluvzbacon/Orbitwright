@@ -79,7 +79,7 @@ final class MoonTest extends Script {
 		cmd("tp @s 200 1000 100 0 40");
 		until(600, () -> SpaceProbe.charted() && SpaceProbe.ready());
 		ticks(60);
-		float[] m = call(() -> angles(new Vec3d(dev.orbitwright.space.Journey.moon())));
+		float[] m = call(() -> angles(new Vec3d(dev.orbitwright.space.Journey.moon(me().getY()))));
 		look(m[0], m[1]);
 		ticks(3);
 		shot("orbit_moon");
@@ -232,7 +232,7 @@ final class MoonTest extends Script {
 			ticks(10);
 			shot("orbit_away");
 		}
-		float[] m = call(() -> angles(new Vec3d(Journey.moon())));
+		float[] m = call(() -> angles(new Vec3d(Journey.moon(me().getY()))));
 		look(m[0], m[1]);
 		ticks(5);
 		if (pictures) shot("orbit_aimed");

@@ -1,0 +1,214 @@
+{
+ "vertex": "orbitwright:space",
+ "fragment": "orbitwright:second_earth",
+ "samplers": [
+  {
+   "name": "Sampler0"
+  }
+ ],
+ "uniforms": [
+  {
+   "name": "Inv",
+   "type": "matrix4x4",
+   "count": 16,
+   "values": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "Spin",
+   "type": "matrix4x4",
+   "count": 16,
+   "values": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "Eye",
+   "type": "float",
+   "count": 4,
+   "values": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Sun",
+   "type": "float",
+   "count": 3,
+   "values": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Land",
+   "type": "float",
+   "count": 3,
+   "values": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "High",
+   "type": "float",
+   "count": 3,
+   "values": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Sea",
+   "type": "float",
+   "count": 3,
+   "values": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Cloud",
+   "type": "float",
+   "count": 3,
+   "values": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Air",
+   "type": "float",
+   "count": 3,
+   "values": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Rift",
+   "type": "float",
+   "count": 3,
+   "values": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Look",
+   "type": "float",
+   "count": 4,
+   "values": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Fade",
+   "type": "float",
+   "count": 4,
+   "values": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Harm",
+   "type": "float",
+   "count": 4,
+   "values": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Sky",
+   "type": "float",
+   "count": 4,
+   "values": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Extra",
+   "type": "float",
+   "count": 4,
+   "values": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Gate",
+   "type": "float",
+   "count": 4,
+   "values": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Front",
+   "type": "float",
+   "count": 3,
+   "values": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

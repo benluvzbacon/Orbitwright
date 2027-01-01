@@ -59,8 +59,12 @@ public final class SuitAnim {
 	private final Blend[] reveal = {new Blend(), new Blend(), new Blend(), new Blend(), new Blend(), new Blend()};
 	public final Blend fly = new Blend(), thrust = new Blend(), boost = new Blend(), tilt = new Blend(), side = new Blend(), aimLeft = new Blend(), aimRight = new Blend(), chargeLeft = new Blend(), chargeRight = new Blend(),
 			corebeam = new Blend(), beam = new Blend(), faceplate = new Blend(), power = new Blend(), special = new Blend(), land = new Blend(), steer = new Blend();
+	/** ice on the plates; how fast it melts */
+	public final Blend ice = new Blend(), melt = new Blend();
+	private float iceBefore;
 	/** nanites: at rest, and the gesture that goes with putting them on */
 	private final Blend still = new Blend(), gesture = new Blend(), pulse = new Blend();
+	private final dev.orbitwright.client.mesh.Wear[] wear = new dev.orbitwright.client.mesh.Wear[6];
 	private int holdLeft, holdRight, lastFlags;
 	private double stride;
 	private boolean first = true, wasGround = true;
@@ -94,6 +98,7 @@ public final class SuitAnim {
 			slot = slot == SuitSlot.HELMET ? slot : SuitSlot.CHEST;
 		}
 		SuitType t = type[slot.ordinal()];
+		if (!machine() && wear[slot.ordinal()] != null && wear[slot.ordinal()].through()) return false;
 		return t != null && Math.min(reveal[slot.ordinal()].now, reveal[slot.ordinal()].last) >= SuitRig.closedAt(t, slot);
 	}
 
@@ -178,6 +183,13 @@ public final class SuitAnim {
 				p.getWorld().addParticle(ModParticles.NANITE, at.x + p.getRandom().nextGaussian() * .16, at.y + p.getRandom().nextGaussian() * .22, at.z + p.getRandom().nextGaussian() * .16, 0, .01, 0);
 			}
 		}
+		for (SuitSlot s : SuitSlot.VALUES) {
+			dev.orbitwright.client.mesh.Wear.put(wear, s, l.get(s));
+			dev.orbitwright.client.mesh.Wear w = wear[s.ordinal()];
+			if (w == null) continue;
+			w.inhabited = true;
+			if (!p.isInvisible() && !retracted) w.shed(p.getWorld(), p.getRandom(), true);
+		}
 		if (moving) still.now = 0;
 		still.to(moving ? 0 : 1, .2f);
 		gesture.to(moving && !retracted && reveal[1].now() < 1 && chestNow != null && chestNow.has(Ability.NANOTECH) ? 1 : 0, .3f);
@@ -219,6 +231,11 @@ public final class SuitAnim {
 		float glow = l.isEmpty() ? 0 : offline ? p.getRandom().nextInt(9) == 0 ? .3f : .06f : SuitFlag.LOW_POWER.in(flags) ? .55f + .35f * MathHelper.sin(p.age * .4f) : SuitFlag.SUPERCHARGED.in(flags) ? 1.25f : 1;
 		power.to(glow, .5f);
 		special.to(SuitFlag.SPECIAL.in(flags) ? 1 : 0, .25f);
+		float cold = dev.orbitwright.suit.Icing.level(p);
+		ice.to(cold, .12f);
+		melt.to(cold < iceBefore - .0005f || cold > .01f && melt.now() > .5f && cold <= iceBefore ? 1 : 0, .06f);
+		dev.orbitwright.client.fx.IceFx.tick(p, cold, iceBefore, melt.now());
+		iceBefore = cold;
 		boolean ground = p.isOnGround();
 		if (ground && !wasGround && SuitFlag.FLYING.in(lastFlags | flags)) land.now = 1;
 		land.to(0, .16f);
@@ -287,7 +304,11 @@ public final class SuitAnim {
 			rig.type[i] = cinema != null && cinema.owns(SuitSlot.VALUES[i]) ? null : type[i];
 			rig.reveal[i] = reveal[i].get(d);
 		}
+		rig.wear = under.wear = wear;
+		if (cinema != null) cinema.rig.wear = wear;
 		rig.power = power.get(d);
+		rig.ice = ice.get(d);
+		rig.melt = melt.get(d);
 		rig.faceplate = ease(faceplate.get(d));
 		rig.flaps = 0;
 		rig.calves = 0;

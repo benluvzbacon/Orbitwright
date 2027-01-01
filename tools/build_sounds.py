@@ -7,6 +7,7 @@ import json, os
 import numpy as np
 import soundfile as sf
 from scipy.signal import butter, sosfilt
+import multiverse_sounds, workshop_sounds
 
 SR = 44100
 ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'src/main/resources/assets/orbitwright')
@@ -229,6 +230,8 @@ def build():
     last = (1174.7, 1318.5, 1480.)[TAKE % 3]
     S['quest_done'] = room(add((0, .42 * bell(587.3, .9, .22)), (.085, .42 * bell(880., 1., .26)), (.17, .52 * bell(last, 1.5, .42)), (.17, .16 * bell(last / 2, 1.5, .5)), (0, .05 * E(filt(noise(.5), 'high', 5200), .12, .2))), .28, .5)
     S['quest_claim'] = room(add(*[(i * .042 + R.uniform(0, .012), (.42 - .03 * i) * bell(f * off(.05), .5, .075)) for i, f in enumerate((1760, 2093, 1975, 2637, 2349, 3136))], (0, .22 * E(sweep(.22, 380, 760, 'tri'), .01, .07))), .2, .3)
+    multiverse_sounds.extra(S, globals())
+    workshop_sounds.extra(S, globals())
     return S
 
 
@@ -239,6 +242,9 @@ ONCE = {'ui_click', 'hud_boot', 'lock_on', 'alarm', 'orbital_request', 'orbital_
         'thruster_loop', 'thruster_air', 'corebeam_loop', 'laser_loop', 'flame_loop', 'reactor_hum', 'cosmos_drone', 'ship_engine'}     # signals, melodies, loops
 OFTEN = {'pulsar_fire', 'ship_cannon', 'pulsar_impact', 'heavy_step', 'moon_step', 'equip', 'faceplate', 'rig_latch', 'rig_clamp', 'rig_unfold', 'rig_whir', 'rig_hydraulic', 'rig_hammer', 'gantry_weld', 'gantry_servo', 'forge_strike', 'forge_dull', 'forge_bellows', 'forge_load',
          'thruster_start', 'thruster_stop', 'nano_form', 'nano_spray', 'arm_swing', 'arm_reach', 'plate_shut', 'bolt_gun'}
+
+
+ONCE |= multiverse_sounds.ONCE | workshop_sounds.ONCE; OFTEN |= multiverse_sounds.OFTEN | workshop_sounds.OFTEN; LOUD = {**LOUD, **multiverse_sounds.LOUD, **workshop_sounds.LOUD}
 
 
 def takes(k): return 1 if k in ONCE else 5 if k in OFTEN else 3
@@ -266,8 +272,8 @@ if __name__ == '__main__':
     with Pool(5) as pool: made = pool.map(cook, range(5))
     js = {}
     for k in made[0]:
-        far = k in ('ship_ignite', 'ship_land', 'sonic_boom', 'slam', 'gantry_complete', 'missile_launch', 'corebeam_charge')
-        huge = k in ('orbital_entry', 'retro_burn', 'pod_impact', 'pod_launch', 'ship_boost', 'ship_warp')
+        far = k in ('ship_ignite', 'ship_land', 'sonic_boom', 'slam', 'gantry_complete', 'missile_launch', 'corebeam_charge') or k in multiverse_sounds.FAR | workshop_sounds.FAR
+        huge = k in ('orbital_entry', 'retro_burn', 'pod_impact', 'pod_launch', 'ship_boost', 'ship_warp') or k in multiverse_sounds.HUGE | workshop_sounds.HUGE
         js[k] = {'sounds': [{'name': f'orbitwright:{k}{i + 1 if takes(k) > 1 else ""}', **({'attenuation_distance': 160 if huge else 40} if far or huge else {})} for i in range(takes(k))]}
         if k not in SILENT: js[k]['subtitle'] = f'subtitles.orbitwright.{k}'
     json.dump(js, open(f'{ROOT}/sounds.json', 'w'), indent=1)

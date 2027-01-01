@@ -30,6 +30,7 @@ final class SpaceTest extends Script {
 			case 5 -> down();
 			case 3 -> rules();
 			case 6 -> still();
+			case 7 -> cube();
 			default -> looks();
 		}
 	}
@@ -65,6 +66,33 @@ final class SpaceTest extends Script {
 		shot("up");
 	}
 
+	/** The Earth from higher and higher up. */
+	private void cube() {
+		create("space_cube", false, GameMode.SPECTATOR);
+		cmd("time set 3500");
+		hud(false);
+		at(1000, 30, 60);
+		until(900, () -> SpaceProbe.charted() && SpaceProbe.ready());
+		ticks(40);
+		at(1000, 30, 12);
+		shot("edge");
+		for (int y : new int[]{1250, 1450, 1800, 2400}) {
+			at(y, 200, 75);
+			shot("cube" + y);
+		}
+		at(3200, 20, 60);
+		shot("whole");
+		cmd("tp @s ~6000 ~ ~9000 150 62");
+		ticks(8);
+		shot("whole_aside");
+		cmd("time set 11200");
+		ticks(12);
+		shot("whole_evening");
+		cmd("time set 17500");
+		ticks(12);
+		shot("whole_night");
+	}
+
 	private static Vector3f below() {
 		return SpaceProbe.below();
 	}
@@ -90,7 +118,7 @@ final class SpaceTest extends Script {
 		cmd("tp @s ~ ~100 ~ 30 35");
 		ticks(4);
 		float after = call(SpaceProbe::earthSize);
-		check("100 blocks up leave its size almost alone", Math.abs(after / size - 1) < .02f, size + " > " + after);
+		check("100 blocks up show a little more of it", after < size && after > size * .9f, size + " > " + after);
 		shot("100_up");
 		at(1200, 90, 12);
 		cmd("time set 12200");

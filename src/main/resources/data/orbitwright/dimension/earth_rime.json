@@ -1,0 +1,11 @@
+{
+ "type": "orbitwright:earth_rime",
+ "generator": {
+  "type": "orbitwright:alternate_earth",
+  "earth": "rime",
+  "biome_source": {
+   "type": "minecraft:fixed",
+   "biome": "orbitwright:rime"
+  }
+ }
+}

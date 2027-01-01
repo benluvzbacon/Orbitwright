@@ -1,0 +1,27 @@
+{
+ "parent": "orbitwright:omega_forge",
+ "display": {
+  "icon": {
+   "id": "orbitwright:dimensional_scanner"
+  },
+  "title": {
+   "translate": "advancements.orbitwright.scanner.title"
+  },
+  "description": {
+   "translate": "advancements.orbitwright.scanner.description"
+  },
+  "frame": "task"
+ },
+ "criteria": {
+  "done": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "orbitwright:dimensional_scanner"
+     }
+    ]
+   }
+  }
+ }
+}

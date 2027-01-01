@@ -160,7 +160,7 @@ public class ArmorBayBlockEntity extends MachineBlockEntity implements SuitHolde
 			energy -= given;
 			busy |= given > 0;
 			if (s.isDamageable() && s.isDamaged() && age % 4 == 0 && energy >= MEND) {
-				s.setDamage(Math.max(0, s.getDamage() - Math.max(1, s.getMaxDamage() / 400)));
+				dev.orbitwright.suit.SuitWear.mend(s, s.getMaxDamage() / 400);
 				energy -= MEND;
 				busy = true;
 			} else busy |= s.isDamaged() && energy >= MEND;

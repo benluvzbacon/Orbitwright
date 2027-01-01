@@ -4,7 +4,10 @@ import dev.orbitwright.Orbitwright;
 import dev.orbitwright.block.entity.FabricatorBlockEntity;
 import dev.orbitwright.recipe.CountedIngredient;
 import dev.orbitwright.recipe.FabricatingRecipe;
+import dev.orbitwright.multiverse.Earth;
+import dev.orbitwright.multiverse.Lands;
 import dev.orbitwright.recipe.GantryRecipe;
+import dev.orbitwright.recipe.StrategicRecipe;
 import dev.orbitwright.registry.ModBlocks;
 import dev.orbitwright.registry.ModItems;
 import dev.orbitwright.suit.SuitType;
@@ -17,6 +20,7 @@ import net.minecraft.item.Items;
 import net.minecraft.recipe.*;
 import net.minecraft.registry.Registries;
 import net.minecraft.screen.slot.SlotActionType;
+import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.GameMode;
 
@@ -34,7 +38,7 @@ final class RecipesTest extends Script {
 			l.sort(Comparator.comparing(r -> r.id().getPath()));
 			return l;
 		});
-		check("all 82 recipe files load", ours.size() == 82, ours.size());
+		check("all 96 recipe files load", ours.size() == 96, ours.size());
 
 		// ---- crafting table, through the real screen
 		cmd("gamemode spectator");                                         // does not fall while the floor is missing
@@ -111,7 +115,7 @@ final class RecipesTest extends Script {
 			for (int i = 0; i < fabs.size(); i++) ((FabricatorBlockEntity) p.getWorld().getBlockEntity(new BlockPos(-4 + i % 5 * 2, 199, 8 + i / 5))).onButton(p, i);
 			return null;
 		});
-		for (int t = 0; t < 52; t++) {
+		for (int t = 0; t < 70; t++) {
 			world(w -> {
 				for (int i = 0; i < fabs.size(); i++) ((FabricatorBlockEntity) w.getBlockEntity(new BlockPos(-4 + i % 5 * 2, 199, 8 + i / 5))).insert(1_000_000);
 				return null;
@@ -132,7 +136,7 @@ final class RecipesTest extends Script {
 			}
 			return l;
 		});
-		check("fabricator recipes manufactured: " + fabs.size(), badFab.isEmpty() && fabs.size() == 19, badFab);
+		check("fabricator recipes manufactured: " + fabs.size(), badFab.isEmpty() && fabs.size() == 22, badFab);
 		List<String> badCook = world(w -> {
 			List<String> l = new ArrayList<>();
 			for (int i = 0; i < cook.size(); i++) {
@@ -143,6 +147,24 @@ final class RecipesTest extends Script {
 		});
 		check("furnace recipes smelted: " + cook.size(), badCook.isEmpty() && cook.size() == 14, badCook);
 
+		// ---- what really grows and lies on the other Earths, and what it drops
+		Map<String, Set<Item>> found = new TreeMap<>();
+		for (Earth e : Earth.ALL) if (e.alternate()) found.put(e.key, server(s -> {
+			ServerWorld w = s.getWorld(e.world());
+			Set<Block> blocks = new HashSet<>();
+			Set<Item> l = new HashSet<>();
+			for (int cx = -3; cx <= 3; cx++) for (int cz = -3; cz <= 3; cz++) {
+				var c = w.getChunk(cx, cz);
+				for (BlockPos b : BlockPos.iterate(c.getPos().getStartX(), w.getBottomY(), c.getPos().getStartZ(), c.getPos().getEndX(), w.getBottomY() + 255, c.getPos().getEndZ())) blocks.add(c.getBlockState(b).getBlock());
+			}
+			for (Block b : blocks) if (Registries.BLOCK.getId(b).getNamespace().equals(Orbitwright.ID)) {
+				l.add(b.asItem());
+				for (ItemStack d : Block.getDroppedStacks(b.getDefaultState(), w, BlockPos.ORIGIN, null, null, new ItemStack(Items.IRON_PICKAXE))) l.add(d.getItem());
+			}
+			return l;
+		}));
+		for (Earth e : Earth.ALL) if (e.alternate()) check(e.designation + " has its ore in new terrain, and the ore drops its crystal", found.get(e.key).contains(Lands.ore(e).getBlock().asItem()) && found.get(e.key).contains(Lands.crystal(e)), found.get(e.key));
+
 		// ---- can a survival player reach everything? vanilla items count as obtainable, ours need ore drops or a recipe
 		List<String> missing = server(s -> {
 			Set<Item> have = new HashSet<>();
@@ -152,11 +174,12 @@ final class RecipesTest extends Script {
 			boolean more = true;
 			while (more) {
 				more = false;
+				if (have.contains(ModItems.DIMENSIONAL_SCANNER)) for (Set<Item> l : found.values()) more |= have.addAll(l);       // its gate leads there
 				for (RecipeEntry<?> e : ours) {
 					if (e.value() instanceof GantryRecipe) continue;
 					Item out = e.value().getResult(s.getRegistryManager()).getItem();
 					if (have.contains(out)) continue;
-					boolean ok = e.value() instanceof FabricatingRecipe f ? f.ingredients().stream().allMatch(c -> any(c.ingredient(), have)) : e.value().getIngredients().stream().allMatch(i -> i.isEmpty() || any(i, have));
+					boolean ok = e.value() instanceof StrategicRecipe f ? have.contains(ModItems.OMEGA_FORGE) && f.ingredients().stream().allMatch(c -> any(c.ingredient(), have)) : e.value() instanceof FabricatingRecipe f ? f.ingredients().stream().allMatch(c -> any(c.ingredient(), have)) : e.value().getIngredients().stream().allMatch(i -> i.isEmpty() || any(i, have));
 					if (ok) more |= have.add(out);
 				}
 			}

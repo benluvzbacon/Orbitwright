@@ -1,0 +1,20 @@
+{
+ "parent": "orbitwright:bot",
+ "display": {
+  "icon": {
+   "id": "minecraft:sponge"
+  },
+  "title": {
+   "translate": "advancements.orbitwright.bot_spray.title"
+  },
+  "description": {
+   "translate": "advancements.orbitwright.bot_spray.description"
+  },
+  "frame": "goal"
+ },
+ "criteria": {
+  "done": {
+   "trigger": "minecraft:impossible"
+  }
+ }
+}

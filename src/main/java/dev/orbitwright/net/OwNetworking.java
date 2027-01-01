@@ -32,6 +32,10 @@ public final class OwNetworking {
 		PayloadTypeRegistry.playS2C().register(JimLinePayload.ID, JimLinePayload.CODEC);
 		PayloadTypeRegistry.playS2C().register(JimPanelPayload.ID, JimPanelPayload.CODEC);
 		PayloadTypeRegistry.playC2S().register(JimOrderPayload.ID, JimOrderPayload.CODEC);
+		PayloadTypeRegistry.playS2C().register(MultiversePayload.ID, MultiversePayload.CODEC);
+		PayloadTypeRegistry.playS2C().register(AnomalyPayload.ID, AnomalyPayload.CODEC);
+		PayloadTypeRegistry.playS2C().register(SkyPayload.ID, SkyPayload.CODEC);
+		PayloadTypeRegistry.playS2C().register(BoltPayload.ID, BoltPayload.CODEC);
 		PayloadTypeRegistry.playC2S().register(ShipPayload.ID, ShipPayload.CODEC);
 		PayloadTypeRegistry.playC2S().register(QuestPayload.ID, QuestPayload.CODEC);
 		ServerPlayNetworking.registerGlobalReceiver(QuestPayload.ID, (payload, context) -> dev.orbitwright.quest.QuestEngine.handle(context.player(), payload));
@@ -71,6 +75,8 @@ public final class OwNetworking {
 			send(player, flightConfig());
 			ResearchState.sync(player);
 			SuitManager.onJoin(player);
+			dev.orbitwright.multiverse.Multiverse.join(player);
+			dev.orbitwright.weather.Skies.show(player);
 			dev.orbitwright.quest.QuestEngine.join(player);
 		});
 		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
@@ -103,7 +109,8 @@ public final class OwNetworking {
 	public static List<Double> gameplayValues() {
 		OwConfig c = OwConfig.get();
 		return List.of(c.flightSpeed, c.flightAcceleration, c.pulsarDamage, c.energyConsumption, c.reactorCapacity, c.reactorRecharge, c.abilityCooldown, c.suitDurability, c.assemblyTime,
-				c.weaponsBreakBlocks ? 1.0 : 0.0, c.requireResearch ? 1.0 : 0.0, c.spaceAltitude, c.vacuum ? 1.0 : 0.0);
+				c.weaponsBreakBlocks ? 1.0 : 0.0, c.requireResearch ? 1.0 : 0.0, c.spaceAltitude, c.vacuum ? 1.0 : 0.0,
+				c.incursions.enabled ? 1.0 : 0.0, c.incursions.probability, c.incursions.intervalMinutes, c.incursions.scars ? 1.0 : 0.0, c.weather.tornadoChance, c.weather.tornadoStrength, c.weather.tornadoDamage, c.weather.tornadoEntities ? 1.0 : 0.0, c.weather.lightning, c.weather.icing);
 	}
 
 	private static void apply(List<Double> v) {
@@ -122,5 +129,15 @@ public final class OwNetworking {
 		c.requireResearch = v.get(10) > .5;
 		c.spaceAltitude = v.get(11);
 		c.vacuum = v.get(12) > .5;
+		c.incursions.enabled = v.get(13) > .5;
+		c.incursions.probability = v.get(14);
+		c.incursions.intervalMinutes = v.get(15);
+		c.incursions.scars = v.get(16) > .5;
+		c.weather.tornadoChance = v.get(17);
+		c.weather.tornadoStrength = v.get(18);
+		c.weather.tornadoDamage = v.get(19);
+		c.weather.tornadoEntities = v.get(20) > .5;
+		c.weather.lightning = v.get(21);
+		c.weather.icing = v.get(22);
 	}
 }

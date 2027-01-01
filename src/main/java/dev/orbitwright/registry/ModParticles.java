@@ -24,6 +24,8 @@ public final class ModParticles {
 	public static final SimpleParticleType STEAM = register("steam");
 	/** dust blown along the ground */
 	public static final SimpleParticleType HAZE = register("haze");
+	/** little block that has come off a suit */
+	public static final SimpleParticleType FLAKE = register("flake");
 	/** grain of the ground of the Moon, in a slow arc */
 	public static final SimpleParticleType MOON_DUST = register("moon_dust");
 

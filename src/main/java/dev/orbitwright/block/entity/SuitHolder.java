@@ -44,6 +44,14 @@ public interface SuitHolder {
 	/** Puts a piece on the stand; false when it does not fit. */
 	boolean putPiece(SuitSlot slot, ItemStack stack);
 
+	/** Somebody works on what hangs here. @return whether there was something to repair */
+	default boolean mendPiece(SuitSlot slot, int points) {
+		ItemStack s = heldPiece(slot);
+		if (s.isEmpty() || !dev.orbitwright.suit.SuitWear.mend(s, points)) return false;
+		if (this instanceof MachineBlockEntity m) m.changed();
+		return true;
+	}
+
 	boolean acceptsPieces();
 
 	Vec3d piecePos(SuitSlot slot);

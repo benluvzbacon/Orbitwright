@@ -1,0 +1,27 @@
+{
+ "parent": "orbitwright:gantry",
+ "display": {
+  "icon": {
+   "id": "orbitwright:workshop_bot"
+  },
+  "title": {
+   "translate": "advancements.orbitwright.bot.title"
+  },
+  "description": {
+   "translate": "advancements.orbitwright.bot.description"
+  },
+  "frame": "goal"
+ },
+ "criteria": {
+  "done": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "orbitwright:workshop_bot"
+     }
+    ]
+   }
+  }
+ }
+}

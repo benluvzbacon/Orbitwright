@@ -1,0 +1,41 @@
+{
+ "type": "orbitwright:strategic",
+ "ingredients": [
+  {
+   "ingredient": {
+    "item": "orbitwright:omega_alloy"
+   },
+   "count": 4
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:field_coil"
+   },
+   "count": 2
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:quantum_cell"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:heavy_servo"
+   },
+   "count": 2
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:gold_titanium_plate"
+   },
+   "count": 8
+  }
+ ],
+ "result": {
+  "id": "orbitwright:spatial_anchor",
+  "count": 1
+ },
+ "energy": 400000,
+ "time": 900
+}

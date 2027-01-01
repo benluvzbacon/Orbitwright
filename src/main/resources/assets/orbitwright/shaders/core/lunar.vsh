@@ -4,19 +4,19 @@ in vec3 Position;
 in vec4 Color;
 uniform mat4 ModelViewMat;
 uniform mat4 ProjMat;
-uniform vec4 Place;   // grid relative to the column the globe is bent around, flat up to, radius
-uniform vec4 Eye;     // camera relative to that column at height 0, height that the radius belongs to
+uniform vec4 Place;   // grid relative to a column; middle of the face of the cube relative to it
+uniform vec4 Eye;     // camera relative to that column at height 0, half the edge of the cube
 out vec4 tone;
 out vec2 at;
+out vec3 rim;
 out float dist;
 
 void main() {
 	vec2 p = Position.xz + Place.xy;
-	float d = length(p), bend = max(0.0, d - Place.z) / Place.w, r = Place.w + Position.y - Eye.w;
-	vec2 dir = d > 0.001 ? p / d : vec2(0.0);
-	vec3 v = vec3(dir.x * (min(d, Place.z) + r * sin(bend)), Position.y - r * (1.0 - cos(bend)), dir.y * (min(d, Place.z) + r * sin(bend))) - Eye.xyz;
+	vec3 v = vec3(p.x, Position.y, p.y) - Eye.xyz;
 	gl_Position = ProjMat * ModelViewMat * vec4(v, 1.0);
 	tone = Color;
 	at = Position.xz;
+	rim = vec3(p - Place.zw, Eye.w);
 	dist = length(v);
 }

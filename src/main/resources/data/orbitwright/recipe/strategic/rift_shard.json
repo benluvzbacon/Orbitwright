@@ -1,0 +1,35 @@
+{
+ "type": "orbitwright:strategic",
+ "ingredients": [
+  {
+   "ingredient": {
+    "item": "orbitwright:ember_crystal"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:lumen_spore"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:cryon_crystal"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:prism_crystal"
+   },
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "orbitwright:rift_shard",
+  "count": 2
+ },
+ "energy": 80000,
+ "time": 300
+}

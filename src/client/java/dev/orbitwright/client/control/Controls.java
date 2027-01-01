@@ -115,7 +115,7 @@ public final class Controls {
 		Vec3d eye = p.getEyePos(), look = p.getRotationVector();
 		Entity best = null;
 		double score = .965;
-		for (Entity e : p.getWorld().getOtherEntities(p, p.getBoundingBox().expand(64), e -> e instanceof LivingEntity le && le.isAlive() && !e.isInvisible() && !(e instanceof ArmorStandEntity) && !e.isSpectator())) {
+		for (Entity e : p.getWorld().getOtherEntities(p, p.getBoundingBox().expand(64), e -> e instanceof LivingEntity le && le.isAlive() && !e.isInvisible() && !(e instanceof dev.orbitwright.entity.WorkshopBotEntity) && !(e instanceof ArmorStandEntity) && !e.isSpectator())) {
 			Vec3d d = e.getBoundingBox().getCenter().subtract(eye);
 			double dist = d.length();
 			if (dist > 64 || dist < .5) continue;

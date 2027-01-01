@@ -1,0 +1,29 @@
+{
+ "type": "orbitwright:strategic",
+ "ingredients": [
+  {
+   "ingredient": {
+    "item": "orbitwright:gold_titanium_ingot"
+   },
+   "count": 8
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:netherite_ingot"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:ember_crystal"
+   },
+   "count": 4
+  }
+ ],
+ "result": {
+  "id": "orbitwright:omega_alloy",
+  "count": 4
+ },
+ "energy": 120000,
+ "time": 400
+}

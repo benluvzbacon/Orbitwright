@@ -1,6 +1,10 @@
 package dev.orbitwright.client.gfx;
 
+import dev.orbitwright.multiverse.Homes;
+import dev.orbitwright.client.space.OtherEarths;
 import dev.orbitwright.client.space.SpaceView;
+import dev.orbitwright.client.weather.Bolts;
+import dev.orbitwright.client.weather.Weather;
 import dev.orbitwright.space.Voyage;
 import net.minecraft.block.enums.CameraSubmersionType;
 import net.minecraft.client.MinecraftClient;
@@ -26,7 +30,7 @@ import static dev.orbitwright.space.Cosmos.smooth;
 
 /** What every shader of the mod wants to know about this frame, in one block of memory they all read (see frame.glsl). */
 public final class Frame {
-	private static final int BINDING = 5, FLOATS = 7 * 16 + 24 * 4;
+	private static final int BINDING = 5, FLOATS = 7 * 16 + (19 + 5 + 4 + 24 + 2) * 4;
 	private static final FloatBuffer DATA = BufferUtils.createFloatBuffer(FLOATS);
 	private static int buffer;
 
@@ -42,9 +46,9 @@ public final class Frame {
 	public static final Vector3f sun = new Vector3f(0, 1, 0), light = new Vector3f(0, 1, 0);
 	/** Strength of the shadows, 0 when no light comes from above. */
 	public static float shadows;
-	public static float time, rain, cover, dayness, delta;
-	/** Curvature of the ground (1 / radius) and how far around the camera it stays flat. */
-	public static float bend, flat;
+	public static float time, rain, cover, dayness, delta, storm;
+	/** Middle of the face of the cube one is on, relative to the camera, and half its edge; endless near the ground. */
+	public static float edgeX, edgeZ, edgeHalf = Float.MAX_VALUE;
 	public static float sea = 63;
 	private static float wet, eyeLight = 1, coverNow = .4f;
 	private static long clock;
@@ -52,6 +56,12 @@ public final class Frame {
 
 	/** Range of the depth of the distant land. */
 	public static final float NEAR = 4, FAR = 60_000;
+
+	public static void edge(float x, float z, float half) {
+		edgeX = x;
+		edgeZ = z;
+		edgeHalf = half;
+	}
 
 	static void attach(int program) {
 		int block = GL31.glGetUniformBlockIndex(program, "Frame");
@@ -155,17 +165,13 @@ public final class Frame {
 			horizon.lerp(new Vector3f(.66f, .31f, .20f), dusk * .72f);
 			glow = mix(new Vector3f(1.0f, .86f, .62f), new Vector3f(1.9f, .62f, .16f), dusk).mul(.55f * smooth(-.20f, .05f, sun.y) * (1 - .9f * rain));
 			float grey = .055f + .32f * dayness;
-			Vector3f cloudy = new Vector3f(grey * .92f, grey * .98f, grey * 1.08f).mul(.12f + .88f * dayness).mul(1 - .45f * thunder);
+			Vector3f cloudy = new Vector3f(grey * .92f, grey * .98f, grey * 1.08f).mul(.12f + .88f * dayness).mul(1 - Math.max(.45f * thunder, .55f * storm));
 			zenith.lerp(cloudy, rain * .92f);
 			horizon.lerp(new Vector3f(cloudy).mul(1.12f), rain * .92f);
 			ambient = mix(new Vector3f(.050f, .074f, .135f), new Vector3f(.52f, .64f, .84f), dayness).add(new Vector3f(.10f, .05f, .03f).mul(dusk));
 			ambient.lerp(new Vector3f(ambient).mul(.82f, .80f, .78f), rain);
-			if (w.getLightningTicksLeft() > 0) {
-				ambient.add(.55f, .58f, .75f);
-				horizon.add(.3f, .32f, .4f);
-				zenith.add(.2f, .22f, .3f);
-			}
 		}
+		if (place == Place.EARTH) dev.orbitwright.client.multiverse.Air.tint(w, tickDelta, dayness, rain, direct, ambient, zenith, horizon, glow);
 		if (place == Place.EARTH && dark > 0) {                                      // above the air: hard light, no sky
 			direct.lerp(new Vector3f(3.1f, 3.0f, 2.85f).mul(SpaceView.sunlight()), dark);
 			ambient.lerp(new Vector3f(.13f, .15f, .19f), dark);
@@ -177,6 +183,8 @@ public final class Frame {
 		// clouds: slow weather of their own, more of them when it rains
 		double days = (w.getTimeOfDay() + tickDelta) / 24000.0;
 		float want = MathHelper.clamp((float) (.50 + .13 * Math.sin(days * 5.1) + .09 * Math.sin(days * 13.7 + 2)) + rain * .42f, .22f, .95f);
+		if (Weather.known()) want = .22f + .76f * Weather.cover();
+		storm = Weather.known() ? Weather.storm(tickDelta) : thunder * .7f;
 		coverNow += (want - coverNow) * Math.min(1, step * .5f);
 		cover = coverNow;
 
@@ -202,13 +210,14 @@ public final class Frame {
 		put(light, shadows);
 		put(direct, night ? 1 : 0);
 		put(ambient, eyeLight);
-		put(zenith, 0);
-		put(horizon, 0);
-		put(glow, 0);
+		Vector3f soil = soil(w);
+		put(zenith, soil.x);
+		put(horizon, soil.y);
+		put(glow, soil.z);
 		put(width, height, 1f / width, 1f / height);
 		put(rain, thunder, cover, wet);
-		put(Clouds.BASE, Clouds.TOP, dark, Clouds.amount());
-		put(bend, flat, sea, reach);
+		put(Clouds.BASE, Clouds.top(), dark, Clouds.amount());
+		put(0, 0, sea, reach);
 		float[] fog = com.mojang.blaze3d.systems.RenderSystem.getShaderFogColor();
 		put(fog[0], fog[1], fog[2], fog[3]);
 		put(haze(), 230, under ? 1 : 0, kind);
@@ -218,6 +227,7 @@ public final class Frame {
 		Vec3d drift = Clouds.drift(w, tickDelta);
 		put((float) drift.x, (float) drift.z, (float) floorMod(cam.x, Clouds.PERIOD), (float) floorMod(cam.z, Clouds.PERIOD));
 		put(ShadowMap.REACH, ShadowMap.size(), ShadowMap.ready() ? 1 : 0, ShadowMap.DEPTH);
+		sky(w, tickDelta);
 		while (DATA.position() < FLOATS) DATA.put(0);
 		DATA.flip();
 		if (buffer == 0) buffer = GL15.glGenBuffers();
@@ -229,9 +239,63 @@ public final class Frame {
 		lastCam = cam;
 	}
 
+	private static Vector3f linear(int rgb) {
+		return new Vector3f((float) Math.pow((rgb >> 16 & 255) / 255f, 2.2), (float) Math.pow((rgb >> 8 & 255) / 255f, 2.2), (float) Math.pow((rgb & 255) / 255f, 2.2));
+	}
+
+	private static final Vector3f bolt = new Vector3f(), boltHue = new Vector3f();
+	private static final float[] wide = new float[1];
+
+	/** The ground of another Earth as one sees it from far above; black where the mod draws the distant land itself. */
+	private static Vector3f soil(ClientWorld w) {
+		dev.orbitwright.multiverse.Earth e = dev.orbitwright.multiverse.Earth.of(w.getRegistryKey());
+		if (e == null || !e.alternate()) return new Vector3f();
+		return new Vector3f((float) Math.pow((e.land >> 16 & 255) / 255f, 2.2), (float) Math.pow((e.land >> 8 & 255) / 255f, 2.2), (float) Math.pow((e.land & 255) / 255f, 2.2));
+	}
+
+	/** Storm, the gap another Earth makes, lightning, tornadoes and lamps. */
+	private static void sky(ClientWorld w, float d) {
+		dev.orbitwright.config.OwConfig.Graphics g = dev.orbitwright.config.OwConfig.get().graphics;
+		boolean open = place == Place.EARTH;
+		put(open ? storm : 0, open ? Weather.high(w.getTime()) * (1 - .6f * rain) : 0, Weather.wind(), 0);
+		OtherEarths.Body b = OtherEarths.now;
+		float gap = open && Math.max(b.alpha, b.open) > .05f && b.dir.y > .05f && Math.max(b.size, b.wide) > .01f ? MathHelper.clamp(Math.max(b.size * 1.5f, b.wide * 1.25f) + .10f, .10f, 1.6f) * smooth(.05f, .30f, b.dir.y) * Math.min(1, Math.max(b.alpha, b.open) * 2) : 0;
+		Vector3f hue = linear(b.earth.rift);
+		put(b.dir, gap);
+		put(new Vector3f(hue).mul(gap > 0 ? .35f + .5f * (float) g.incursion : 0), (float) g.incursion);
+		float flash = g.lightning >= 0 && open ? Bolts.flash(d, cam, bolt, boltHue, wide) : 0;
+		put(bolt, flash);
+		put(boltHue, flash > 0 ? wide[0] : 0);
+		java.util.List<Weather.Seen> t = open && g.tornado > 0 ? Weather.nearest(cam, 2) : java.util.List.of();
+		for (int i = 0; i < 2; i++) {
+			if (i >= t.size()) {
+				put(0, 0, 0, 1);
+				put(0, 0, 0, 1);
+				continue;
+			}
+			Weather.Seen s = t.get(i);
+			Vec3d at = s.at(d);
+			put((float) (at.x - cam.x), (float) (at.y - cam.y), (float) (at.z - cam.z), s.radius(d));
+			put(s.down(d), Math.min(1, s.strength(d)), s.phase(), (float) Math.max(30, Clouds.BASE + 14 - at.y));
+		}
+		java.util.List<Lamps.Lamp> l = Lamps.gather(w, cam, d);
+		for (int i = 0; i < Lamps.MOST; i++) {
+			if (i >= l.size()) {
+				put(0, 0, 0, 1);
+				put(0, 0, 0, 0);
+				continue;
+			}
+			Lamps.Lamp a = l.get(i);
+			put(a.x(), a.y(), a.z(), a.reach());
+			put(a.r(), a.g(), a.b(), 0);
+		}
+		put(l.size(), t.size(), !Pipeline.lights() || !Pipeline.mirrors() ? 0 : g.lighting >= 3 ? 26 : g.lighting == 2 ? 15 : 0, g.cloudQuality > 0 ? 1 : 0);
+		put(edgeX, edgeZ, Math.min(edgeHalf, 1e6f), 0);
+	}
+
 	/** Thickness of the air at the ground, per block. */
 	private static float haze() {
-		return place != Place.EARTH ? 0 : .000165f * (1 + 6 * rain) * (1 + .5f * (1 - dayness)) * (1 - SpaceView.dark());
+		return place != Place.EARTH ? 0 : .000165f * (1 + 5 * rain + 5 * storm * rain) * (1 + .5f * (1 - dayness)) * (1 - SpaceView.dark()) * dev.orbitwright.client.multiverse.Air.haze(MinecraftClient.getInstance().world);
 	}
 
 	private static double floorMod(double x, double m) {
@@ -240,7 +304,7 @@ public final class Frame {
 
 	public static boolean overworld() {
 		MinecraftClient mc = MinecraftClient.getInstance();
-		return mc.world != null && mc.world.getRegistryKey() == World.OVERWORLD;
+		return mc.world != null && Homes.is(mc.world);
 	}
 
 	private Frame() {}

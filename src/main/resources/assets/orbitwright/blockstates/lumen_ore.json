@@ -1,0 +1,21 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "orbitwright:block/lumen_ore"
+   },
+   {
+    "model": "orbitwright:block/lumen_ore",
+    "y": 90
+   },
+   {
+    "model": "orbitwright:block/lumen_ore",
+    "y": 180
+   },
+   {
+    "model": "orbitwright:block/lumen_ore",
+    "y": 270
+   }
+  ]
+ }
+}

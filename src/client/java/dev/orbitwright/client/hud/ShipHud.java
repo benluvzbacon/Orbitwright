@@ -1,5 +1,6 @@
 package dev.orbitwright.client.hud;
 
+import dev.orbitwright.multiverse.Homes;
 import dev.orbitwright.client.control.OwKeys;
 import dev.orbitwright.client.screen.Ui;
 import dev.orbitwright.client.ship.ShipFlight;
@@ -115,7 +116,7 @@ public final class ShipHud {
 			float by = helmet ? h * .24f : zone == Space.Zone.MOON ? 52 : 26;
 			Ui.centred(ctx, tr("keys_move", key(o.forwardKey), key(o.jumpKey), key(o.sneakKey)), w / 2, by, Ui.fade(Ui.PALE, hint), .75f);
 			Ui.centred(ctx, tr("keys_boost", key(o.sprintKey), key(o.attackKey)).copy().append("     ").append(landed ? tr("keys_out", key(o.sneakKey)) : tr("keys_eject", key(OwKeys.FLIGHT))), w / 2, by + 10, Ui.fade(Ui.PALE, hint), .75f);
-			if (zone == Space.Zone.AIR && p.getWorld().getRegistryKey() == net.minecraft.world.World.OVERWORLD) Ui.centred(ctx, tr("space", Math.round(StarshipEntity.top())), w / 2, by + 20, Ui.fade(Ui.CYAN, hint * .8f), .7f);
+			if (zone == Space.Zone.AIR && Homes.is(p.getWorld())) Ui.centred(ctx, tr("space", Math.round(StarshipEntity.top())), w / 2, by + 20, Ui.fade(Ui.CYAN, hint * .8f), .7f);
 		}
 	}
 

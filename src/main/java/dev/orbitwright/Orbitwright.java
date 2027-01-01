@@ -13,7 +13,7 @@ import org.slf4j.LoggerFactory;
 
 public class Orbitwright implements ModInitializer {
 	public static final String ID = "orbitwright";
-	public static final Logger LOGGER = LoggerFactory.getLogger("Orbitwright");
+	public static final Logger LOGGER = LoggerFactory.getLogger("Stark Solutions");
 
 	public static Identifier id(String path) {
 		return Identifier.of(ID, path);
@@ -41,6 +41,7 @@ public class Orbitwright implements ModInitializer {
 		dev.orbitwright.space.LifeSupport.init();
 		dev.orbitwright.jim.Jim.init();
 		OwCommand.init();
+		dev.orbitwright.command.IncursionCommand.init();
 		dev.orbitwright.block.ForgeBlock.init();
 		// what other people left behind underground
 		net.fabricmc.fabric.api.loot.v3.LootTableEvents.MODIFY.register((key, table, source, registries) -> {
@@ -50,6 +51,6 @@ public class Orbitwright implements ModInitializer {
 			table.pool(net.minecraft.loot.LootPool.builder().conditionally(net.minecraft.loot.condition.RandomChanceLootCondition.builder(mine ? .8f : .5f))
 					.with(net.minecraft.loot.entry.ItemEntry.builder(ModItems.SCRAP_METAL).apply(net.minecraft.loot.function.SetCountLootFunction.builder(net.minecraft.loot.provider.number.UniformLootNumberProvider.create(4, 14)))));
 		});
-		LOGGER.info("Orbitwright online: {} suits, {} items registered", dev.orbitwright.suit.SuitType.values().length, ModItems.count());
+		LOGGER.info("Stark Solutions online: {} suits, {} items registered", dev.orbitwright.suit.SuitType.values().length, ModItems.count());
 	}
 }

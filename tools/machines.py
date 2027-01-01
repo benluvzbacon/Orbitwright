@@ -72,9 +72,9 @@ def gantry():
     return m
 
 
-def gantry_arm():
+def gantry_arm(paint=None, name='gantry_arm'):
     """articulated arm of an assembly line, segments point along +y; the renderer solves the joints with two-bone IK"""
-    m = Mesh('gantry_arm', mats(), density=2.5, space='block')
+    m = Mesh(name, paint or mats(), density=2.5, space='block')
     m.bone('mount'); m.cyl('y', (0, -2.2, 0), 4.0, 3.5, 2.6, 14, 'dark', cap0='dark', cap1='steel'); m.cyl('y', (0, .3, 0), 2.9, 2.5, .9, 14, 'yellow', cap1='dark'); m.ell((0, 0, 0), (2.6, 2.6, 2.6), 'black', nlat=6, nlon=12)
     # ---- upper arm: a heavy casting with a dark recess in both sides, balancers behind it, hoses along the front
     m.bone('upper'); m.cyl('x', (-3.1, 0, 0), 2.9, 2.9, 6.2, 14, 'yellow', cap0='dark', cap1='dark')
@@ -494,3 +494,7 @@ MACHINES = dict(forge_anvil=forge_anvil, forging_hammer=forging_hammer, orbital_
 PANE = Mat((150, 205, 225), gloss=.8, glass=True, noise=0, brush=0, grad=0)
 _m = mats
 def mats(**k): return _m(**{'pane': PANE, **k})
+import bigmachines
+MACHINES.update(bigmachines.MACHINES)
+import robots
+MACHINES.update(robots.MACHINES)

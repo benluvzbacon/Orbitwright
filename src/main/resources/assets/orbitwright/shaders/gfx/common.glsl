@@ -18,6 +18,7 @@ vec3 heaven(vec3 d) {
 	c += Glow.rgb * (pow(s, 6.0) * 0.42 * low + pow(s, 48.0) * 0.55 + pow(s, 900.0) * 1.4);
 	// the light of dusk opposite to the sun
 	c += vec3(0.16, 0.07, 0.10) * low * pow(max(-dot(d.xz, Sun.xz), 0.0), 2.0) * (1.0 - smoothstep(0.0, 0.25, abs(Sun.y)));
+	c += FlashHue.rgb * FlashHue.a * (0.10 + 0.25 * low);
 	return c * (1.0 - CloudBox.z);
 }
 
@@ -26,6 +27,19 @@ vec3 clear(vec3 p) {
 	float d = length(p), h = Air.y, y0 = max(Cam.y - Bend.z, 0.0), y1 = max(y0 + p.y, 0.0), a = exp(-y0 / h), b = exp(-y1 / h);
 	float mean = abs(y1 - y0) < 1.0 ? a : h * abs(a - b) / abs(y1 - y0);
 	return exp(-vec3(0.72, 1.0, 1.42) * Air.x * d * mean);
+}
+
+// the sky, and below it, on another Earth, land that goes on under the haze where the game has none any more
+vec3 beyond(vec3 d) {
+	vec3 flat_ = normalize(vec3(d.x, max(d.y, 0.0), d.z) + vec3(1e-5, 0.0, 0.0)), soil = vec3(Zenith.w, Horizon.w, Glow.w);
+	vec3 h = heaven(flat_);
+	if (d.y > -0.004 || soil.r + soil.g + soil.b <= 0.0) return h;
+	float t = max(Cam.y - Bend.z + 6.0, 8.0) / -d.y;
+	vec3 p = d * t;
+	vec2 g = (Cam.xz + p.xz) * 0.00153398;                       // whole waves in 4096 blocks
+	float hills = sin(g.x * 9.0 + 2.0 * sin(g.y * 5.0)) + sin(g.y * 13.0 + 2.0 * sin(g.x * 7.0)) + 0.6 * sin(g.x * 31.0 + g.y * 23.0 + 1.5 * sin(g.y * 17.0));
+	vec3 c = soil * (1.0 + 0.13 * hills * exp(-t * 0.0006)) * (Direct.rgb * max(Light.y, 0.12) * 0.75 + Ambient.rgb);
+	return mix(h, c, clear(p) * smoothstep(0.004, 0.05, -d.y));
 }
 
 vec3 misty(vec3 c, vec3 p) {

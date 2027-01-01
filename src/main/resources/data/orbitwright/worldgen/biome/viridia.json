@@ -1,0 +1,98 @@
+{
+ "has_precipitation": true,
+ "temperature": 0.9,
+ "downfall": 0.6,
+ "effects": {
+  "fog_color": 10479824,
+  "sky_color": 6477508,
+  "water_color": 1747088,
+  "water_fog_color": 739908,
+  "mood_sound": {
+   "sound": "minecraft:ambient.cave",
+   "tick_delay": 6000,
+   "block_search_extent": 8,
+   "offset": 2.0
+  },
+  "grass_color": 3121283,
+  "foliage_color": 3121283,
+  "particle": {
+   "options": {
+    "type": "minecraft:warped_spore"
+   },
+   "probability": 0.006
+  }
+ },
+ "carvers": {},
+ "spawn_costs": {},
+ "features": [
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [
+   "orbitwright:viridia_lumen_ore",
+   "orbitwright:viridia_rich",
+   "orbitwright:viridia_deep"
+  ]
+ ],
+ "spawners": {
+  "monster": [
+   {
+    "type": "minecraft:bogged",
+    "weight": 30,
+    "minCount": 1,
+    "maxCount": 3
+   },
+   {
+    "type": "minecraft:slime",
+    "weight": 25,
+    "minCount": 1,
+    "maxCount": 3
+   },
+   {
+    "type": "minecraft:spider",
+    "weight": 20,
+    "minCount": 1,
+    "maxCount": 2
+   }
+  ],
+  "creature": [
+   {
+    "type": "minecraft:frog",
+    "weight": 20,
+    "minCount": 2,
+    "maxCount": 4
+   },
+   {
+    "type": "minecraft:mooshroom",
+    "weight": 10,
+    "minCount": 2,
+    "maxCount": 4
+   },
+   {
+    "type": "minecraft:armadillo",
+    "weight": 8,
+    "minCount": 1,
+    "maxCount": 3
+   }
+  ],
+  "water_ambient": [
+   {
+    "type": "minecraft:tropical_fish",
+    "weight": 20,
+    "minCount": 4,
+    "maxCount": 8
+   }
+  ],
+  "underground_water_creature": [
+   {
+    "type": "minecraft:glow_squid",
+    "weight": 20,
+    "minCount": 2,
+    "maxCount": 5
+   }
+  ]
+ }
+}

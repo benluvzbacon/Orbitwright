@@ -1,0 +1,20 @@
+{
+ "parent": "orbitwright:sealed",
+ "display": {
+  "icon": {
+   "id": "orbitwright:reality_stabilizer"
+  },
+  "title": {
+   "translate": "advancements.orbitwright.held.title"
+  },
+  "description": {
+   "translate": "advancements.orbitwright.held.description"
+  },
+  "frame": "goal"
+ },
+ "criteria": {
+  "done": {
+   "trigger": "minecraft:impossible"
+  }
+ }
+}

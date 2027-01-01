@@ -9,6 +9,11 @@ import dev.orbitwright.cinema.Deployments;
 import dev.orbitwright.config.OwConfig;
 import dev.orbitwright.moon.LunarScanner;
 import dev.orbitwright.moon.LunarTerrain;
+import dev.orbitwright.multiverse.Earth;
+import dev.orbitwright.multiverse.Incursion;
+import dev.orbitwright.multiverse.Multiverse;
+import dev.orbitwright.multiverse.Outcome;
+import dev.orbitwright.multiverse.Phase;
 import dev.orbitwright.space.Voyage;
 import dev.orbitwright.recipe.CountedIngredient;
 import dev.orbitwright.recipe.GantryRecipe;
@@ -359,6 +364,37 @@ public class ServerTests implements FabricGameTest {
 	}
 
 	/** A stored suit is saved with its bay, comes to its owner on a word and to nobody else. */
+	@GameTest(templateName = EMPTY_STRUCTURE, tickLimit = 600)
+	public void multiverseOnTheServer(TestContext t) {
+		var server = t.getWorld().getServer();
+		for (Earth e : Earth.ALL) {
+			ServerWorld w = server.getWorld(e.world());
+			t.assertTrue(w != null, "no world for " + e.designation);
+			if (!e.alternate()) continue;
+			int y = w.getChunk(12, 12).sampleHeightmap(net.minecraft.world.Heightmap.Type.WORLD_SURFACE, 4, 4);
+			t.assertTrue(y > -40 && y < 380, e.designation + " has no ground: " + y);
+		}
+		int projects = server.getRecipeManager().listAllOfType(dev.orbitwright.registry.ModRecipes.STRATEGIC).size();
+		t.assertTrue(projects == 10, projects + " projects");
+		Multiverse m = Multiverse.get(server);
+		m.reset(server);
+		// on an Earth where nobody is, so that its weather does not get into the other tests
+		Incursion i = m.start(Earth.PRISMA, Phase.CRITICAL, Earth.CINDER);
+		t.assertTrue(i != null && m.start(Earth.PRISMA, Phase.ANOMALIES, null) == null, "one incursion, and no second one");
+		for (int k = 0; k < 500; k++) i.advance(.2f);
+		NbtCompound n = m.writeNbt(new NbtCompound(), server.getRegistryManager());
+		Multiverse back = Multiverse.fromNbt(n, server.getRegistryManager());
+		Incursion j = back.incursion(Earth.PRISMA);
+		t.assertTrue(j != null && j.phase() == Phase.CRITICAL && j.target == Earth.CINDER && j.seed == i.seed && j.ticks() == i.ticks() && j.length() == i.length() && Math.abs(j.stability() - i.stability()) < .01, "an incursion is not saved as it was");
+		m.end(i, Outcome.PREVENTED);
+		t.assertTrue(!i.running(), "resolving");
+		m.reset(server);
+		t.assertTrue(m.incursions().isEmpty(), "reset");
+		var d = server.getCommandManager().getDispatcher();
+		t.assertTrue(d.getRoot().getChild("incursion") != null, "no /incursion");
+		t.complete();
+	}
+
 	@GameTest(templateName = EMPTY_STRUCTURE, tickLimit = 700)
 	public void storedSuitComesToItsOwner(TestContext t) {
 		for (int x = 0; x < 8; x++) for (int z = 0; z < 8; z++) t.setBlockState(new BlockPos(x, 0, z), Blocks.STONE);

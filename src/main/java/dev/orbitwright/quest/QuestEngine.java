@@ -8,6 +8,7 @@ import dev.orbitwright.config.OwConfig;
 import dev.orbitwright.entity.StarshipEntity;
 import dev.orbitwright.item.SuitPieceItem;
 import dev.orbitwright.jim.SuitVault;
+import dev.orbitwright.multiverse.Earth;
 import dev.orbitwright.net.QuestPayload;
 import dev.orbitwright.registry.ModAttachments;
 import dev.orbitwright.registry.ModItems;
@@ -15,10 +16,13 @@ import dev.orbitwright.registry.ModSounds;
 import dev.orbitwright.research.ResearchState;
 import dev.orbitwright.space.Space;
 import dev.orbitwright.space.Voyage;
+import dev.orbitwright.suit.Icing;
 import dev.orbitwright.suit.SuitFlag;
 import dev.orbitwright.suit.SuitLoadout;
 import dev.orbitwright.suit.SuitSlot;
 import dev.orbitwright.suit.SuitType;
+import dev.orbitwright.weather.Skies;
+import dev.orbitwright.weather.Tornado;
 import net.minecraft.advancement.AdvancementEntry;
 import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.entity.player.PlayerInventory;
@@ -111,6 +115,15 @@ public final class QuestEngine {
 				if (site != null && p.getServerWorld().getStructureAccessor().getStructureAt(p.getBlockPos(), site).hasChildren()) facts.add(s[0]);
 			}
 		}
+		for (String[] s : new String[][]{{"sealed", "seal"}, {"other_earth", "other_earth"}, {"held", "held"}, {"new_earth", "new_earth"}}) if (!facts.contains(s[1]) && has(p, s[0])) facts.add(s[1]);
+		Earth here = Earth.of(p.getWorld().getRegistryKey());
+		if (here != null && here.alternate()) facts.add("other_earth");
+		if (worn.suit() == SuitType.MK_2) {
+			float ice = Icing.level(p);
+			if (ice >= Icing.Stage.ICE.from) facts.add("ice");
+			else if (ice < Icing.Stage.FROST.from && facts.contains("ice")) facts.add("thaw");
+		}
+		if (!facts.contains("tornado") && here != null) for (Tornado t : Skies.get(p.getServerWorld()).tornadoes()) if (t.strength() > .2f && p.squaredDistanceTo(t.x, p.getY(), t.z) < 120 * 120) facts.add("tornado");
 		StarshipEntity ship = StarshipEntity.of(p);
 		if (ship != null && ship.pilot() == p && !ship.landed()) facts.add("ship_fly");
 		if (!facts.contains("power_on") || !facts.contains("gantry_power") || !facts.contains("print")) machines(p, facts);

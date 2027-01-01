@@ -1,5 +1,6 @@
 package dev.orbitwright.client.fx;
 
+import dev.orbitwright.multiverse.Homes;
 import dev.orbitwright.config.OwConfig;
 import dev.orbitwright.registry.ModParticles;
 import dev.orbitwright.suit.*;
@@ -55,7 +56,7 @@ public final class WorldFx {
 	/** How hot the air in front of a falling suit is: fast, in the thickening air between space and the clouds. */
 	private static float heat(PlayerEntity p) {
 		double edge = OwConfig.spaceAltitude(), y = p.getY(), fall = p.prevY - y;
-		if (p.getWorld().getRegistryKey() != World.OVERWORLD || fall < 1 || fall > 20 || y > edge || y < 330 || SuitLoadout.of(p).isEmpty()) return 0;
+		if (!Homes.is(p.getWorld()) || fall < 1 || fall > 20 || y > edge || y < 330 || SuitLoadout.of(p).isEmpty()) return 0;
 		double way = (y - 330) / (edge - 330);
 		return (float) (MathHelper.clamp((fall - 1) * 1.6, 0, 1) * MathHelper.clamp((1 - way) * 6, 0, 1) * MathHelper.clamp((way - .12) * 5, 0, 1));
 	}

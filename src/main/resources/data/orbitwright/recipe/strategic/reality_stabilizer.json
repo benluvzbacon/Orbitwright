@@ -1,0 +1,47 @@
+{
+ "type": "orbitwright:strategic",
+ "ingredients": [
+  {
+   "ingredient": {
+    "item": "orbitwright:omega_alloy"
+   },
+   "count": 12
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:field_coil"
+   },
+   "count": 6
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:quantum_cell"
+   },
+   "count": 4
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:entangled_core"
+   },
+   "count": 2
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:fusion_core"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:rift_shard"
+   },
+   "count": 4
+  }
+ ],
+ "result": {
+  "id": "orbitwright:reality_stabilizer",
+  "count": 1
+ },
+ "energy": 1500000,
+ "time": 2000
+}

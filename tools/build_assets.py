@@ -4,6 +4,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 from concurrent.futures import ProcessPoolExecutor
 sys.path.insert(0, os.path.dirname(__file__))
+import multiverse
 from suits import SUITS
 from machines import MACHINES
 from icons import ICONS, icon
@@ -78,6 +79,43 @@ def misc():
     r = np.random.default_rng(5); v = 214 + r.integers(-9, 10, (16, 16)); v[0] = v[:, 0] = 236; v[-1] = v[:, -1] = 176; img(np.dstack([v] * 3 + [np.full((16, 16), 255.)]), 'textures/misc/plating.png')
 
 
+def wear():
+    """what hits leave on armour, 4 x 4 pictures: claws, dents, soot, cracks. Bare metal shines at the edges of every groove."""
+    N = 64; sheet = np.zeros((4 * N, 4 * N, 4)); x, y, r = grid(N)
+    def over(a, rgb, k): k = np.clip(k, 0, 1)[..., None]; c = np.broadcast_to(np.array(rgb, float), (N, N, 3)); o = k + a[..., 3:] / 255 * (1 - k); a[..., :3] = np.where(o > 0, (c * k + a[..., :3] * a[..., 3:] / 255 * (1 - k)) / np.maximum(o, 1e-6), a[..., :3]); a[..., 3] = o[..., 0] * 255
+    def groove(a, px, py, wide, rng):                     # along a line of points: chipped paint, a bright lip on the lit side, a dark bottom
+        d = np.full((N, N), 9.); s = np.zeros((N, N))
+        for i in range(len(px) - 1):
+            ax, ay, bx, by = px[i], py[i], px[i + 1], py[i + 1]; l = max((bx - ax) ** 2 + (by - ay) ** 2, 1e-9); t = np.clip(((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / l, 0, 1); q = np.hypot(x - ax - t * (bx - ax), y - ay - t * (by - ay)); near = q < d
+            d = np.where(near, q, d); s = np.where(near, ((i + t) / (len(px) - 1)), s)
+        w = wide * np.clip(1 - np.abs(s * 2 - 1) ** 3, 0, 1); n = np.array(Image.fromarray((rng.random((20, 20)) * 255).astype(np.uint8)).resize((N, N), 0), float) / 255
+        up = np.roll(d, 1, 0) - d
+        over(a, (150, 156, 164), .85 * (d < w * (1.5 + 1.4 * n))); over(a, (226, 232, 240), 1. * (d < w * 1.35) * (up < 0) + .7 * (d < w * 1.2)); over(a, (30, 31, 36), 1. * (d < w * .72))
+    for k in range(4):
+        rng = np.random.default_rng(900 + k)
+        a = np.zeros((N, N, 4)); n = (3, 3, 2, 3)[k]; bow = rng.uniform(-.25, .25)           # claws: side by side, none as long as the next
+        for i in range(n): c = (i - (n - 1) / 2) * 1.35 / n + rng.uniform(-.05, .05); l, m = -rng.uniform(.55, .95), rng.uniform(.55, .95); t = np.linspace(l, m, 9); groove(a, t, c + bow * (t ** 2 - .4) + .10 * t + rng.normal(0, .010, 9), rng.uniform(.062, .100), rng)
+        sheet[:N, k * N:(k + 1) * N] = a
+        a = np.zeros((N, N, 4)); an = np.arctan2(y, x); edge = .46 + .07 * np.sin(an * 3 + k) + .05 * np.sin(an * 7 + 2 * k); rr = r / edge                # a dent: dark pit, one bright and one shaded side, hair cracks
+        for i in range(4 + k): q = rng.uniform(0, 6.28); l = rng.uniform(.62, .95); groove(a, [math.cos(q) * .35, math.cos(q + .1) * l * .7, math.cos(q - .05) * l], [math.sin(q) * .35, math.sin(q + .1) * l * .7, math.sin(q - .05) * l], .030, rng)
+        over(a, (160, 165, 172), .9 * (rr < 1.25) * (rng.random((16, 16)).repeat(4, 0).repeat(4, 1) > .22)); side = (x + y) / np.maximum(r, .01) / 1.414; over(a, (236, 240, 246), (rr < 1.1) * np.clip(side, 0, 1)); over(a, (70, 72, 80), (rr < 1.1) * np.clip(-side, 0, 1)); over(a, (34, 35, 40), 1. * (rr < .78)); over(a, (12, 12, 15), 1. * (rr < .48))
+        sheet[N:2 * N, k * N:(k + 1) * N] = a
+        a = np.zeros((N, N, 4)); n = noise(N, 930 + k, (4, 8, 16, 32)); tongue = .72 + .30 * n - .16 * np.abs(np.sin(an * (3 + k) + n * 5)); f = np.clip((tongue - r) / .55, 0, 1)        # soot, burnt through to the metal in the middle
+        over(a, (16, 14, 14), .92 * f ** .7); over(a, (72, 50, 38), .55 * np.clip(1 - np.abs(f - .35) / .2, 0, 1) * (n > .45)); over(a, (150, 150, 156), .9 * (r < .34 + .2 * n) * (rng.random((16, 16)).repeat(4, 0).repeat(4, 1) > .62)); over(a, (20, 18, 18), .5 * (r < .25))
+        sheet[2 * N:3 * N, k * N:(k + 1) * N] = a
+        a = np.zeros((N, N, 4))                            # a crack that forks
+        def branch(px, py, q, l, w, depth):
+            xs, ys = [px], [py]
+            for _ in range(5): q += rng.normal(0, .42); px += math.cos(q) * l / 5; py += math.sin(q) * l / 5; xs.append(px); ys.append(py)
+            groove(a, xs, ys, w, rng)
+            if depth:
+                for _ in range(2): i = rng.integers(1, 5); branch(xs[i], ys[i], q + rng.choice([-1, 1]) * rng.uniform(.5, 1.1), l * .55, w * .75, depth - 1)
+        q = rng.uniform(0, 6.28); branch(0, 0, q, .85, .058, 1); branch(0, 0, q + math.pi + rng.uniform(-.4, .4), .85, .058, 1)
+        sheet[3 * N:, k * N:(k + 1) * N] = a
+    img(sheet, 'textures/fx/wear.png')
+    r = np.random.default_rng(6); v = 222 + r.integers(-10, 11, (8, 8)); v[0] = v[:, 0] = 250; v[-1] = v[:, -1] = 176; img(np.dstack([v] * 3 + [np.full((8, 8), 255.)]), 'textures/particle/flake.png')
+
+
 def noise(s, seed, oct=(4, 8, 16)):
     r = np.random.default_rng(seed); a = np.zeros((s, s))
     for k, o in enumerate(oct): a += np.array(Image.fromarray((r.random((o, o)) * 255).astype(np.uint8)).resize((s, s), 2 if o < s else 0), float) / 255 / (k + 1)
@@ -107,7 +145,7 @@ def blocks():
     c = metal((40, 43, 50), 12, .05); c[:, :, :3] *= (1 + .22 * np.sin(np.arange(16) * math.pi / 2))[None, :, None]; c[7:9, :, :3] = (92, 214, 246); c[6, :, :3] *= .55; c[9, :, :3] *= .55; img(c, 'textures/block/power_cable.png')
     k = metal((70, 74, 84), 13, .03); k[0, :, :3] *= 1.3; k[:, 0, :3] *= 1.2; k[-1, :, :3] *= .55; k[:, -1, :3] *= .6; k[5:11, 5:11, :3] = (30, 34, 42); k[6:10, 6:10, :3] = (120, 226, 252); k[7:9, 7:9, :3] = (232, 252, 255); img(k, 'textures/block/power_cable_core.png')
 
-    lunar()
+    lunar(); multiverse.textures(img)
 
 
 def lunar():
@@ -188,5 +226,5 @@ if __name__ == '__main__':
     jobs = ([('mesh', n) for n in (*SUITS, *MACHINES)] if not only or 'mesh' in only else []) + ([('icon', n) for n in ICONS] if not only or 'icon' in only else [])
     with ProcessPoolExecutor(10) as ex:
         r = list(ex.map(job, jobs))
-    if not only or 'tex' in only: particles(); misc(); blocks(); gui(); logo()
+    if not only or 'tex' in only: particles(); misc(); wear(); blocks(); gui(); logo()
     print('quads', sum(q for _, q in r), {n: q for n, q in r if q})

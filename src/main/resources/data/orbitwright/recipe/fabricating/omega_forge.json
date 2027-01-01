@@ -1,0 +1,47 @@
+{
+ "type": "orbitwright:fabricating",
+ "ingredients": [
+  {
+   "ingredient": {
+    "item": "orbitwright:assembly_gantry"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:titanium_block"
+   },
+   "count": 8
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:heavy_servo"
+   },
+   "count": 8
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:quantum_processor"
+   },
+   "count": 4
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:fusion_core"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:gold_titanium_plate"
+   },
+   "count": 32
+  }
+ ],
+ "result": {
+  "id": "orbitwright:omega_forge",
+  "count": 1
+ },
+ "energy": 400000,
+ "time": 1200
+}

@@ -1,6 +1,9 @@
 #include common
 #include light
 #include shadows
+#ifdef METAL
+#include mirror
+#endif
 
 uniform sampler2D Sampler0;
 uniform sampler2D Sampler2;
@@ -16,6 +19,12 @@ in vec2 texCoord;
 in vec2 lamps;
 in vec3 side;
 out vec4 fragColor;
+
+#ifdef METAL
+#define GLOSS tint.a
+#else
+#define GLOSS 0.0
+#endif
 
 vec3 least_() { return linear(texture(Sampler2, vec2(0.5 / 16.0)).rgb) * 0.5; }
 
@@ -36,7 +45,9 @@ void main() {
 	else light = lit(n, open, lamps.y, lamps.x, 0.0);
 	light = max(light, linear(texture(Sampler2, vec2(0.5 / 16.0)).rgb) * 0.9);
 	light = max(light, vec3(smoothstep(0.995, 1.0, lamps.x) * smoothstep(0.995, 1.0, lamps.y)) * 0.9);         // drawn at full brightness on purpose
-	vec3 col = albedo * light;
+	vec3 shine = vec3(0.0);
+	if (Count.x > 0.5) light += lamps_near(place, n, v, GLOSS, shine);
+	vec3 col = albedo * light + shine;
 #ifdef METAL
 	// gloss arrives in the alpha of the colour: the sky, the ground and the sun in a painted, curved metal plate
 	float gloss = tint.a;
@@ -49,6 +60,10 @@ void main() {
 		float lamp = smoothstep(0.86, 0.95, sin(r.y * 9.0 + 1.2) * 0.5 + 0.5) * 0.5;
 		vec3 room = vec3(1.0, 0.86, 0.70) * (0.10 + lamp) * lamps.x * lamps.x + least_();
 		world = world * lamps.y * lamps.y + room * (1.0 - 0.7 * lamps.y);
+		if (Count.z > 0.5 && dist < 24.0) {                           // what stands around it
+			vec4 m = mirrored(place, r, noise);
+			world = mix(world, m.rgb, m.a * 0.85);
+		}
 		vec3 paint = mix(vec3(1.0), albedo / max(0.05, max(albedo.r, max(albedo.g, albedo.b))), 0.72);
 		col = col * (1.0 - 0.35 * gloss) + world * paint * f * gloss * 1.9;
 		vec3 half_ = normalize(Light.xyz - v);

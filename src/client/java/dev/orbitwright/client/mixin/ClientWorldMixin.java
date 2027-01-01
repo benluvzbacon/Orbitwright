@@ -13,6 +13,8 @@ abstract class ClientWorldMixin {
 	@Inject(method = "getSkyBrightness", at = @At("RETURN"), cancellable = true)
 	private void orbitwright$sunlight(float delta, CallbackInfoReturnable<Float> cir) {
 		float dark = SpaceView.dark();
+		float flash = dev.orbitwright.client.weather.Bolts.glare(delta) * (1 - dark);
+		if (flash > 0) cir.setReturnValue(Math.min(1, cir.getReturnValue() + .8f * flash));                    // lightning lights up the night
 		if (dark > 0) cir.setReturnValue(cir.getReturnValue() + (SpaceView.sunlight() - cir.getReturnValue()) * dark);
 	}
 }

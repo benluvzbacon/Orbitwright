@@ -1,0 +1,20 @@
+{
+ "parent": "orbitwright:scanner",
+ "display": {
+  "icon": {
+   "id": "orbitwright:prism_crystal"
+  },
+  "title": {
+   "translate": "advancements.orbitwright.other_earth.title"
+  },
+  "description": {
+   "translate": "advancements.orbitwright.other_earth.description"
+  },
+  "frame": "challenge"
+ },
+ "criteria": {
+  "done": {
+   "trigger": "minecraft:impossible"
+  }
+ }
+}

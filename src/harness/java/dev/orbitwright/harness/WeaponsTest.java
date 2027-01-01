@@ -94,8 +94,11 @@ final class WeaponsTest extends Script {
 		key(GLFW.GLFW_KEY_R, true);
 		ticks(2);
 		key(GLFW.GLFW_KEY_R, false);
-		ticks(2);
-		int seen = bolts();
+		int seen = 0;                                          // it is in the air for a few ticks only: look at each of them
+		for (int i = 0; i < 8 && seen == 0; i++) {
+			ticks(1);
+			seen = bolts();
+		}
 		shot("shot_right");
 		ticks(12);
 		float h1 = dummyHealth();

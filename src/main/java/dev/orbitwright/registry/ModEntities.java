@@ -24,9 +24,15 @@ public final class ModEntities {
 
 	public static final EntityType<StandingSuitEntity> STANDING_SUIT = register("standing_suit", EntityType.Builder.<StandingSuitEntity>create(StandingSuitEntity::new, SpawnGroup.MISC).dimensions(.8f, 1.95f).maxTrackingRange(10).trackingTickInterval(10).makeFireImmune().disableSummon());
 
+	public static final EntityType<dev.orbitwright.entity.WorkshopBotEntity> WORKSHOP_BOT = register("workshop_bot", EntityType.Builder.<dev.orbitwright.entity.WorkshopBotEntity>create(dev.orbitwright.entity.WorkshopBotEntity::new, SpawnGroup.MISC).dimensions(.95f, 1.3f).eyeHeight(1.2f).maxTrackingRange(8).trackingTickInterval(3).makeFireImmune());
+
+	public static final EntityType<dev.orbitwright.entity.RiftEntity> RIFT = register("rift", EntityType.Builder.<dev.orbitwright.entity.RiftEntity>create(dev.orbitwright.entity.RiftEntity::new, SpawnGroup.MISC).dimensions(1.5f, 3.2f).maxTrackingRange(12).trackingTickInterval(20).makeFireImmune().disableSummon());
+
 	private static <T extends Entity> EntityType<T> register(String name, EntityType.Builder<T> builder) {
 		return Registry.register(Registries.ENTITY_TYPE, Orbitwright.id(name), builder.build());
 	}
 
-	public static void init() { }
+	public static void init() {
+		net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry.register(WORKSHOP_BOT, dev.orbitwright.entity.WorkshopBotEntity.attributes());
+	}
 }

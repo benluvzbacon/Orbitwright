@@ -1,7 +1,7 @@
 package dev.orbitwright.mixin;
 
 import dev.orbitwright.suit.SuitHooks;
-import dev.orbitwright.suit.SuitManager;
+import dev.orbitwright.suit.SuitWear;
 import net.minecraft.entity.EntityPose;
 import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.player.PlayerEntity;
@@ -27,7 +27,13 @@ abstract class PlayerEntityMixin {
 
 	@Inject(method = "damageArmor", at = @At("TAIL"))
 	private void orbitwright$damageSuit(DamageSource source, float amount, CallbackInfo ci) {
-		if ((Object) this instanceof ServerPlayerEntity p) SuitManager.damage(p, amount);
+		if ((Object) this instanceof ServerPlayerEntity p) SuitWear.hit(p, source, amount);
+	}
+
+	/** Also where powered legs have caught the fall. */
+	@Inject(method = "handleFallDamage", at = @At("HEAD"))
+	private void orbitwright$land(float fallDistance, float damageMultiplier, DamageSource source, org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<Boolean> cir) {
+		if ((Object) this instanceof ServerPlayerEntity p) SuitWear.land(p, fallDistance, damageMultiplier);
 	}
 
 	/** In a flying shuttle the same key means "down". */

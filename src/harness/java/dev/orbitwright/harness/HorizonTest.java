@@ -66,9 +66,9 @@ final class HorizonTest extends Script {
 			shot(String.format("%04d", y));
 		}
 		at(480, 30, 0);
-		check("no curvature below 500", call(() -> Frame.bend) == 0, call(() -> Frame.bend));
+		check("below 500 the edge of the world lies far behind the last land one sees (16 km)", call(() -> Frame.edgeHalf) > 30_000, call(() -> Frame.edgeHalf));
 		at(700, 30, 0);
-		check("above, the ground bends", call(() -> Frame.bend) > 0, call(() -> Frame.bend));
+		check("above, it is the face of a cube", call(() -> Frame.edgeHalf) < 9000, call(() -> Frame.edgeHalf));
 	}
 
 	private void onMoon(double x, double y, double z, double yaw, double pitch) {

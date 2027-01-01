@@ -95,6 +95,57 @@ public final class ModSounds {
 	public static final SoundEvent QUEST_DONE = register("quest_done");
 	public static final SoundEvent QUEST_CLAIM = register("quest_claim");
 
+	// other Earths, storms and the machines against them
+	public static final SoundEvent RIFT_OPEN = register("rift_open");
+	public static final SoundEvent RIFT_CLOSE = register("rift_close");
+	public static final SoundEvent RIFT_HUM = register("rift_hum");
+	public static final SoundEvent RIFT_HIT = register("rift_hit");
+	public static final SoundEvent GATE_CROSS = register("gate_cross");
+	public static final SoundEvent INCURSION_BEGIN = register("incursion_begin");
+	public static final SoundEvent INCURSION_DRONE = register("incursion_drone");
+	public static final SoundEvent INCURSION_PHASE = register("incursion_phase");
+	public static final SoundEvent INCURSION_WHISPER = register("incursion_whisper");
+	public static final SoundEvent INCURSION_CRACK = register("incursion_crack");
+	public static final SoundEvent INCURSION_TREMOR = register("incursion_tremor");
+	public static final SoundEvent INCURSION_HELD = register("incursion_held");
+	public static final SoundEvent INCURSION_COLLAPSE = register("incursion_collapse");
+	public static final SoundEvent EARTH_SHATTER = register("earth_shatter");
+	public static final SoundEvent THUNDER_NEAR = register("thunder_near");
+	public static final SoundEvent THUNDER_FAR = register("thunder_far");
+	public static final SoundEvent STORM_WIND = register("storm_wind");
+	public static final SoundEvent TORNADO_ROAR = register("tornado_roar");
+	public static final SoundEvent ICE_GROW = register("ice_grow");
+	public static final SoundEvent ICE_BREAK = register("ice_break");
+	public static final SoundEvent ICE_DRIP = register("ice_drip");
+	public static final SoundEvent FORGE_RUN = register("forge_run");
+	public static final SoundEvent FORGE_ARM = register("forge_arm");
+	public static final SoundEvent FORGE_STAGE = register("forge_stage");
+	public static final SoundEvent FORGE_DONE = register("forge_done");
+	public static final SoundEvent SCAN_PING = register("scan_ping");
+	public static final SoundEvent ANCHOR_HUM = register("anchor_hum");
+	public static final SoundEvent STABILIZER_RUN = register("stabilizer_run");
+	public static final SoundEvent STABILIZER_FAIL = register("stabilizer_fail");
+	public static final SoundEvent BREAKER_CHARGE = register("breaker_charge");
+	public static final SoundEvent BREAKER_FIRE = register("breaker_fire");
+
+	/** worn armour; the workshop robot and its dock; the gate in the sky; the end of a world and the beginning of the next */
+	public static final SoundEvent SUIT_SCRATCH = register("suit_scratch");
+	public static final SoundEvent NANO_SHED = register("nano_shed");
+	public static final SoundEvent BOT_MOVE = register("bot_move");
+	public static final SoundEvent BOT_CHIRP = register("bot_chirp");
+	public static final SoundEvent BOT_PROUD = register("bot_proud");
+	public static final SoundEvent BOT_SAD = register("bot_sad");
+	public static final SoundEvent BOT_WELD = register("bot_weld");
+	public static final SoundEvent BOT_SPRAY = register("bot_spray");
+	public static final SoundEvent DOCK_PLUG = register("dock_plug");
+	public static final SoundEvent PORTAL_OPEN = register("portal_open");
+	public static final SoundEvent PORTAL_CLOSE = register("portal_close");
+	public static final SoundEvent PORTAL_HUM = register("portal_hum");
+	public static final SoundEvent PORTAL_PULSE = register("portal_pulse");
+	public static final SoundEvent GROUND_LIFT = register("ground_lift");
+	public static final SoundEvent WORLD_BREAK = register("world_break");
+	public static final SoundEvent NEW_EARTH = register("new_earth");
+
 	private static SoundEvent register(String name) {
 		Identifier id = Orbitwright.id(name);
 		return Registry.register(Registries.SOUND_EVENT, id, SoundEvent.of(id));

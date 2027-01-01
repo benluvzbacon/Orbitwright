@@ -1,6 +1,8 @@
 {
  "replace": false,
  "values": [
-  "orbitwright:moon_dust"
+  "orbitwright:moon_dust",
+  "orbitwright:ash",
+  "orbitwright:prism_sand"
  ]
 }

@@ -1,0 +1,27 @@
+{
+ "parent": "orbitwright:other_earth",
+ "display": {
+  "icon": {
+   "id": "orbitwright:omega_alloy"
+  },
+  "title": {
+   "translate": "advancements.orbitwright.omega_alloy.title"
+  },
+  "description": {
+   "translate": "advancements.orbitwright.omega_alloy.description"
+  },
+  "frame": "task"
+ },
+ "criteria": {
+  "done": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "orbitwright:omega_alloy"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "type": "orbitwright:strategic",
+ "ingredients": [
+  {
+   "ingredient": {
+    "item": "orbitwright:omega_alloy"
+   },
+   "count": 2
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:lumen_spore"
+   },
+   "count": 4
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:precision_circuit"
+   },
+   "count": 4
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:copper_block"
+   },
+   "count": 2
+  }
+ ],
+ "result": {
+  "id": "orbitwright:field_coil",
+  "count": 2
+ },
+ "energy": 160000,
+ "time": 400
+}

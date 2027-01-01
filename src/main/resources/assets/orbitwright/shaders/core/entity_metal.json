@@ -12,6 +12,12 @@
    "name": "ShadowMap"
   },
   {
+   "name": "Scene"
+  },
+  {
+   "name": "SceneDepth"
+  },
+  {
    "name": "Sampler0"
   },
   {

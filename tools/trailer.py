@@ -1,4 +1,4 @@
-"""Cuts the trailer: takes the clips the game has filmed (see src/harness, FilmActOne to FilmActThree), the sounds noted beside them and the music
+"""Cuts the trailer: takes the clips the game has filmed (see src/harness, FilmActOne to FilmActFour), the sounds noted beside them and the music
 of trailer_music.py, sets the titles and writes one film.
 usage: trailer.py <folder with clips> <music.wav> <out.mp4> [draft]        needs OW_FFMPEG
        trailer.py <folder with clips> - <out.png> stills                     one picture out of the middle of every shot"""
@@ -17,40 +17,40 @@ ICE, GOLD, WHITE = (120, 226, 255), (255, 196, 92), (255, 255, 255)
 
 # clip, length in beats, second of the clip it starts at, options
 #   speed: pictures taken per picture shown · fade: beats of fading in from black · out: beats of fading to black · mix: beats of the shot before still seen · flash: white at the cut
+#   white, towhite: beats of coming out of white and of going into it
 #   frame: smaller, above a strip for the lettering · crop: size of the part shown and its left and top edge
 #   vol: loudness of the clip's own sounds
 SHOTS = [
-    ('dawn', 9, 0, dict(fade=3)), ('valley', 7, 0, {}),
-    ('book', 8, 0, dict(vol=1.2, frame=.84)), ('forge_wide', 4, 0, {}), ('forge_close', 4, 0, {}), ('forge_last', 3, 0, {}), ('mk1', 5, .3, {}),
-    ('hall', 4, 0, {}), ('build_chest', 3, .2, {}), ('build_helmet', 3, .2, {}), ('dress_own', 2, 1.9, {}), ('dress_low', 2, 3.5, {}), ('dress_own', 1, 5.8, {}), ('dress_low', 4, 7.6, dict(out=.12)), (None, 1, 0, {}),
-    ('takeoff', 3, .35, dict(flash=1)), ('river', 6, 0, {}), ('visor', 4, .3, {}), ('clouds', 3, .5, {}),
-    ('pulsars', 5, .2, {}), ('corebeam', 5, .9, {}), ('missiles', 4, .3, {}),
-    *[('suit_mk_%d' % n, 1, .5, dict(vol=.5)) for n in (1, 2, 3, 4, 5, 42, 43, 44, 50, 85)],
-    ('bays', 2, .3, dict(speed=2)), ('parts_own', 5, 2.4, {}), ('catch', 5, .6, {}),
-    ('drop', 7, 4.6, dict(crop=(.86, .14, .03))), ('board', 2, 2.5, {}), ('board', 3, 5.1, {}), ('mammoth', 4, 1.0, {}), ('nano_mk_85', 4, .3, {}), ('tool_mk_85', 2, .3, {}), ('tool_mk_50', 2, .3, {}),
-    ('rise', 14, 0, dict(mix=1, speed=2)), ('orbit', 6, 0, dict(mix=1)),
-    ('pad', 4, .4, dict(flash=.6)), ('liftoff', 4, 1.2, {}), ('flyby', 3, .8, {}), ('chase', 4, .5, {}), ('guns', 5, .3, {}), ('space', 4, 1.4, {}),
-    ('moonwalk', 8, .3, {}), ('lunar_flight', 7, .3, {}), ('site', 5, .6, {}),
-    ('sunrise', 20, 1.0, dict(flash=.8, out=3)),
+    ('dawn', 8, 0, dict(fade=3)), ('valley', 8, 0, {}),
+    ('marks', 8, 2.3, dict(flash=.6)), ('crumble', 8, 2.3, {}),
+    ('bot_comes', 6, .2, {}), ('bot_weld', 8, .3, {}), ('bot_proud', 4, .3, {}), ('bot_dock', 6, .8, {}),
+    ('takeoff', 4, .35, dict(flash=.6)), ('river', 4, 0, {}), ('flyby', 4, .6, {}), ('chase', 4, .5, {}),
+    ('cube', 13, 0, dict(mix=1)), ('moon_cube', 11, .2, dict(mix=1)),
+    ('earth_viridia', 4, .3, dict(flash=.5)), ('earth_rime', 4, .3, {}), ('earth_prisma', 4, .3, {}), ('earth_cinder', 4, .3, dict(out=2)),
+    ('omen', 16, 0, dict(fade=3)), ('arrive', 16, 0, dict(flash=.5)),
+    ('lift', 12, .8, dict(flash=.3)), ('islands', 6, 1.2, {}), ('loom', 6, 3.2, {}),
+    ('stand', 5, 1.2, {}), ('flee', 11, .1, {}),
+    ('collide', 28, 3.0, dict(towhite=3)), ('new_earth', 16, 0, dict(white=4)),
+    ('edge_dawn', 20, 1.0, dict(flash=.5, out=3)),
 ]
 
 # beat it comes, beats it stays, big line, small line, style
 TITLES = [
-    (4, 8, 'START WITH NOTHING', None, 'left'),
-    (16.5, 7, 'A QUEST BOOK LEADS THE WAY', '80 quests, from scrap to the Moon', 'strip'),
-    (25, 9.5, 'FORGE YOUR FIRST SUIT', 'Hammer, anvil and a pile of scrap', 'left'),
-    (40.5, 9, 'BUILD A WORKSHOP', 'Machines that build every suit piece by piece', 'left'),
-    (50.5, 7, 'SUIT UP', None, 'left'),
-    (63.5, 5.5, 'FLY ANYWHERE', 'Land that reaches all the way to the horizon', 'left'),
-    (76.5, 11, 'FIGHT BACK', 'Pulsars, corebeam, homing missiles', 'left'),
-    *[(90 + i, 1, 'MK %d' % n, None, 'number') for i, n in enumerate((1, 2, 3, 4, 5, 42, 43, 44, 50, 85))],
-    (102.5, 8.5, 'CALL JIM', 'Write “Jim call mk 42” and the suit comes flying, even in mid-air', 'left'),
-    (112.5, 11, 'BRING THE MAMMOTH', 'Dropped from orbit', 'left'),
-    (128.3, 7, 'NANOTECH', 'Armor that grows and takes any shape', 'left'),
-    (141, 9, 'KEEP CLIMBING', None, 'left'),
-    (156.5, 10, 'FLY THE PEREGRINE', 'Your own starfighter', 'left'),
-    (180, 10, 'LAND ON THE MOON', 'Craters, caves and what others left behind', 'left'),
-    (200.5, 19.5, 'ORBITWRIGHT', None, 'name'),
+    (3, 9, 'STARK SOLUTIONS', 'The new update', 'left'),
+    (17, 6.5, 'EVERY HIT LEAVES A MARK', 'Scratches and soot, right where it hit you', 'left'),
+    (25, 6.5, 'NANOTECH FALLS APART', 'Piece by piece, down to the frame', 'left'),
+    (33, 12.5, 'MEET DUM-E', 'He drives over and welds your suit back together', 'left'),
+    (50.5, 5.2, 'THEN HE RECHARGES', 'On a charging station of his own', 'left'),
+    (57, 7, 'GO UP', None, 'left'),
+    (74, 10.5, 'YOUR WORLD IS A CUBE', 'With your real land on it', 'left'),
+    (86.5, 8.5, 'SO IS THE MOON', None, 'left'),
+    (97, 10, 'OTHER EARTHS ARE OUT THERE', 'Step through a rift and walk on them', 'left'),
+    (119, 8, 'ONE IS COMING CLOSER', None, 'left'),
+    (131, 9, 'IT BREAKS THROUGH THE SKY', None, 'left'),
+    (145, 9.5, 'THE GROUND LETS GO', None, 'left'),
+    (174, 9, 'GET OFF THE PLANET', None, 'left'),
+    (215, 11.5, 'A NEW EARTH', 'With a new seed, and everything you carry', 'left'),
+    (228.5, 19.5, 'STARK SOLUTIONS', None, 'name'),
 ]
 BEATS = sum(s[1] for s in SHOTS); FRAMES = int(BEATS * BEAT)
 
@@ -127,14 +127,14 @@ def titles(frame, s):
             m, c = made((big, s), lambda: line(big, int(250 * s), 'Bold SemiCondensed', 2 * s, WHITE)); k = smooth(sec / .16); board.put(m, c, (110 - (1 - k) * 90) * s, 720 * s, .55 + .45 * k)
             board.put(np.ones((int(8 * s) or 1, max(1, int(m.shape[1] * k))), np.float32), np.array(GOLD, np.float32), 118 * s, 716 * s); dark = soft(s, 300, 900, 760, 330, .55)
         else:
-            k = smooth(sec / 1.6); f = made(('namefont', s), lambda: font(int(190 * s), 'Bold')); gap = (8 + 26 * k) * s; letters, w = spaced(big, f, gap); x0 = (W * s - w) / 2; mask = Image.new('L', (int(W * s), int(420 * s))); d = ImageDraw.Draw(mask)
+            k = smooth(sec / 1.6); f = made(('namefont', s), lambda: font(int(150 * s), 'Bold')); gap = (5 + 19 * k) * s; letters, w = spaced(big, f, gap); x0 = (W * s - w) / 2; mask = Image.new('L', (int(W * s), int(420 * s))); d = ImageDraw.Draw(mask)
             for i, (ch, x) in enumerate(letters): d.text((x0 + x, 80 * s), ch, font=f, fill=int(255 * smooth((sec - .035 * i) / .5)))
-            glow = np.asarray(mask.filter(ImageFilter.GaussianBlur(22 * s)), np.float32) / 255; board.put(glow * .5, np.array(ICE, np.float32), 0, 250 * s); board.put(np.asarray(mask, np.float32) / 255, np.array(WHITE, np.float32), 0, 250 * s)
+            glow = np.asarray(mask.filter(ImageFilter.GaussianBlur(22 * s)), np.float32) / 255; board.put(glow * .5, np.array(ICE, np.float32), 0, 130 * s); board.put(np.asarray(mask, np.float32) / 255, np.array(WHITE, np.float32), 0, 130 * s)
             bw = int(620 * s * smooth((sec - .5) / .8))
-            if bw > 0: board.put(np.ones((max(1, int(5 * s)), bw), np.float32), np.array(ICE, np.float32), W * s / 2 - bw / 2, 568 * s)
-            for text, size, style, y, since, light in (('Free for Minecraft: Java Edition 1.21.1 with Fabric', 52, 'SemiBold', 604, .9, 1.), ('Download in the description', 44, 'SemiLight', 684, 1.5, .95), ('Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.', 24, 'SemiLight', 1012, 2.0, .8)):
+            if bw > 0: board.put(np.ones((max(1, int(5 * s)), bw), np.float32), np.array(ICE, np.float32), W * s / 2 - bw / 2, 448 * s)
+            for text, size, style, y, since, light in (('Free for Minecraft: Java Edition 1.21.1 with Fabric', 52, 'SemiBold', 486, .9, 1.), ('Download in the description', 44, 'SemiLight', 566, 1.5, .95), ('Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.', 24, 'SemiLight', 1012, 2.0, .8)):
                 m2, c2 = made((text, s), lambda: line(text, int(size * s), style, 1.2 * s, WHITE)); k2 = smooth((sec - since) / .6); board.put(m2, c2, W * s / 2 - m2.shape[1] / 2, (y + 14 * (1 - k2)) * s, k2 * light)
-            dark = soft(s, 960, 560, 1250, 420, .50) * min(1, sec / .5)
+            dark = soft(s, 960, 430, 1250, 330, .45) * min(1, sec / .5)
     return board, dark
 
 
@@ -178,10 +178,12 @@ def shoot(job):
         if 'fade' in o: g *= ease(k / (o['fade'] * BEAT))
         if 'out' in o: g *= ease((n - k) / (o['out'] * BEAT))
         board, dark = titles(first + k, s) if not black else (None, None)
-        if g < 1 or dark is not None or board or 'flash' in o: x = x.astype(np.float32)
+        whiter = max(1 - ease(k / (o['white'] * BEAT)) if 'white' in o else 0, 1 - ease((n - k) / (o['towhite'] * BEAT)) if 'towhite' in o else 0)
+        if g < 1 or dark is not None or board or 'flash' in o or whiter: x = x.astype(np.float32)
         if dark is not None: x *= (1 - dark)[..., None]
         if board: x = x * (1 - board.a[..., None]) + board.rgb
         if 'flash' in o: q = o['flash'] * max(0, 1 - k / 16) ** 2; x = x + (255 - x) * np.float32(q)
+        if whiter: x = x + (255 - x) * np.float32(whiter)
         if g < 1: x = x * np.float32(g)
         e.stdin.write((x if x.dtype == np.uint8 else np.clip(x + .5, 0, 255).astype(np.uint8)).tobytes())
     a.close(); b and b.close(); e.stdin.close(); e.wait(); return i, e.returncode
@@ -274,7 +276,7 @@ if __name__ == '__main__':
     if mode == 'stills': stills(folder, out); sys.exit()
     s = 1 / 3 if mode == 'draft' else 1; work = folder.parent / ('cut_draft' if mode == 'draft' else 'cut'); work.mkdir(exist_ok=True)
     print('peak %.2f' % soundtrack(folder, music, work / 'sound.wav'))
-    with ProcessPoolExecutor(6) as pool: bad = [i for i, c in pool.map(shoot, [(folder, i, s, work / ('%02d.mp4' % i)) for i in range(len(SHOTS))]) if c]
+    with ProcessPoolExecutor(int(os.environ.get('OW_CUTS', 6))) as pool: bad = [i for i, c in pool.map(shoot, [(folder, i, s, work / ('%02d.mp4' % i)) for i in range(len(SHOTS))]) if c]
     assert not bad, bad
     (work / 'list.txt').write_text(''.join("file '%02d.mp4'\n" % i for i in range(len(SHOTS))))
     subprocess.run([FF, '-y', '-hide_banner', '-loglevel', 'error', '-f', 'concat', '-i', str(work / 'list.txt'), '-i', str(work / 'sound.wav'), '-map', '0:v', '-map', '1:a', '-map_metadata', '-1', '-c:v', 'libx264', '-preset', 'veryfast' if mode == 'draft' else 'medium', '-crf', '20' if mode == 'draft' else '17', '-maxrate', '24M', '-bufsize', '48M', '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',

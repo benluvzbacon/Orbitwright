@@ -1,0 +1,20 @@
+{
+ "parent": "orbitwright:bot",
+ "display": {
+  "icon": {
+   "id": "orbitwright:iron_plate"
+  },
+  "title": {
+   "translate": "advancements.orbitwright.bot_repair.title"
+  },
+  "description": {
+   "translate": "advancements.orbitwright.bot_repair.description"
+  },
+  "frame": "task"
+ },
+ "criteria": {
+  "done": {
+   "trigger": "minecraft:impossible"
+  }
+ }
+}

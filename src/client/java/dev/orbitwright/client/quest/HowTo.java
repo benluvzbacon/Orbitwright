@@ -4,6 +4,7 @@ import dev.orbitwright.item.SuitPieceItem;
 import dev.orbitwright.recipe.CountedIngredient;
 import dev.orbitwright.recipe.FabricatingRecipe;
 import dev.orbitwright.recipe.GantryRecipe;
+import dev.orbitwright.recipe.StrategicRecipe;
 import dev.orbitwright.registry.ModRecipes;
 import dev.orbitwright.suit.SuitSlot;
 import dev.orbitwright.suit.SuitType;
@@ -70,6 +71,8 @@ record HowTo(Text where, List<Part> in, int width, ItemStack out, @Nullable Text
 		}
 		for (RecipeEntry<FabricatingRecipe> e : sorted(ModRecipes.FABRICATING)) if (e.value().result().isOf(item))
 			out.add(new HowTo(tr("fabricating"), parts(e.value().ingredients()), 0, e.value().result(), tr("cost", String.format("%,d", e.value().energy()).replace(',', ' '), e.value().time() / 20)));
+		for (RecipeEntry<StrategicRecipe> e : sorted(ModRecipes.STRATEGIC)) if (e.value().result().isOf(item))
+			out.add(new HowTo(tr("strategic"), parts(e.value().ingredients()), 0, e.value().result(), tr("cost", String.format("%,d", e.value().energy()).replace(',', ' '), e.value().time() / 20)));
 		for (RecipeEntry<? extends AbstractCookingRecipe> e : sorted(RecipeType.SMELTING)) if (e.value().getResult(r).isOf(item)) {
 			List<Part> in = e.value().getIngredients().stream().map(i -> part(i, 1)).toList();
 			out.add(new HowTo(tr("smelting"), in, 0, e.value().getResult(r), null));

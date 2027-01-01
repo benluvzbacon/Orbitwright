@@ -1,0 +1,9 @@
+{
+ "replace": false,
+ "values": [
+  "orbitwright:ember_ore",
+  "orbitwright:lumen_ore",
+  "orbitwright:cryon_ore",
+  "orbitwright:prism_ore"
+ ]
+}

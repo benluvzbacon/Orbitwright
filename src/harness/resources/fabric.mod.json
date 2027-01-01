@@ -2,7 +2,7 @@
 	"schemaVersion": 1,
 	"id": "orbitwright_harness",
 	"version": "1.0.0",
-	"name": "Orbitwright test harness",
+	"name": "Stark Solutions test harness",
 	"description": "Drives the real client through scripted tests. Not part of the release.",
 	"environment": "client",
 	"entrypoints": { "client": ["dev.orbitwright.harness.Harness"] },

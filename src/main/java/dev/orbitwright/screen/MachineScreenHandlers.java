@@ -81,4 +81,34 @@ public final class MachineScreenHandlers {
 			playerSlots(inv, 150, 138);
 		}
 	}
+
+	public static class OmegaForge extends MachineScreenHandler<OmegaForgeBlockEntity> {
+		public OmegaForge(int id, PlayerInventory inv, BlockPos pos) { this(id, inv, MachineScreenHandler.<OmegaForgeBlockEntity>at(inv, pos)); }
+
+		public OmegaForge(int id, PlayerInventory inv, OmegaForgeBlockEntity be) {
+			super(ModScreenHandlers.OMEGA_FORGE, id, be);
+			for (int i = 0; i < OmegaForgeBlockEntity.INPUTS; i++) slot(i, 150 + i % 6 * 18, 110 + i / 6 * 18);
+			slot(OmegaForgeBlockEntity.OUTPUT, 289, 113);
+			playerSlots(inv, 150, 154);
+		}
+	}
+
+	public static class Earthbreaker extends MachineScreenHandler<EarthbreakerBlockEntity> {
+		public Earthbreaker(int id, PlayerInventory inv, BlockPos pos) { this(id, inv, MachineScreenHandler.<EarthbreakerBlockEntity>at(inv, pos)); }
+
+		public Earthbreaker(int id, PlayerInventory inv, EarthbreakerBlockEntity be) {
+			super(ModScreenHandlers.EARTHBREAKER, id, be);
+			slot(0, 150, 122);
+			playerSlots(inv, 134, 152);
+		}
+	}
+
+	/** For machines one only operates: scanner, anchor, stabilizer and monitor. */
+	public static class Panel extends MachineScreenHandler<MachineBlockEntity> {
+		public Panel(int id, PlayerInventory inv, BlockPos pos) { this(id, inv, MachineScreenHandler.<MachineBlockEntity>at(inv, pos)); }
+
+		public Panel(int id, PlayerInventory inv, MachineBlockEntity be) {
+			super(ModScreenHandlers.PANEL, id, be);
+		}
+	}
 }

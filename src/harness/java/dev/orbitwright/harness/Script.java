@@ -107,7 +107,7 @@ abstract class Script {
 
 	<T> T server(Function<MinecraftServer, T> f) {
 		MinecraftServer s = mc.getServer();
-		return s.submit(() -> f.apply(s)).join();
+		return s.isOnThread() ? f.apply(s) : s.submit(() -> f.apply(s)).join();
 	}
 
 	<T> T pilot(Function<ServerPlayerEntity, T> f) {

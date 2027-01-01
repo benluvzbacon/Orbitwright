@@ -328,8 +328,6 @@ public final class Grid {
 	private final FrustumIntersection frustum = new FrustumIntersection();
 	/** Peaks and pits that a coarse square may not know about, in blocks. */
 	private static final int MISSED = 96;
-	/** Radius of the bent land in this frame, and the angle from below the camera to the edge of the world. */
-	private float round, edge;
 	/** First square of the window of each level in this frame. */
 	private final int[] startX = new int[LEVELS], startZ = new int[LEVELS];
 
@@ -365,10 +363,6 @@ public final class Grid {
 		RenderSystem.disableCull();
 		frustum.set(new Matrix4f(Frame.farBoth));
 		patches = 0;
-		if (Frame.bend > 0) {
-			round = 1 / Frame.bend;
-			edge = (float) Math.acos(round / (round + Math.max(1, (float) cam.y - Frame.sea)));
-		}
 		for (int l = 0; l < levels; l++) {
 			startX[l] = origin(l, cam.x);
 			startZ[l] = origin(l, cam.z);
@@ -472,17 +466,8 @@ public final class Grid {
 
 	private boolean visible(float x, float z, float wide, int low, int high) {
 		float mx = x + wide / 2, mz = z + wide / 2, my = (low + high) / 2f - (float) cam.y, half = (high - low) / 2f + 16, r = MathHelper.sqrt(wide * wide / 2 + half * half);
-		if (Frame.bend > 0) {
-			float d = MathHelper.sqrt(mx * mx + mz * mz), a = Math.max(0, d - Frame.flat) * Frame.bend;
-			// beyond the edge of the world, unless it is a mountain: the root is a little more than the angle to its top, and much quicker
-			if (a > edge + MathHelper.sqrt(2 * Math.max(1, high - Frame.sea) * Frame.bend) + (wide + 64) * Frame.bend) return false;
-			if (d > 1) {
-				float out = Math.min(d, Frame.flat) + round * MathHelper.sin(Math.min(a, 3)), drop = round * (1 - MathHelper.cos(Math.min(a, 3)));
-				mx *= out / d;
-				mz *= out / d;
-				my -= drop;
-			}
-		}
+		// beside the cube there is nothing
+		if (x > Frame.edgeX + Frame.edgeHalf || x + wide < Frame.edgeX - Frame.edgeHalf || z > Frame.edgeZ + Frame.edgeHalf || z + wide < Frame.edgeZ - Frame.edgeHalf) return false;
 		return frustum.testSphere(mx, my, mz, r);
 	}
 

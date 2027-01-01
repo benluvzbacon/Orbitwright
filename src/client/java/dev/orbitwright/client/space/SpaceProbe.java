@@ -17,18 +17,19 @@ public final class SpaceProbe {
 		return LunarLand.ready();
 	}
 
-	/** Angle of the Earth's disc from the pilot, and where the land straight below the pilot lies on the chart. */
-	/** The pilot, seen from the middle of the Earth, in radii of the Earth and axes of the world. */
+	/** The pilot, seen from the middle of the Earth, in halves of its edge and axes of the world. */
 	public static org.joml.Vector3f earth() {
 		return new org.joml.Vector3f(SpaceView.earth);
 	}
 
+	/** Angle the upper face fills for a pilot above its middle. */
 	public static float earthSize() {
-		return (float) Math.toDegrees(2 * Math.asin(1 / SpaceView.earth.length()));
+		return (float) Math.toDegrees(2 * Math.atan(1 / (SpaceView.earth.y - 1)));
 	}
 
+	/** Place on the upper face straight below the pilot, in halves of its edge. */
 	public static Vector3f below() {
-		return SpaceView.spin.transformDirection(new Vector3f(SpaceView.earth).normalize());
+		return new Vector3f(SpaceView.earth.x, 1, SpaceView.earth.z);
 	}
 
 	public static float height() {

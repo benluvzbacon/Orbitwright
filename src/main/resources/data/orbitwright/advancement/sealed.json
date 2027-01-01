@@ -1,0 +1,20 @@
+{
+ "parent": "orbitwright:computer",
+ "display": {
+  "icon": {
+   "id": "orbitwright:rift_shard"
+  },
+  "title": {
+   "translate": "advancements.orbitwright.sealed.title"
+  },
+  "description": {
+   "translate": "advancements.orbitwright.sealed.description"
+  },
+  "frame": "task"
+ },
+ "criteria": {
+  "done": {
+   "trigger": "minecraft:impossible"
+  }
+ }
+}

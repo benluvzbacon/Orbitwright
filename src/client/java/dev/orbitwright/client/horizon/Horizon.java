@@ -1,5 +1,6 @@
 package dev.orbitwright.client.horizon;
 
+import dev.orbitwright.multiverse.Homes;
 import dev.orbitwright.client.space.Luna;
 import dev.orbitwright.config.OwConfig;
 import dev.orbitwright.horizon.HorizonServer;
@@ -146,7 +147,7 @@ public final class Horizon {
 	}
 
 	private static boolean wanted(ClientWorld w) {
-		return levels() > 0 && (w.getRegistryKey() == Voyage.MOON || w.getRegistryKey() == World.OVERWORLD && !OTHER);
+		return levels() > 0 && (w.getRegistryKey() == Voyage.MOON || Homes.is(w) && !OTHER);
 	}
 
 	private static void enter(ClientWorld w) {

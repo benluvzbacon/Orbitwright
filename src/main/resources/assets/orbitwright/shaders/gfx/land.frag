@@ -44,6 +44,8 @@ vec4 between(bool water, bool either) {
 }
 
 void main() {
+	vec2 rim = abs(place.xz - Edge.xy);                                             // here the world ends
+	if (max(rim.x, rim.y) > Edge.z) discard;
 #if defined(CALM) || defined(SMOOTH)
 	if (Whole == 0 && layer < 4) {
 		vec2 at = spot.xz - Cam.xz + Inside;                                             // reaches a hand under the real water

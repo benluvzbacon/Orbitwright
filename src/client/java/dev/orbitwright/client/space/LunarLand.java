@@ -23,7 +23,7 @@ import java.util.concurrent.CompletableFuture;
  */
 final class LunarLand {
 	private static final int CELLS = 128, SNAP = 8;
-	/** Height of the land that the radius of the Moon belongs to. */
+	/** Height of the land that the face of the Moon belongs to. */
 	static final float DATUM = 80;
 
 	private static final class Level {
@@ -111,12 +111,13 @@ final class LunarLand {
 
 	/**
 	 * @param view   camera, applied to the axes of the Moon
-	 * @param x      column (in blocks of the Moon) the globe is bent around
+	 * @param x      a column (in blocks of the Moon)
 	 * @param eye    camera relative to the point of that column at height 0
-	 * @param flat   distance from the column up to which the land stays flat
+	 * @param midX   middle of the face of the cube, relative to the column
+	 * @param half   half the edge of that face
 	 * @param alpha  how much of it is there yet
 	 */
-	static void draw(Matrix4f view, Matrix4f projection, double x, double z, Vector3f eye, float flat, float alpha) {
+	static void draw(Matrix4f view, Matrix4f projection, double x, double z, Vector3f eye, float midX, float midZ, float half, float alpha) {
 		if (!ready() || alpha <= 0) return;
 		ShaderProgram p = SpaceShaders.lunar;
 		// the depth of the game ends at the render distance; the land gets a range of its own and is wiped from it afterwards
@@ -135,8 +136,8 @@ final class LunarLand {
 		int first = first();
 		for (int i = first; i < LEVELS.length; i++) {
 			Level l = LEVELS[i], in = i == first ? null : LEVELS[i - 1];
-			p.getUniformOrDefault("Place").set((float) (l.x - x), (float) (l.z - z), flat, Cosmos.MOON);
-			p.getUniformOrDefault("Eye").set(eye.x, eye.y, eye.z, DATUM);
+			p.getUniformOrDefault("Place").set((float) (l.x - x), (float) (l.z - z), midX, midZ);
+			p.getUniformOrDefault("Eye").set(eye.x, eye.y, eye.z, half);
 			p.getUniformOrDefault("Hole").set(in == null ? 0 : in.x - l.x, in == null ? 0 : in.z - l.z, in == null ? -1 : in.cell * (CELLS / 2 - 1), alpha);
 			p.getUniformOrDefault("Origin").set((float) Math.floorMod(l.x, 4096), (float) Math.floorMod(l.z, 4096));
 			l.buffer.bind();

@@ -12,6 +12,7 @@ CHAPTERS = [  # id, icon, colour, name, what it is about
     ('suits', 'mk_3_helmet', 0xFF7A5A, 'Every Suit', 'From the MK 4 to the MK 85'),
     ('gallery', 'armor_bay', 0xB89CFF, 'Suit Gallery and Jim', 'Store your suits and have them come when you call'),
     ('space', 'starship', 0xE6EEFF, 'Space and the Moon', 'Leave the planet. Come back richer'),
+    ('earths', 'rift_shard', 0xC79BFF, 'Other Earths', 'Ours is not the only one, and sometimes two of them collide'),
 ]
 Q = []
 
@@ -202,9 +203,24 @@ q('gallery', 'uplink', 'Long Way Down', 'orbital_uplink', (6, 0), 'jim_call mk_4
 q('gallery', 'drop', 'Special Delivery', 'mk_44_helmet', (7.5, 0), 'uplink', ['orbital_drop'], dict(golden_apple=4), 100,
   'Go outside, use the uplink, choose a landing site on the map and press <Deploy>. Or just tell Jim: <Jim call Mammoth>.\nThen look up and take a few steps back.', big=True)
 
+q('gallery', 'scars', 'Battle Scars', 'mk_2_chestplate', (0, 3), 'bay', ['scarred'], dict(iron_plate=4), 20,
+  'Claws leave <scratches>, arrows leave dents, explosions leave soot, and a hard landing cracks the legs. On nanotech suits whole pieces <crumble away>.\n'
+  'A damaged part still protects you, until it breaks. Repair it in an <Armor Bay>, at the assembly table, or read on.')
+q('gallery', 'bot', 'Dummy, Come Here', 'workshop_bot', (1.5, 3), 'scars', [('workshop_bot', 1, 'bot')], dict(power_cell=2), 60,
+  'The fabricator makes <DUM-E>: an arm on wheels with a good heart. Put it down and it follows you. {use} sends it home or calls it back, {sneak} and {use} pack it up.\n'
+  'It is a little clumsy, so be nice. Do not hit it.', big=True)
+q('gallery', 'bot_repair', 'Good as New', 'iron_plate', (3, 3), 'bot', ['bot_repair'], dict(iron_plate=8), 40,
+  'Stand still with a damaged suit on and <DUM-E> rolls up and welds it, part by part. It also looks after your suits in <bays>, in charging stations and wherever you left them standing.\n'
+  'And if you are on fire, it has an extinguisher.')
+q('gallery', 'dock', 'Robot Charging Station', 'robot_dock', (4.5, 3), 'bot', [('robot_dock', 1), 'bot_dock'], dict(redstone_block=2), 40,
+  'DUM-E runs on a battery. Connect a <Robot Charging Station> to power and it moves in by itself. It drives there when the battery is low, and waits there when you send it home.\n'
+  'Far from home, give it a <power cell>.')
+q('gallery', 'bot_call', 'Jim, Where Is That Robot?', 'jim_earpiece', (6, 3), 'bot_repair earpiece', ['bot_call'], dict(cookie=16), 20,
+  'Write <Jim call DUM-E> or <Jim repair my suit> and it comes, no matter how far away it is. <Jim send DUM-E home> does what it says.')
+
 # ------------------------------------------------------------------ space
 q('space', 'orbit', 'The Whole World', 'mk_3_helmet', (0, 0), 'mk_3', [('mk_3_chestplate', 1, 'mk_3'), 'space'], dict(experience_bottle=8), 150,
-  'Fly straight up. The sky turns black, and from about <Y 500> you see the planet curve below you. Space begins at <Y 1000>.\n'
+  'Fly straight up. The sky turns black, and from about <Y 500> you begin to see that the Earth is a cube. Space begins at <Y 1000>.\n'
   'You need a closed suit with power: the MK 1 is full of holes. Do not open the faceplate up there.', big=True)
 q('space', 'ship', 'Wheels Up', 'starship', (1.6, -1.2), 'orbit', [('starship', 1, 'starship')], dict(golden_carrot=16), 100,
   'The <Peregrine Starfighter> seats five and has its own air, so you need no suit inside. Use it on level ground with <14 x 8 blocks> of space. Hit it five times to pack it up again.', big=True)
@@ -228,18 +244,73 @@ q('space', 'foundry', 'Site 7', 'habitat_lamp', (4.8, 2.9), 'station', ['site_fo
 q('space', 'fusion', 'Worth the Trip', 'fusion_core', (6.6, 0), 'helium exotic', [('fusion_core', 1, 'fusion')], dict(nether_star=1), 500,
   'An Exotic Matter Core, 12 helium-3, two processors and six alloy plates: a <Helium-3 Fusion Core>. 2400 SE per tick, forever. That is all the power you will ever need.', big=True)
 
+q('pilot', 'ice', 'Icing Problem', 'packed_ice', (7.5, -1), 'faceplate mk_2', ['ice', 'thaw'], dict(coal=32), 60,
+  'High up it gets cold, and the <MK 2> has nothing against that. Frost creeps out of its joints, then ice grows on the shoulders, the helmet and the arms. It makes the suit heavy and slow, and in the end <the thrusters freeze>.\n'
+  'The gauge below the name of the suit shows the temperature and the ice. Snowy land, rain and speed make it worse. Fly lower or stand near something warm and it <melts and breaks off>. Later suits hardly mind the cold.')
+q('pilot', 'storm', 'Storm Chaser', 'lightning_rod', (7.5, 1), 'bay_key', ['tornado'], dict(golden_apple=1, ender_pearl=4), 60,
+  'Clouds gather before it rains, and the strongest thunderstorms can bring a <tornado>. It grows out of the clouds, wanders, and pulls in whatever is not too heavy. That includes you.\n'
+  'Get within <120 blocks> of one and live. Suits with strong thrusters can fight the wind. Count the seconds between lightning and thunder: three of them make a kilometre.')
+
+# ------------------------------------------------------------------ other earths
+q('earths', 'omens', 'Something in the Sky', 'ender_eye', (0, 0), '', ['read'], dict(spyglass=1), 20,
+  'There are other Earths. Most of the time they pass each other unseen, but now and then two of them begin to occupy <the same space>. That is an incursion.\n'
+  'The world is checked <every 30 minutes> and each time there is a chance of <5 in 100>. It can happen tonight or not for days. An incursion takes two to four hours: first strange lights, then a portal opens in the sky, then the other Earth comes through it. When it gets close, the ground trembles and blocks tear loose and float up.\n'
+  'If nobody does anything, they collide. Your world survives that and nobody loses their things, but <the other Earth does not>, and the ground near you will carry scars. There is one other way out: <up>.', big=True)
+q('earths', 'seal', 'Mind the Gap', 'pulsar_emitter', (1.5, -1.3), 'omens', ['seal'], dict(rift_shard=1, experience_bottle=8), 80,
+  'During an incursion <fractures> open in the air. They hum, they glow, and things fall out of them. Shoot them with pulsars, arrows or anything else until they close.\n'
+  'Every closed fracture gives reality some of its stability back and leaves a <Rift Shard>. If stability is still high enough at the end, the other Earth drifts away.')
+q('earths', 'monitor', 'Situation Room', 'multiverse_monitor', (1.5, 1.3), 'omens', [('multiverse_monitor', 1)], dict(ender_eye=2), 40,
+  'The <Multiverse Monitor> shows all known Earths, how far away they are, how stable reality is, how long the current phase lasts and what can still be done.\n'
+  'Print one in a fabricator and give it a little power.')
+q('earths', 'omega', 'Bigger Problems', 'omega_forge', (3.2, 0), 'seal monitor fusion', [('omega_forge', 1, 'omega_forge')], dict(netherite_ingot=1, gold_titanium_ingot=16), 200,
+  'No gantry can build what comes next. The <Omega Forge> needs a lot of free space and a lot of power: put a fusion core into the generator that feeds it.\n'
+  'Choose a project on its screen, load the materials and start it. It works through <five stages>, and you can watch all of them. Cables bring the energy, hoppers the materials.', big=True)
+q('earths', 'scanner', 'Is Anybody There?', 'dimensional_scanner', (4.8, 0), 'omega', [('dimensional_scanner', 1, 'scanner')], dict(ender_pearl=8), 100,
+  'The <Dimensional Scanner> is the first project worth building. Scan until it has found another Earth, choose that Earth, and open a <gate>. It needs a few blocks of room in front.')
+q('earths', 'other', 'Another Earth', 'prism_crystal', (6.4, 0), 'scanner', ['other_earth'], dict(golden_apple=2, torch=32), 250,
+  'Step through the gate. Four Earths are out there: <Cinder> burned down, <Viridia> is overgrown with glowing forests, <Rime> froze in an endless evening, and <Prisma> is made of crystal.\n'
+  'Each has a sky, a ground and weather of its own. The gate back stays open where you arrived.', big=True)
+q('earths', 'crystals', 'Souvenirs', 'cryon_crystal', (8, -1.2), 'other', [('ember_crystal', 4), ('lumen_spore', 4), ('cryon_crystal', 4), ('prism_crystal', 4)], dict(rift_shard=2, data_chip=8), 150,
+  'Every Earth has one thing that exists nowhere else: <Ember Crystals> on Cinder, <Lumen Spores> on Viridia, <Cryon Crystals> on Rime and <Prism Crystals> on Prisma. Look for the glowing ore in their rock.')
+q('earths', 'alloy_o', 'Not From Around Here', 'omega_alloy', (8, 1.2), 'other', [('omega_alloy', 8, 'omega_alloy')], dict(netherite_scrap=4), 120,
+  'Gold-titanium, netherite and Ember Crystals become <Omega Alloy>. Everything big is made of it, so let the forge repeat this project for a while.')
+q('earths', 'quantum_parts', 'Spare Parts for Reality', 'field_coil', (9.6, 1.2), 'alloy_o crystals', [('field_coil', 2), ('quantum_cell', 1), ('entangled_core', 1)], dict(omega_alloy=2), 150,
+  '<Field Coils> bend space, <Quantum Energy Cells> hold more than a whole room of batteries, and an <Entangled Core> is in two places at once. Each of them needs something from another Earth.')
+q('earths', 'anchor', 'Hold Still', 'spatial_anchor', (9.6, -.4), 'quantum_parts', [('spatial_anchor', 1)], dict(field_coil=1), 120,
+  'A running <Spatial Anchor> keeps everything within 48 blocks in place. Nothing breaks there when the ground shakes, and fractures in its field close by themselves.\n'
+  'Every anchor also <slows down the decay> of reality. Several of them can be enough to prevent a collision.')
+q('earths', 'stabilizer', 'Pushing Back', 'reality_stabilizer', (11.2, .4), 'quantum_parts', [('reality_stabilizer', 1)], dict(quantum_cell=1, diamond=8), 300,
+  'The <Reality Stabilizer> pushes an approaching Earth away, and both worlds live. It works from the phase of emergence on.\n'
+  'Somebody has to keep it in resonance: hold the needle in the green field. If it drifts off, the machine gets hot, and when it overheats you have to wait.', big=True)
+q('earths', 'hold', 'Hold the Line', 'beacon', (12.8, -.4), 'stabilizer', ['held'], dict(nether_star=1, experience_bottle=32), 500,
+  'Live through an incursion and have reality hold, in whatever way: closed fractures, anchors or the stabilizer.', big=True)
+q('earths', 'lens', 'Point of No Return', 'singularity_lens', (11.2, 2), 'quantum_parts', [('singularity_lens', 1)], dict(prism_crystal=8), 150,
+  'A <Singularity Lens> focuses more energy than any matter can bear. There is only one machine that needs one, and it melts with every shot.')
+q('earths', 'breaker', 'The Last Resort', 'earthbreaker', (12.8, 2), 'lens', [('earthbreaker', 1)], dict(quantum_cell=2), 500,
+  'The <Earthbreaker> ends an Earth. It saves yours, and it costs theirs: the destroyed Earth is gone for a very long time, with everything that could be found there.\n'
+  'It wants open sky, a lens, a full charge and a chosen target, and it asks twice. During the countdown it can still be stopped.', big=True)
+
+q('earths', 'escape', 'Plan B', 'grass_block', (3.2, 2.4), 'monitor', ['new_earth'], dict(oak_sapling=4, bread=16, experience_bottle=16), 300,
+  'When two Earths are about to collide and nothing helps any more, <leave>. Fly up in a suit or a starfighter until you are in space, and watch from there.\n'
+  'Your Earth breaks apart below you, and another one takes its place: a <new world with a new seed>, untouched. What you carry stays with you, everything you built stays behind.', big=True)
+
 FACTS = dict(  # what a task says that is not about an item
     forge_lit='Light a forge', forge_part='Forge any part', forge_all='Forge all six parts', wear_mk_1='Wear a complete MK 1', special_flamethrower='Use the flamethrower', fly='Take off in a suit', power_on='Run a generator',
+    ice='Let the MK 2 ice up', thaw='Get rid of the ice', tornado='Get within 120 blocks of a tornado', seal='Close a fracture', other_earth='Set foot on another Earth', held='See an incursion prevented', new_earth='Escape from a dying Earth',
     print='Print something', upgrade='Own an upgraded chestplate', gantry_power='Give the gantry power', research_mk_2='Research the MK 2', research_mk_3='Research the MK 3', boost='Boost in flight', hover='Hover', pulsar='Fire a pulsar', target='Lock on to something',
     corebeam='Fire the corebeam', special='Use the special of a suit', faceplate='Open the faceplate or stow the nanites', suit_bay='Open the suit bay', recall='Recall a suit', bay_store='Store a suit in a bay', jim_call='Have Jim send a suit', jim_return='Have Jim take a suit back',
+    scarred='Get a scratch on your suit', bot_repair='Have DUM-E repair your suit', bot_dock='See DUM-E drive to its station', bot_call='Call DUM-E with Jim',
     step_out='Step out of a suit', orbital_drop='Call the Mammoth down', space='Reach space', ship_fly='Fly the starfighter', ship_fire='Fire its cannons', moon='Set foot on the Moon', breathe='Stand in air on the Moon', site_landing='Find a landing site', site_station='Find the research station', site_foundry='Find the foundry')
 GET = dict(  # where things come from that no recipe makes
+    cinder_rock='Mine it on the Earth called Cinder.', viridian_rock='Mine it on the Earth called Viridia.', rime_rock='Mine it on the Earth called Rime.', prismite='Mine it on the Earth called Prisma.', ember_ore='Mine it on the Earth called Cinder.', lumen_ore='Mine it on the Earth called Viridia.', cryon_ore='Mine it on the Earth called Rime.', prism_ore='Mine it on the Earth called Prisma.',
+    ember_crystal='Mine the glowing ore in the rock of the Earth called Cinder.', lumen_spore='Mine the glowing ore in the rock of the Earth called Viridia.', cryon_crystal='Mine the glowing ore in the rock of the Earth called Rime.', prism_crystal='Mine the glowing ore in the rock of the Earth called Prisma.',
+    lumen_stem='Trunks of the giant mushrooms on Viridia.', lumen_cap='Caps of the giant mushrooms on Viridia.', ash='Covers the ground of Cinder.', prism_sand='Covers the ground of Prisma.', lumen_moss='Covers the ground of Viridia.',
     raw_titanium='Mine titanium ore with an iron pickaxe or better, between Y -48 and 56. Most of it is close to Y 4. The Moon has some, too.', raw_palladium='Mine palladium ore with an iron pickaxe or better, between Y -64 and 20. Most of it is around Y -22.',
     helium_3='Break the blue crystals in the lava tubes of the Moon. Each gives one or two.', moon_dust='Dig it up on the Moon.', lunar_rock='Mine it on the Moon.', lunar_basalt='Mine it on the Moon.', lunar_ice='Mine it on the Moon, deep underground.', lunar_titanium_ore='Mine it on the Moon with an iron pickaxe or better. It gives more than the ore on Earth.',
     helium_crystal='Grows on the walls of the lava tubes of the Moon.', titanium_ore='Underground between Y -48 and 56, most of it close to Y 4.', deepslate_titanium_ore='Underground between Y -48 and 8.', palladium_ore='Underground between Y -64 and 20, most of it around Y -22.', deepslate_palladium_ore='Underground between Y -64 and 8, most of it around Y -22.',
     mk_5_case='Wear a complete MK 5 and press the key for the suit special: it folds into this case.', **{'mk_1_' + s: 'Forged by hand: hit an anvil with a Forging Hammer, then load scrap metal, work the bellows and strike the bright spot.' for s in ('helmet', 'chestplate', 'left_arm', 'right_arm', 'left_leg', 'right_leg')})
 SCREEN = dict(title='QUEST BOOK', progress='%s of %s done', claim='CLAIM REWARD', claim_all='CLAIM ALL (%s)', claimed='CLAIMED', read='I have read this', got_it='GOT IT', pin='TRACK', unpin='TRACKED', tasks='WHAT TO DO', rewards='REWARD', recipes='Item Guide', recipes_about='How everything is made. Click an item', back='BACK', later='Comes after: %s',
-              xp='%s experience', crafting='CRAFTING TABLE', smelting='FURNACE', fabricating='COMPONENT FABRICATOR', gantry='ASSEMBLY GANTRY: %s', cost='%s SE   %s s', no_recipe='No recipe', found='WHERE TO GET IT', vanilla='An ordinary Minecraft item: look for it in the world.', page='%s / %s', select='Choose a quest on the map',
+              xp='%s experience', crafting='CRAFTING TABLE', smelting='FURNACE', fabricating='COMPONENT FABRICATOR', strategic='OMEGA FORGE', gantry='ASSEMBLY GANTRY: %s', cost='%s SE   %s s', no_recipe='No recipe', found='WHERE TO GET IT', vanilla='An ordinary Minecraft item: look for it in the world.', page='%s / %s', select='Choose a quest on the map',
               all_done='Every quest is done. The rest is up to you.', open='%s: quest book', done='QUEST COMPLETE', done_many='%s QUESTS COMPLETE', reward_ready='Press %s to collect your reward', click='Click: how it is made', shapeless='ANY ORDER', once='done')
 
 

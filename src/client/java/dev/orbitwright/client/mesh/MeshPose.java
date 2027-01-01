@@ -44,6 +44,9 @@ public final class MeshPose {
 	/** where the reactor is in the rest pose */
 	public float coreY, coreZ;
 
+	/** holes in armour made of nanites; null: it is whole */
+	public final Wear[] wear;
+
 	MeshPose(Mesh mesh) {
 		this.mesh = mesh;
 		int n = mesh.bones.length;
@@ -73,6 +76,7 @@ public final class MeshPose {
 		splitZ = new float[n];
 		clamp = new boolean[n];
 		apart = new boolean[n];
+		wear = new Wear[n];
 	}
 
 	MeshPose reset() {
@@ -81,6 +85,7 @@ public final class MeshPose {
 		Arrays.fill(visible, true);
 		Arrays.fill(nano, false);
 		Arrays.fill(carry, null);
+		Arrays.fill(wear, null);
 		Arrays.fill(back, null);
 		Arrays.fill(coil, null);
 		Arrays.fill(tint, 0xFFFFFF);

@@ -1,0 +1,21 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "orbitwright:block/prism_sand"
+   },
+   {
+    "model": "orbitwright:block/prism_sand",
+    "y": 90
+   },
+   {
+    "model": "orbitwright:block/prism_sand",
+    "y": 180
+   },
+   {
+    "model": "orbitwright:block/prism_sand",
+    "y": 270
+   }
+  ]
+ }
+}

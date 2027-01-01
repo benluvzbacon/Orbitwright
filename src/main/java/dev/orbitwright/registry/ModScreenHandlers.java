@@ -21,6 +21,10 @@ public final class ModScreenHandlers {
 	public static final ScreenHandlerType<MachineScreenHandlers.ArmorBay> ARMOR_BAY = machine("armor_bay", MachineScreenHandlers.ArmorBay::new);
 	public static final ScreenHandlerType<SuitBayScreenHandler> SUIT_BAY = Registry.register(Registries.SCREEN_HANDLER, Orbitwright.id("suit_bay"), new ScreenHandlerType<>(SuitBayScreenHandler::new, FeatureFlags.VANILLA_FEATURES));
 
+	public static final ScreenHandlerType<MachineScreenHandlers.OmegaForge> OMEGA_FORGE = machine("omega_forge", MachineScreenHandlers.OmegaForge::new);
+	public static final ScreenHandlerType<MachineScreenHandlers.Earthbreaker> EARTHBREAKER = machine("earthbreaker", MachineScreenHandlers.Earthbreaker::new);
+	public static final ScreenHandlerType<MachineScreenHandlers.Panel> PANEL = machine("panel", MachineScreenHandlers.Panel::new);
+
 	private static <T extends ScreenHandler> ScreenHandlerType<T> machine(String name, ExtendedScreenHandlerType.ExtendedFactory<T, BlockPos> factory) {
 		return Registry.register(Registries.SCREEN_HANDLER, Orbitwright.id(name), new ExtendedScreenHandlerType<>(factory, BlockPos.PACKET_CODEC));
 	}

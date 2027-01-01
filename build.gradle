@@ -87,7 +87,7 @@ java {
 	toolchain { languageVersion = JavaLanguageVersion.of(21) }
 }
 
-// Final artifact name requested by the project brief: Orbitwright-1.21.1.jar
+// The finished mod: StarkSolutions-1.21.1.jar
 tasks.named('remapJar') {
 	archiveFileName = "${project.archives_base_name}-${project.minecraft_version}.jar"
 }

@@ -10,7 +10,9 @@ final class SuitRuntime {
 	final int[] cooldown = new int[2];
 	int corebeam = -1;                       // >= 0: ticks since the trigger was pulled
 	int corebeamCooldown, specialCooldown, recallCooldown, emergencyCooldown;
-	int emergencyTicks, dashTicks, icing, supercharge, sinceUse = 100, idleDrain;
+	int emergencyTicks, dashTicks, supercharge, sinceUse = 100, idleDrain;
+	float ice = -1, degrees = 15;            // -1: not looked up yet
+	boolean wet;
 	boolean special;                        // special key held (flamethrower, laser)
 	boolean slamming;
 	float regen;                            // fractional recharge

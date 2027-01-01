@@ -1,5 +1,6 @@
 package dev.orbitwright.space;
 
+import dev.orbitwright.multiverse.Homes;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.orbitwright.config.OwConfig;
@@ -75,14 +76,15 @@ public final class Journey {
 		return aimed(p) && (ship != null ? ship.boosting() : SuitFlag.BOOST.on(p) && Space.sealed(p));
 	}
 
-	/** Direction of the Moon from orbit: a little lower than from the centre of the Earth. */
-	public static Vector3f moon() {
-		return new Vector3f(Voyage.DIRECTION).mul(Cosmos.DISTANCE).sub(0, Cosmos.EARTH + (float) Voyage.START, 0).normalize();
+	/** Direction of the Moon from orbit: the higher the pilot, the lower it stands. */
+	public static Vector3f moon(double y) {
+		double sea = 62;
+		return new Vector3f(Voyage.DIRECTION).mul(Cosmos.DISTANCE).sub(0, Cosmos.EARTH + (float) Cosmos.altitude(y - sea, OwConfig.spaceAltitude() - sea), 0).normalize();
 	}
 
 	public static boolean aimed(PlayerEntity p) {
 		Vec3d look = p.getRotationVector();
-		Vector3f seen = moon();
+		Vector3f seen = moon(p.getY());
 		return look.x * seen.x + look.y * seen.y + look.z * seen.z > AIM;
 	}
 
@@ -122,12 +124,12 @@ public final class Journey {
 			return;
 		}
 		if (s <= -.004) {
-			ServerWorld earth = p.server.getOverworld();
+			ServerWorld earth = Homes.world(p.server);
 			Log l = log(p);
 			BlockPos spawn = earth.getSpawnPos();
 			double x = Double.isNaN(l.x) ? spawn.getX() : l.x, z = Double.isNaN(l.z) ? spawn.getZ() : l.z;
 			// out of reach of the point where the way to the Moon begins, on the way down
-			send(p, World.OVERWORLD, new Vec3d(x, OwConfig.spaceAltitude() + 420, z), Voyage.heading(0).multiply(-Math.clamp(speed(p), .8, 1.6)));
+			send(p, earth.getRegistryKey(), new Vec3d(x, OwConfig.spaceAltitude() + 420, z), Voyage.heading(0).multiply(-Math.clamp(speed(p), .8, 1.6)));
 			return;
 		}
 		Vec3d off = p.getPos().subtract(Voyage.point(s));

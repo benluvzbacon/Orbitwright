@@ -34,10 +34,13 @@ public class MachineBlock extends BlockWithEntity {
 	public static final DirectionProperty FACING = Properties.HORIZONTAL_FACING;
 	private final BiFunction<BlockPos, BlockState, ? extends MachineBlockEntity> factory;
 	private final VoxelShape shape;
+	@Nullable private final VoxelShape[] turned;
 
 	public MachineBlock(Settings settings, VoxelShape shape, BiFunction<BlockPos, BlockState, ? extends MachineBlockEntity> factory) {
 		super(settings);
 		this.shape = shape;
+		net.minecraft.util.math.Box b = shape.getBoundingBox();
+		turned = Math.abs(b.minZ + b.maxZ - 1) < .01 && Math.abs(b.minX + b.maxX - 1) < .01 && shape.getBoundingBoxes().size() < 2 ? null : turn(shape);
 		this.factory = factory;
 		setDefaultState(getDefaultState().with(FACING, Direction.SOUTH));
 	}
@@ -103,7 +106,28 @@ public class MachineBlock extends BlockWithEntity {
 
 	@Override
 	protected VoxelShape getOutlineShape(BlockState state, BlockView world, BlockPos pos, ShapeContext context) {
-		return shape;
+		return turned == null ? shape : turned[state.get(FACING).getHorizontal()];
+	}
+
+	/** The shape is given for a machine that faces south. */
+	private static VoxelShape[] turn(VoxelShape shape) {
+		VoxelShape[] all = new VoxelShape[4];
+		for (Direction d : Direction.Type.HORIZONTAL) {
+			VoxelShape[] s = {net.minecraft.util.shape.VoxelShapes.empty()};
+			shape.forEachBox((x0, y0, z0, x1, y1, z1) -> {
+				double a = x0, b = z0, c = x1, e = z1;
+				for (int i = 0; i < d.getHorizontal(); i++) {
+					double x = 1 - e, z = a, u = 1 - b, v = c;
+					a = x;
+					b = z;
+					c = u;
+					e = v;
+				}
+				s[0] = net.minecraft.util.shape.VoxelShapes.union(s[0], net.minecraft.util.shape.VoxelShapes.cuboid(a, y0, b, c, y1, e));
+			});
+			all[d.getHorizontal()] = s[0];
+		}
+		return all;
 	}
 
 	@Override

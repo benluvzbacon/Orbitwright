@@ -1,5 +1,6 @@
 package dev.orbitwright.space;
 
+import dev.orbitwright.multiverse.Homes;
 import dev.orbitwright.Orbitwright;
 import dev.orbitwright.config.OwConfig;
 import dev.orbitwright.net.OwNetworking;
@@ -45,7 +46,7 @@ public final class Space {
 		RegistryKey<World> world = e.getWorld().getRegistryKey();
 		if (world == Voyage.MOON) return Zone.MOON;
 		if (world == Voyage.DEEP) return Zone.DEEP;
-		return world == World.OVERWORLD && e.getY() >= OwConfig.spaceAltitude() ? Zone.ORBIT : Zone.AIR;
+		return Homes.is(world) && e.getY() >= OwConfig.spaceAltitude() ? Zone.ORBIT : Zone.AIR;
 	}
 
 	/** Free fall: Earth orbit and the way to the Moon. */
@@ -80,14 +81,14 @@ public final class Space {
 				case ORBIT -> was == Zone.DEEP ? "back_in_orbit" : "space";
 				case DEEP -> was == Zone.MOON ? "homeward" : "outbound";
 				case MOON -> "moon";
-				case AIR -> p.getWorld().getRegistryKey() == World.OVERWORLD && was == Zone.ORBIT ? "reentry" : null;
+				case AIR -> Homes.is(p.getWorld()) && was == Zone.ORBIT ? "reentry" : null;
 			};
 			if (say != null) OwNetworking.notice(p, "notice.orbitwright." + say, false);
 			if (there != Zone.AIR) grant(p, there == Zone.MOON ? "moon" : "space");
 			HEAVY.remove(p.getUuid());
 		}
 		if (p.age % 10 == 0 || there != was) weigh(p, there);
-		if (p.age % 10 == 0 && (p.getWorld().getRegistryKey() == World.OVERWORLD || there == Zone.DEEP || there == Zone.MOON)) PlanetMap.tick(p, there == Zone.DEEP || there == Zone.MOON);
+		if (p.age % 10 == 0 && (Homes.is(p.getWorld()) || there == Zone.DEEP || there == Zone.MOON)) PlanetMap.tick(p, there == Zone.DEEP || there == Zone.MOON);
 		Journey.tick(p, there);
 		if (there == Zone.AIR || !p.isAlive() || p.isCreative() || p.isSpectator() || !OwConfig.get().vacuum || dev.orbitwright.entity.StarshipEntity.of(p) != null || sealed(p) || supplied(p)) return;
 		if (p.age % 60 == 0 || p.getAir() == p.getMaxAir()) OwNetworking.notice(p, "notice.orbitwright.vacuum", true);
@@ -125,7 +126,7 @@ public final class Space {
 		if (by != 0) a.addTemporaryModifier(new EntityAttributeModifier(WEIGHT, by, EntityAttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
 	}
 
-	static void grant(ServerPlayerEntity p, String advancement) {
+	public static void grant(ServerPlayerEntity p, String advancement) {
 		AdvancementEntry entry = p.server.getAdvancementLoader().get(Orbitwright.id(advancement));
 		if (entry != null) p.getAdvancementTracker().grantCriterion(entry, "done");
 	}

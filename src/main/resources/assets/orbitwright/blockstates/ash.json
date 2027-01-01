@@ -1,0 +1,21 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "orbitwright:block/ash"
+   },
+   {
+    "model": "orbitwright:block/ash",
+    "y": 90
+   },
+   {
+    "model": "orbitwright:block/ash",
+    "y": 180
+   },
+   {
+    "model": "orbitwright:block/ash",
+    "y": 270
+   }
+  ]
+ }
+}

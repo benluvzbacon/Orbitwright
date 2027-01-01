@@ -1,5 +1,6 @@
 package dev.orbitwright.client.hud;
 
+import dev.orbitwright.multiverse.Homes;
 import com.mojang.blaze3d.systems.RenderSystem;
 import dev.orbitwright.Orbitwright;
 import dev.orbitwright.client.control.Controls;
@@ -113,6 +114,7 @@ public final class OwHud {
 		float w = ctx.getScaledWindowWidth(), h = ctx.getScaledWindowHeight(), a = (float) c.opacity * on, time = p.age + delta;
 		boolean offline = SuitFlag.OFFLINE.on(p), heavy = helmet == SuitType.MK_44, crude = !helmet.has(Ability.HUD);
 		int color = 0xFF000000 | helmet.hudColor;
+		frost(ctx, w, h, on * Math.min(Icing.level(p), 1 - Icing.proof(helmet)));
 		if (c.helmetFrame) frame(ctx, w, h, a, color, crude, heavy, time);
 		if (!crude) {
 			ctx.getMatrices().push();
@@ -161,6 +163,27 @@ public final class OwHud {
 	}
 
 	// ------------------------------------------------------------------ parts
+
+	private static final Identifier[] FROST = {Orbitwright.id("textures/gui/frost_0.png"), Orbitwright.id("textures/gui/frost_1.png"), Orbitwright.id("textures/gui/frost_2.png")};
+
+	/** Ice creeps over the eye slits from the edge. */
+	private static void frost(DrawContext ctx, float w, float h, float ice) {
+		if (ice < .05f) return;
+		ctx.draw();
+		RenderSystem.enableBlend();
+		RenderSystem.defaultBlendFunc();
+		RenderSystem.disableDepthTest();
+		float light = .35f + .65f * net.minecraft.client.MinecraftClient.getInstance().world.getSkyBrightness(1);
+		for (int i = 0; i < 3; i++) {
+			float k = MathHelper.clamp((ice - .06f - .28f * i) / .30f, 0, 1);
+			if (k <= 0) break;
+			float grow = .12f * (1 - k);                                     // comes in from outside
+			ctx.setShaderColor(light, light, light, k * .9f);
+			ctx.drawTexture(FROST[i], Math.round(-w * grow), Math.round(-h * grow), Math.round(w * (1 + 2 * grow)), Math.round(h * (1 + 2 * grow)), 0, 0, 256, 256, 256, 256);
+		}
+		ctx.setShaderColor(1, 1, 1, 1);
+		RenderSystem.enableDepthTest();
+	}
 
 	private static void frame(DrawContext ctx, float w, float h, float a, int color, boolean crude, boolean heavy, float time) {
 		ctx.draw();
@@ -250,6 +273,7 @@ public final class OwHud {
 		Text state = SuitFlag.EMERGENCY.in(flags) ? tr("emergency") : !SuitFlag.FLYING.in(flags) ? tr("grounded") : SuitFlag.HOVER.in(flags) ? tr("hover") : SuitFlag.BOOST.in(flags) ? tr("boost") : tr("flight");
 		Ui.text(ctx, state, 44, -35, SuitFlag.EMERGENCY.in(flags) ? Ui.fade(Ui.RED, a) : main, .75f);
 		special(ctx, p, suit, flags, 44, -25, a, color);
+		cold(ctx, p, suit, 44, -13, a, dim, blink);
 		ctx.getMatrices().pop();
 
 		// ---- bottom right: vitals
@@ -288,6 +312,18 @@ public final class OwHud {
 		ctx.getMatrices().pop();
 
 		if (heavy) heavy(ctx, w, h, a, color, delta, anim);
+	}
+
+	/** Temperature outside, and how much ice there is on the suit. */
+	private static void cold(DrawContext ctx, ClientPlayerEntity p, SuitType suit, float x, float y, float a, int dim, boolean blink) {
+		float ice = Math.min(Icing.level(p), 1 - Icing.proof(suit)), t = Icing.temperature(p);
+		Icing.Stage stage = Icing.Stage.of(ice);
+		if (!Space.airless(p)) Ui.text(ctx, tr("degrees", Math.round(t)), x, y, t < -2 ? Ui.fade(0xFFBFE8FF, a) : dim, .7f);
+		if (stage == Icing.Stage.NONE) return;
+		int c = stage.ordinal() >= 3 ? Ui.fade(Ui.RED, blink ? a : a * .5f) : Ui.fade(0xFFD8F2FF, a);
+		Ui.text(ctx, tr("ice", Math.round(ice * 100)), x + 26, y, c, .7f);
+		Ui.rect(ctx, x, y + 8, 62, 2, Ui.fade(0xFF102838, a * .6f));
+		Ui.rect(ctx, x, y + 8, 62 * ice, 2, c);
 	}
 
 	private static float pulse(float t) {
@@ -349,10 +385,11 @@ public final class OwHud {
 		Ui.text(ctx, tr("altitude"), cx + dx, cy - span - 9, dim, .65f);
 		double edge = OwConfig.spaceAltitude();
 		boolean space = Space.contains(p);
-		if (Space.airless(p) || p.getWorld().getRegistryKey() == World.OVERWORLD && alt > 320) {
+		if (Space.airless(p) || Homes.is(p.getWorld()) && alt > 320) {
 			space = Space.airless(p);
-			Ui.text(ctx, space ? tr("space") : tr("upper"), cx + dx, cy - span - 27, main, .75f);
-			Ui.text(ctx, !space ? tr("space_in", MathHelper.ceil(edge - alt)) : Space.sealed(p) ? tr("sealed") : tr("leaking"), cx + dx, cy - span - 18, space && !Space.sealed(p) ? Ui.fade(Ui.RED, a) : dim, .6f);
+			float top = IncursionHud.visible() ? cy + span + 8 : cy - span - 27;        // its corner is taken while another Earth comes
+			Ui.text(ctx, space ? tr("space") : tr("upper"), cx + dx, top, main, .75f);
+			Ui.text(ctx, !space ? tr("space_in", MathHelper.ceil(edge - alt)) : Space.sealed(p) ? tr("sealed") : tr("leaking"), cx + dx, top + 9, space && !Space.sealed(p) ? Ui.fade(Ui.RED, a) : dim, .6f);
 		}
 		float pitch = p.getPitch(delta);                                  // artificial horizon
 		for (int d = -60; d <= 60; d += 20) {

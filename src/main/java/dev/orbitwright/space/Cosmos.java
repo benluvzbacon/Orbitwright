@@ -4,15 +4,17 @@ import net.minecraft.util.math.MathHelper;
 import org.joml.Vector3f;
 
 /**
- * The scale of everything beyond the sky. One unit is one block at the ground; the Earth has {@link #EARTH} of them from its centre
- * to the sea, so from orbit it fills half the view, and the Moon stands {@link #DISTANCE} away.
+ * The scale of everything beyond the sky. The worlds are cubes, as they should be. One unit is one block at the ground; from the centre
+ * of the Earth to each of its faces there are {@link #EARTH} of them, so its upper face shows 16384 by 16384 blocks of the real world,
+ * and the Moon stands {@link #DISTANCE} away.
  */
 public final class Cosmos {
-	public static final float EARTH = 9770, MOON = 2664, DISTANCE = 85_000;
+	public static final float EARTH = 8192, MOON = 2400, DISTANCE = 85_000;
 	/** Kilometres the instruments show for one unit. */
 	public static final float KM = 6371 / EARTH;
-	/** Blocks climbed above the edge of space count for this much: up there the suit flies far faster than it feels. */
+	/** Blocks climbed above the edge of space count for this much at first; then for more and more, until the whole cube is in view. */
 	public static final float CLIMB = .25f;
+	private static final double QUICKER = .012, HIGHEST = 24_000;
 	/** And of every block flown sideways this much is seen below. */
 	public static final float DRIFT = .15f;
 
@@ -27,9 +29,21 @@ public final class Cosmos {
 		return out.set(x, y, z).normalize();
 	}
 
-	/** Height above the sea as it is seen from: true up to the edge of space, compressed above. */
+	/** The same point on a cube that reaches from -1 to 1. */
+	public static Vector3f cube(Vector3f d) {
+		return d.div(Math.max(Math.abs(d.x), Math.max(Math.abs(d.y), Math.abs(d.z))));
+	}
+
+	/** Height above the sea as it is seen from: true up to the edge of space; above, a thousand blocks are enough to see the Earth as a whole. */
 	public static double altitude(double above, double edge) {
-		return above <= edge ? above : edge + (above - edge) * CLIMB;
+		double up = above - edge;
+		return up <= 0 ? above : edge + HIGHEST * (1 - Math.exp(-up * (CLIMB + up * QUICKER) / HIGHEST));
+	}
+
+	/** Distance of a point from a cube around the origin, by half its edge. */
+	public static double outside(org.joml.Vector3dc p, double half) {
+		double x = Math.max(0, Math.abs(p.x()) - half), y = Math.max(0, Math.abs(p.y()) - half), z = Math.max(0, Math.abs(p.z()) - half);
+		return Math.sqrt(x * x + y * y + z * z);
 	}
 
 	public static float smooth(float from, float to, float x) {

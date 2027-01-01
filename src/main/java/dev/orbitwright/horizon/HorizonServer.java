@@ -50,7 +50,7 @@ public final class HorizonServer {
 
 	/** Which worlds have a horizon that the generator can tell. */
 	public static boolean covers(World world) {
-		return world.getRegistryKey() == World.OVERWORLD;
+		return dev.orbitwright.multiverse.Homes.is(world);
 	}
 
 	public static void request(ServerPlayerEntity p, LandRequestPayload r) {

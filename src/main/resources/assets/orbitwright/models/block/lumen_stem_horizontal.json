@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/cube_column_horizontal",
+ "textures": {
+  "end": "orbitwright:block/lumen_stem_top",
+  "side": "orbitwright:block/lumen_stem"
+ }
+}

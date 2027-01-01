@@ -39,6 +39,11 @@
    "id": "space",
    "icon": "orbitwright:starship",
    "color": 15134463
+  },
+  {
+   "id": "earths",
+   "icon": "orbitwright:rift_shard",
+   "color": 13081599
   }
  ],
  "quests": [
@@ -1814,6 +1819,128 @@
    ]
   },
   {
+   "id": "scars",
+   "chapter": "gallery",
+   "icon": "orbitwright:mk_2_chestplate",
+   "x": 0,
+   "y": 3,
+   "big": false,
+   "xp": 20,
+   "needs": [
+    "bay"
+   ],
+   "tasks": [
+    {
+     "fact": "scarred"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "orbitwright:iron_plate",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "id": "bot",
+   "chapter": "gallery",
+   "icon": "orbitwright:workshop_bot",
+   "x": 1.5,
+   "y": 3,
+   "big": true,
+   "xp": 60,
+   "needs": [
+    "scars"
+   ],
+   "tasks": [
+    {
+     "item": "orbitwright:workshop_bot",
+     "count": 1,
+     "done": "bot"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "orbitwright:power_cell",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "bot_repair",
+   "chapter": "gallery",
+   "icon": "orbitwright:iron_plate",
+   "x": 3,
+   "y": 3,
+   "big": false,
+   "xp": 40,
+   "needs": [
+    "bot"
+   ],
+   "tasks": [
+    {
+     "fact": "bot_repair"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "orbitwright:iron_plate",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "id": "dock",
+   "chapter": "gallery",
+   "icon": "orbitwright:robot_dock",
+   "x": 4.5,
+   "y": 3,
+   "big": false,
+   "xp": 40,
+   "needs": [
+    "bot"
+   ],
+   "tasks": [
+    {
+     "item": "orbitwright:robot_dock",
+     "count": 1
+    },
+    {
+     "fact": "bot_dock"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:redstone_block",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "bot_call",
+   "chapter": "gallery",
+   "icon": "orbitwright:jim_earpiece",
+   "x": 6,
+   "y": 3,
+   "big": false,
+   "xp": 20,
+   "needs": [
+    "bot_repair",
+    "earpiece"
+   ],
+   "tasks": [
+    {
+     "fact": "bot_call"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:cookie",
+     "count": 16
+    }
+   ]
+  },
+  {
    "id": "orbit",
    "chapter": "space",
    "icon": "orbitwright:mk_3_helmet",
@@ -2079,6 +2206,471 @@
     {
      "item": "minecraft:nether_star",
      "count": 1
+    }
+   ]
+  },
+  {
+   "id": "ice",
+   "chapter": "pilot",
+   "icon": "minecraft:packed_ice",
+   "x": 7.5,
+   "y": -1,
+   "big": false,
+   "xp": 60,
+   "needs": [
+    "faceplate",
+    "mk_2"
+   ],
+   "tasks": [
+    {
+     "fact": "ice"
+    },
+    {
+     "fact": "thaw"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:coal",
+     "count": 32
+    }
+   ]
+  },
+  {
+   "id": "storm",
+   "chapter": "pilot",
+   "icon": "minecraft:lightning_rod",
+   "x": 7.5,
+   "y": 1,
+   "big": false,
+   "xp": 60,
+   "needs": [
+    "bay_key"
+   ],
+   "tasks": [
+    {
+     "fact": "tornado"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:golden_apple",
+     "count": 1
+    },
+    {
+     "item": "minecraft:ender_pearl",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "id": "omens",
+   "chapter": "earths",
+   "icon": "minecraft:ender_eye",
+   "x": 0,
+   "y": 0,
+   "big": true,
+   "xp": 20,
+   "needs": [],
+   "tasks": [
+    {
+     "read": true
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:spyglass",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "seal",
+   "chapter": "earths",
+   "icon": "orbitwright:pulsar_emitter",
+   "x": 1.5,
+   "y": -1.3,
+   "big": false,
+   "xp": 80,
+   "needs": [
+    "omens"
+   ],
+   "tasks": [
+    {
+     "fact": "seal"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "orbitwright:rift_shard",
+     "count": 1
+    },
+    {
+     "item": "minecraft:experience_bottle",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "id": "monitor",
+   "chapter": "earths",
+   "icon": "orbitwright:multiverse_monitor",
+   "x": 1.5,
+   "y": 1.3,
+   "big": false,
+   "xp": 40,
+   "needs": [
+    "omens"
+   ],
+   "tasks": [
+    {
+     "item": "orbitwright:multiverse_monitor",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:ender_eye",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "omega",
+   "chapter": "earths",
+   "icon": "orbitwright:omega_forge",
+   "x": 3.2,
+   "y": 0,
+   "big": true,
+   "xp": 200,
+   "needs": [
+    "seal",
+    "monitor",
+    "fusion"
+   ],
+   "tasks": [
+    {
+     "item": "orbitwright:omega_forge",
+     "count": 1,
+     "done": "omega_forge"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:netherite_ingot",
+     "count": 1
+    },
+    {
+     "item": "orbitwright:gold_titanium_ingot",
+     "count": 16
+    }
+   ]
+  },
+  {
+   "id": "scanner",
+   "chapter": "earths",
+   "icon": "orbitwright:dimensional_scanner",
+   "x": 4.8,
+   "y": 0,
+   "big": false,
+   "xp": 100,
+   "needs": [
+    "omega"
+   ],
+   "tasks": [
+    {
+     "item": "orbitwright:dimensional_scanner",
+     "count": 1,
+     "done": "scanner"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:ender_pearl",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "id": "other",
+   "chapter": "earths",
+   "icon": "orbitwright:prism_crystal",
+   "x": 6.4,
+   "y": 0,
+   "big": true,
+   "xp": 250,
+   "needs": [
+    "scanner"
+   ],
+   "tasks": [
+    {
+     "fact": "other_earth"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:golden_apple",
+     "count": 2
+    },
+    {
+     "item": "minecraft:torch",
+     "count": 32
+    }
+   ]
+  },
+  {
+   "id": "crystals",
+   "chapter": "earths",
+   "icon": "orbitwright:cryon_crystal",
+   "x": 8,
+   "y": -1.2,
+   "big": false,
+   "xp": 150,
+   "needs": [
+    "other"
+   ],
+   "tasks": [
+    {
+     "item": "orbitwright:ember_crystal",
+     "count": 4
+    },
+    {
+     "item": "orbitwright:lumen_spore",
+     "count": 4
+    },
+    {
+     "item": "orbitwright:cryon_crystal",
+     "count": 4
+    },
+    {
+     "item": "orbitwright:prism_crystal",
+     "count": 4
+    }
+   ],
+   "rewards": [
+    {
+     "item": "orbitwright:rift_shard",
+     "count": 2
+    },
+    {
+     "item": "orbitwright:data_chip",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "id": "alloy_o",
+   "chapter": "earths",
+   "icon": "orbitwright:omega_alloy",
+   "x": 8,
+   "y": 1.2,
+   "big": false,
+   "xp": 120,
+   "needs": [
+    "other"
+   ],
+   "tasks": [
+    {
+     "item": "orbitwright:omega_alloy",
+     "count": 8,
+     "done": "omega_alloy"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:netherite_scrap",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "id": "quantum_parts",
+   "chapter": "earths",
+   "icon": "orbitwright:field_coil",
+   "x": 9.6,
+   "y": 1.2,
+   "big": false,
+   "xp": 150,
+   "needs": [
+    "alloy_o",
+    "crystals"
+   ],
+   "tasks": [
+    {
+     "item": "orbitwright:field_coil",
+     "count": 2
+    },
+    {
+     "item": "orbitwright:quantum_cell",
+     "count": 1
+    },
+    {
+     "item": "orbitwright:entangled_core",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "item": "orbitwright:omega_alloy",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "anchor",
+   "chapter": "earths",
+   "icon": "orbitwright:spatial_anchor",
+   "x": 9.6,
+   "y": -0.4,
+   "big": false,
+   "xp": 120,
+   "needs": [
+    "quantum_parts"
+   ],
+   "tasks": [
+    {
+     "item": "orbitwright:spatial_anchor",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "item": "orbitwright:field_coil",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "stabilizer",
+   "chapter": "earths",
+   "icon": "orbitwright:reality_stabilizer",
+   "x": 11.2,
+   "y": 0.4,
+   "big": true,
+   "xp": 300,
+   "needs": [
+    "quantum_parts"
+   ],
+   "tasks": [
+    {
+     "item": "orbitwright:reality_stabilizer",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "item": "orbitwright:quantum_cell",
+     "count": 1
+    },
+    {
+     "item": "minecraft:diamond",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "id": "hold",
+   "chapter": "earths",
+   "icon": "minecraft:beacon",
+   "x": 12.8,
+   "y": -0.4,
+   "big": true,
+   "xp": 500,
+   "needs": [
+    "stabilizer"
+   ],
+   "tasks": [
+    {
+     "fact": "held"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:nether_star",
+     "count": 1
+    },
+    {
+     "item": "minecraft:experience_bottle",
+     "count": 32
+    }
+   ]
+  },
+  {
+   "id": "lens",
+   "chapter": "earths",
+   "icon": "orbitwright:singularity_lens",
+   "x": 11.2,
+   "y": 2,
+   "big": false,
+   "xp": 150,
+   "needs": [
+    "quantum_parts"
+   ],
+   "tasks": [
+    {
+     "item": "orbitwright:singularity_lens",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "item": "orbitwright:prism_crystal",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "id": "breaker",
+   "chapter": "earths",
+   "icon": "orbitwright:earthbreaker",
+   "x": 12.8,
+   "y": 2,
+   "big": true,
+   "xp": 500,
+   "needs": [
+    "lens"
+   ],
+   "tasks": [
+    {
+     "item": "orbitwright:earthbreaker",
+     "count": 1
+    }
+   ],
+   "rewards": [
+    {
+     "item": "orbitwright:quantum_cell",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "escape",
+   "chapter": "earths",
+   "icon": "minecraft:grass_block",
+   "x": 3.2,
+   "y": 2.4,
+   "big": true,
+   "xp": 300,
+   "needs": [
+    "monitor"
+   ],
+   "tasks": [
+    {
+     "fact": "new_earth"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:oak_sapling",
+     "count": 4
+    },
+    {
+     "item": "minecraft:bread",
+     "count": 16
+    },
+    {
+     "item": "minecraft:experience_bottle",
+     "count": 16
     }
    ]
   }

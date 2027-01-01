@@ -50,9 +50,11 @@ final class Biomes {
 		int red = Tones.plain(Blocks.TERRACOTTA), orange = Tones.plain(Blocks.ORANGE_TERRACOTTA), yellow = Tones.plain(Blocks.YELLOW_TERRACOTTA), brown = Tones.plain(Blocks.BROWN_TERRACOTTA), deep = Tones.plain(Blocks.RED_TERRACOTTA), pale = Tones.plain(Blocks.WHITE_TERRACOTTA), grey = Tones.plain(Blocks.LIGHT_GRAY_TERRACOTTA);
 		terracotta = new int[]{red, orange, red, red, yellow, red, orange, orange, brown, red, deep, red, pale, grey, red, orange};
 		looks = new Look[all.size()];
+		boolean flat = world.getLevelProperties().getHorizonShadingRatio() == 1;   // nothing grows on superflat worlds
 		for (Biome b : all) {
 			RegistryEntry<Biome> e = all.getEntry(b);
-			looks[all.getRawId(b)] = look(e, all.getId(b) == null ? "" : all.getId(b).getPath());
+			Look l = looks[all.getRawId(b)] = look(e, all.getId(b) == null ? "" : all.getId(b).getPath());
+			if (flat) l.trees = 0;
 		}
 	}
 

@@ -5,6 +5,7 @@ uniform vec4 Hole;          // where the finer grid lies: middle, half its size;
 uniform vec2 Origin;
 in vec4 tone;
 in vec2 at;
+in vec3 rim;
 in float dist;
 out vec4 fragColor;
 
@@ -22,7 +23,7 @@ float pits(vec2 p, float size) {
 
 void main() {
 	vec2 q = abs(at - Hole.xy);
-	if (max(q.x, q.y) < Hole.z) discard;
+	if (max(q.x, q.y) < Hole.z || max(abs(rim.x), abs(rim.y)) > rim.z) discard;
 	vec2 p = at + Origin;
 	float a = texture(Sampler0, p / 32.0).x - 0.5, b = texture(Sampler0, p / 256.0).y - 0.5, c = texture(Sampler0, p / 1024.0).z - 0.5;
 	float near = 1.0 - smoothstep(150.0, 700.0, dist), mid = 1.0 - smoothstep(500.0, 2200.0, dist);

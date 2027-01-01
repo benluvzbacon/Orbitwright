@@ -54,6 +54,7 @@ public final class SpaceRenderer {
 			early = false;
 			Horizon.update(ctx.camera().getPos());
 			SpaceView.update(ctx.camera(), ctx.tickCounter().getTickDelta(false));
+			OtherEarths.update(ctx.world(), ctx.tickCounter().getTickDelta(false));
 			Pipeline.begin(ctx);
 		});
 		WorldRenderEvents.BEFORE_ENTITIES.register(SpaceRenderer::cover);
@@ -110,15 +111,19 @@ public final class SpaceRenderer {
 
 	public static void sky(Matrix4f view, Matrix4f projection, float delta) {
 		ClientWorld world = MinecraftClient.getInstance().world;
-		cosmos(world, view, projection);
+		cosmos(world, view, projection, delta);
 		land();
 		// the globe comes in over the land, so that at no moment the stars shine through
 		if (SpaceView.mode == SpaceView.Mode.ORBIT && SpaceView.open > 0 && SkyTextures.ready()) {
+			boolean behind = OtherEarths.beyond();
+			if (behind) OtherEarths.draw(world, view, projection, delta);
 			begin();
 			RenderSystem.disableDepthTest();
-			earth(rays(projection, view), null, SpaceView.open);
+			ours(rays(projection, view));
 			end();
+			if (behind) return;
 		}
+		if (SpaceView.mode == SpaceView.Mode.ORBIT || SpaceView.mode == SpaceView.Mode.NONE) OtherEarths.draw(world, view, projection, delta);
 	}
 
 	/** The distant land, as far as the globe has not taken over. */
@@ -131,7 +136,13 @@ public final class SpaceRenderer {
 		Pipeline.back();
 	}
 
-	private static void cosmos(ClientWorld world, Matrix4f view, Matrix4f projection) {
+	/** Our Earth, whole or not. */
+	private static void ours(Matrix4f inverse) {
+		if (OtherEarths.homeShown < 1) earth(inverse, null, SpaceView.open);
+		OtherEarths.home(inverse);
+	}
+
+	private static void cosmos(ClientWorld world, Matrix4f view, Matrix4f projection, float delta) {
 		if (SpaceView.open <= 0 && SpaceView.dark <= 0 || world == null || !SkyTextures.ready()) return;
 		begin();
 		RenderSystem.disableDepthTest();
@@ -142,14 +153,25 @@ public final class SpaceRenderer {
 			// the nearer one last
 			boolean moonFirst = SpaceView.mode == SpaceView.Mode.ORBIT || SpaceView.earth.length() * Cosmos.EARTH < SpaceView.moon.length() * Cosmos.MOON;
 			if (moonFirst) moon(inverse, SpaceView.dark);
-			if (SpaceView.open > 0 && SpaceView.mode != SpaceView.Mode.ORBIT) earth(inverse, null, SpaceView.open);
+			if (SpaceView.open > 0 && SpaceView.mode != SpaceView.Mode.ORBIT) {
+				boolean behind = OtherEarths.beyond();
+				if (behind) another(world, view, projection, delta);
+				ours(inverse);
+				if (!behind) another(world, view, projection, delta);
+			}
 			if (!moonFirst && SpaceView.mode != SpaceView.Mode.MOON) moon(inverse, SpaceView.dark);
 		}
-		if (SpaceView.landShown > 0) LunarLand.draw(new Matrix4f(view).mul(SpaceView.landing), projection, SpaceView.landX, SpaceView.landZ, SpaceView.landEye, SpaceView.landFlat, SpaceView.landShown);
+		if (SpaceView.landShown > 0) LunarLand.draw(new Matrix4f(view).mul(SpaceView.landing), projection, SpaceView.landX, SpaceView.landZ, SpaceView.landEye, SpaceView.landMidX, SpaceView.landMidZ, SpaceView.landHalf, SpaceView.landShown);
 		end();
 	}
 
-	private static void begin() {
+	private static void another(ClientWorld world, Matrix4f view, Matrix4f projection, float delta) {
+		OtherEarths.draw(world, view, projection, delta);
+		begin();
+		RenderSystem.disableDepthTest();
+	}
+
+	static void begin() {
 		RenderSystem.depthMask(false);
 		RenderSystem.enableBlend();
 		RenderSystem.blendFunc(GlStateManager.SrcFactor.ONE, GlStateManager.DstFactor.ONE_MINUS_SRC_ALPHA);
@@ -157,7 +179,7 @@ public final class SpaceRenderer {
 		RenderSystem.setShaderColor(1, 1, 1, 1);
 	}
 
-	private static void end() {
+	static void end() {
 		RenderSystem.enableDepthTest();
 		RenderSystem.disableBlend();
 		RenderSystem.defaultBlendFunc();
@@ -167,14 +189,14 @@ public final class SpaceRenderer {
 	}
 
 	/** Place on the screen (-1..1, -1..1, 1) -> direction of view, for things so far away that a step of the eye makes no difference to them. */
-	private static Matrix4f rays(Matrix4f projection, Matrix4f view) {
+	static Matrix4f rays(Matrix4f projection, Matrix4f view) {
 		org.joml.Matrix4d m = new org.joml.Matrix4d(projection).mul(new org.joml.Matrix4d(view));
 		org.joml.Matrix3d r = new org.joml.Matrix3d(m.m00(), m.m01(), m.m03(), m.m10(), m.m11(), m.m13(), m.m20(), m.m21(), m.m23()).invert();
 		return new Matrix4f(new org.joml.Matrix4d(r));
 	}
 
 	/** Runs a program for every pixel of the screen. */
-	private static void screen(ShaderProgram program, Matrix4f inverse, int... textures) {
+	static void screen(ShaderProgram program, Matrix4f inverse, int... textures) {
 		program.getUniformOrDefault("Inv").set(inverse);
 		for (int i = 0; i < textures.length; i++) RenderSystem.setShaderTexture(i, textures[i]);
 		RenderSystem.setShader(() -> program);
@@ -186,22 +208,22 @@ public final class SpaceRenderer {
 		BufferRenderer.drawWithGlobalProgram(b.end());
 	}
 
-	private static void set(ShaderProgram p, String name, Vector3f v) {
+	static void set(ShaderProgram p, String name, Vector3f v) {
 		p.getUniformOrDefault(name).set(v.x, v.y, v.z);
 	}
 
-	private static void set(ShaderProgram p, String name, float x, float y, float z, float w) {
+	static void set(ShaderProgram p, String name, float x, float y, float z, float w) {
 		p.getUniformOrDefault(name).set(x, y, z, w);
 	}
 
-	/** Position of the camera and the square of its distance less one, which a shader could not subtract precisely enough. */
-	private static void eye(ShaderProgram p, Vector3f v) {
+	/** Position of the camera and the square of its distance less one. */
+	static void eye(ShaderProgram p, Vector3f v) {
 		double l = Math.sqrt((double) v.x * v.x + (double) v.y * v.y + (double) v.z * v.z);
 		set(p, "Eye", v.x, v.y, v.z, (float) ((l - 1) * (l + 1)));
 	}
 
 	/** Angle of one pixel. */
-	private static float pixel() {
+	static float pixel() {
 		MinecraftClient mc = MinecraftClient.getInstance();
 		return (float) Math.toRadians(mc.options.getFov().getValue()) / Math.max(1, mc.getWindow().getFramebufferHeight());
 	}
@@ -251,15 +273,15 @@ public final class SpaceRenderer {
 		Planet now = Planet.now, old = Planet.before == null ? now : Planet.before;
 		eye(p, SpaceView.earth);
 		p.getUniformOrDefault("Spin").set(SpaceView.spin);
-		p.getUniformOrDefault("SpinOld").set(SpaceView.spinOld);
+		p.getUniformOrDefault("Shift").set(SpaceView.shift.x, SpaceView.shift.y, SpaceView.shift.z, SpaceView.shift.w);
 		set(p, "Sun", SpaceView.sun);
-		set(p, "Fade", alpha, Planet.before == null ? 1 : smooth(0, 1, (System.currentTimeMillis() - Planet.since) / 1600f), SpaceView.space, smooth(.5f, 1, SpaceView.melt));
+		set(p, "Fade", alpha, SpaceView.fresh(), SpaceView.space, smooth(.5f, 1, SpaceView.melt));
 		if (cover == null) set(p, "Cover", -1, 0, 0, 1);
 		else set(p, "Cover", cover[0], cover[1], cover[2], cover[3]);
 		float[] fog = RenderSystem.getShaderFogColor();
 		float k = SpaceView.dark * .8f;
 		set(p, "Haze", MathHelper.lerp(k, fog[0], .086f), MathHelper.lerp(k, fog[1], .21f), MathHelper.lerp(k, fog[2], .48f), SpaceView.haze);
-		set(p, "Extra", .4f * SpaceView.reach, 2300, pixel(), SpaceView.chart);
+		set(p, "Extra", .4f * SpaceView.reach, 2300, pixel(), 0);
 		set(p, "Light", SpaceView.light, SpaceView.drift, 1, MathHelper.lerp(SpaceView.space, .63f, 1));
 		screen(p, inverse, now.land.id, now.globe.id, old.land.id, old.globe.id, SkyTextures.clouds.id, SkyTextures.noise.id);
 	}

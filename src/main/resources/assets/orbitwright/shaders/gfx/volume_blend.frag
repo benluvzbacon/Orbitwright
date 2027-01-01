@@ -30,6 +30,7 @@ void main() {
 	float seen = texture(BeforePlace, at).g;
 	// something else stood there before
 	if (abs(log2(max(seen, 0.1) / max(far.g, 0.1))) > 1.0) keep *= 0.25;
+	keep *= 1.0 - 0.8 * min(1.0, FlashHue.a * 1.5);                     // lightning is gone before the eye can follow
 	vec4 wide = (high - low) * 0.35;
 	old = clamp(old, low - wide, high + wide);
 	out0 = mix(mix(c, sum, 0.35), old, keep);

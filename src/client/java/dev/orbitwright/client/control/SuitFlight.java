@@ -48,6 +48,9 @@ public final class SuitFlight {
 		double speedK = OwConfig.flightSpeed() * (zone == Space.Zone.DEEP ? 1.6 : 1) * (p.isTouchingWater() ? .45 : 1) * (1 + .06 * SuitManager.upgrades(p).thrusters()), accelK = OwConfig.flightAcceleration() * (1 + .08 * SuitManager.upgrades(p).thrusters());
 		double max = (hover ? f.cruise() * .32 : boost ? f.boost() : f.cruise()) * speedK;
 		ticks++;
+		float ice = dev.orbitwright.suit.Icing.burden(p);                   // slower, and late to answer
+		max *= 1 - .38 * ice;
+		accelK *= 1 - .50 * ice;
 
 		float fwd = Math.signum(p.input.movementForward), strafe = Math.signum(p.input.movementSideways);
 		Vec3d look = p.getRotationVector();
@@ -57,7 +60,7 @@ public final class SuitFlight {
 		Vec3d wish = look.multiply(fwd > 0 ? 1 : fwd < 0 ? -.55 : 0).add(left.multiply(strafe * .7));
 		if (wish.lengthSquared() > 1) wish = wish.normalize();
 		Vec3d goal = wish.multiply(max);
-		double climb = f.climb() * speedK * (hover ? .5 : boost ? 1.4 : 1);
+		double climb = f.climb() * (1 - .45 * ice) * speedK * (hover ? .5 : boost ? 1.4 : 1);
 		if (up) goal = goal.add(0, climb, 0);
 		if (down) goal = goal.add(0, -climb * .85, 0);
 		Vec3d v = p.getVelocity();
@@ -86,6 +89,10 @@ public final class SuitFlight {
 		if (floor < 6 && v.y < 0 && zone != Space.Zone.DEEP && !boost && wish.y > -.6) {                // ground effect: always slow enough for the legs
 			double limit = .10 + floor * .13;
 			if (v.y < -limit) v = new Vec3d(v.x, Math.max(-limit, v.y * .80 - limit * .1), v.z);
+		}
+		if (ice > .35f && !p.isOnGround()) {                               // the thrusters stutter
+			double k = (ice - .35) * .05;
+			v = v.add(p.getRandom().nextGaussian() * k, (p.getRandom().nextGaussian() - .35) * k, p.getRandom().nextGaussian() * k);
 		}
 		landing = down && floor < 4;
 		double before = v.length();

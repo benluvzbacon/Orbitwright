@@ -1,0 +1,47 @@
+{
+ "type": "orbitwright:fabricating",
+ "ingredients": [
+  {
+   "ingredient": {
+    "item": "minecraft:minecart"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:heavy_servo"
+   },
+   "count": 2
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:servo_motor"
+   },
+   "count": 6
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:precision_circuit"
+   },
+   "count": 4
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:iron_plate"
+   },
+   "count": 8
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:power_cell"
+   },
+   "count": 4
+  }
+ ],
+ "result": {
+  "id": "orbitwright:workshop_bot",
+  "count": 1
+ },
+ "energy": 30000,
+ "time": 300
+}

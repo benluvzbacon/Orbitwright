@@ -63,6 +63,13 @@ public final class SuitRig {
 	/** brightness of glowing parts */
 	public float power = 1;
 	public int tint = 0xFFFFFF;
+	/** ice on the plates, 0..1, and how much of it is melting */
+	public float ice, melt;
+	/** drawn right in front of the eye, in a space of its own */
+	public boolean near;
+
+	/** what its components have been through */
+	public dev.orbitwright.client.mesh.Wear[] wear = new dev.orbitwright.client.mesh.Wear[6];
 
 	public static String[] bones(SuitSlot slot) {
 		return BONES[slot.ordinal()];
@@ -220,6 +227,7 @@ public final class SuitRig {
 				p.visible[i] = !(second ? hide2[s] : hide[s]);
 				p.reveal[i] = Math.min(1, reveal[s]);
 				p.nano[i] = suit.has(Ability.NANOTECH);
+				if (p.nano[i] && reveal[s] >= 1 && carry[s] == null && plates == null && wear[s] != null && wear[s].nano() && wear[s].holes()) p.wear[i] = wear[s];
 				p.tint[i] = tint;
 				p.carry[i] = carry[s];
 				p.back[i] = back[s];
@@ -285,7 +293,15 @@ public final class SuitRig {
 			if (mesh == null) continue;
 			matrices.push();
 			place(matrices);
-			MeshRenderer.draw(mesh, pose(mesh, type[s]), matrices, buffers, light, overlay, view, power);
+			for (int k = s; k < 6; k++) if (type[k] == type[s] && wear[k] != null) {
+				if (reveal[k] < 1 || carry[k] != null || plates != null) wear[k].waits();
+				else wear[k].ready(mesh);
+			}
+			MeshPose p = pose(mesh, type[s]);
+			MeshRenderer.draw(mesh, p, matrices, buffers, light, overlay, view, power);
+			if (plates == null) for (int k = s; k < 6; k++) if (type[k] == type[s] && wear[k] != null && reveal[k] >= 1) wear[k].draw(p, buffers, light, view == MeshRenderer.View.WORLD && !near);
+			float frozen = Math.min(ice, 1 - dev.orbitwright.suit.Icing.proof(type[s]));
+			if (frozen > .02f && plates == null && coil[s] == null) dev.orbitwright.client.mesh.Ice.draw(mesh, p, buffers, light, frozen, melt);
 			matrices.pop();
 		}
 	}

@@ -1,7 +1,7 @@
 """Item icons: small sculpted models rendered to 32x32 sprites."""
 import math
 import numpy as np
-from PIL import Image, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter
 from meshlib import Mesh, Mat, render, rot
 
 M = dict(
@@ -10,7 +10,9 @@ M = dict(
     pd=Mat((214, 206, 190), gloss=1., brush=.03), gt=Mat((222, 178, 84), gloss=.95, brush=.07), red=Mat((226, 104, 30), gloss=.6), copper=Mat((196, 112, 66), gloss=.8, brush=.12),
     glow=Mat((34, 166, 226), glow=True), core=Mat((176, 226, 246), glow=True), hot=Mat((232, 120, 30), glow=True), violet=Mat((140, 84, 230), glow=True), amber=Mat((255, 196, 96), glow=True), ivory=Mat((232, 226, 246), glow=True), crimson=Mat((160, 24, 26), gloss=.9), green=Mat((36, 92, 66), gloss=.35),
     gold=Mat((232, 190, 88), gloss=.9), black=Mat((22, 24, 29), gloss=.5), rock=Mat((112, 116, 122), gloss=.15, noise=.12), rock2=Mat((84, 86, 92), gloss=.1, noise=.12), rubber=Mat((30, 30, 34), gloss=.1),
-    blue=Mat((40, 86, 150), gloss=.6), glass=Mat((120, 210, 240), gloss=1.), white=Mat((226, 230, 235), gloss=.6))
+    blue=Mat((40, 86, 150), gloss=.6), glass=Mat((120, 210, 240), gloss=1.), white=Mat((226, 230, 235), gloss=.6),
+    void=Mat((38, 30, 66), gloss=1.), riftglow=Mat((196, 120, 255), glow=True), omega=Mat((96, 100, 132), gloss=1., brush=.06), lumen=Mat((70, 226, 168), glow=True), mint=Mat((176, 255, 222), glow=True), moss=Mat((34, 96, 84), gloss=.2, noise=.1),
+    cryo=Mat((84, 168, 246), glow=True), cinder=Mat((62, 42, 38), gloss=.1, noise=.1), pink=Mat((232, 110, 226), glow=True), rose=Mat((255, 214, 250), glow=True), plum=Mat((84, 56, 124), gloss=.2, noise=.1))
 
 
 def new(n):
@@ -236,7 +238,55 @@ def book(n):
     return m, 32, 52
 
 
+def spore(n):
+    m = new(n)
+    m.cyl('y', (8, 4, 8), 1.5, 2.2, 7, 10, 'moss'); m.ell((8, 9.4, 8), (5.6, 4.6, 5.6), 'lumen', nlat=7, nlon=14); m.ell((8, 8.4, 8), (6.0, 2.4, 6.0), 'moss', nlat=5, nlon=14)
+    for i in range(7): a = i * .9; m.ell((8 + math.cos(a) * 4.4, 10.4 + math.sin(i * 2.1) * 1.5, 8 + math.sin(a) * 4.4), (1.0, 1.0, 1.0), 'mint', nlat=4, nlon=8)
+    return m, 20, 22
+
+
+def alloy(n):
+    m = new(n)
+    for x, y, z, yaw in ((8, 3, 10, 0), (8, 3, 5, 0), (8, 7.4, 7.6, 24)): s = m.mark(); m.taper(-2.2, 2.2, (-6.6, 6.6, -2.3, 2.3), (-5.6, 5.6, -1.5, 1.5), 'omega', bevel=.45); m.box(-4, 4, 2.1, 2.45, -.35, .35, 'riftglow'); m.transform(s, rot('y', yaw), (x, y, z))
+    return m, 32, 30
+
+
+def entangled(n):
+    m = new(n); m.box(1.5, 14.5, 1, 4, 1.5, 14.5, 'black', bevel=.6); m.box(2.6, 13.4, 3.8, 4.6, 2.6, 13.4, 'gold', bevel=.2)
+    for a in (0, 60, 120): s = m.mark(); m.ring('y', (0, 0, 0), 4.6, 5.3, .7, 24, 'omega'); m.transform(s, rot('z', 62) @ np.eye(3) if a == 0 else rot('y', a) @ rot('z', 62), (8, 9.6, 8))
+    m.ell((8, 9.6, 8), (2.3, 2.3, 2.3), 'riftglow', nlat=7, nlon=12); return m, 30, 24
+
+
+def qcell(n):
+    m = new(n); m.cyl('y', (8, 1.6, 8), 4.6, 4.2, 3, 12, 'omega', cap0='dark'); m.cyl('y', (8, 14, 8), 4.2, 4.6, 2.8, 12, 'omega', cap1='dark'); m.cyl('y', (8, 8, 8), 2.9, 2.9, 10, 12, 'cryo')
+    for i in range(4): a = math.radians(45 + 90 * i); m.cyl('y', (8 + 3.9 * math.cos(a), 8, 8 + 3.9 * math.sin(a)), .7, .7, 10.4, 6, 'steel')
+    for y in (5, 8, 11): m.ring('y', (8, y, 8), 2.9, 3.7, .7, 16, 'gold')
+    return m, 26, 16
+
+
+def coil(n):
+    m = new(n)
+    for i in range(6): m.ring('x', (2.6 + i * 2.15, 8, 8), 3.6, 5.9, 1.5, 20, 'copper' if i % 5 else 'omega', chamfer=.3)
+    m.cyl('x', (8, 8, 8), 3.1, 3.1, 14.6, 14, 'mint'); m.box(1.2, 14.8, .8, 2.8, 4.6, 11.4, 'dark', bevel=.4)
+    return m, 38, 22
+
+
+def lens(n):
+    m = new(n); m.ring('z', (8, 8, 8), 5.0, 7.3, 2.6, 28, 'omega', chamfer=.6); m.ell((8, 8, 8), (5.0, 5.0, 1.7), 'void', nlat=9, nlon=20); m.ring('z', (8, 8, 9.3), 2.9, 3.6, .5, 24, 'hot'); m.ring('z', (8, 8, 9.6), 1.6, 1.9, .4, 20, 'amber')
+    for i in range(4): s = m.mark(); m.box(-1, 1, 6.6, 8.2, -1.7, 1.7, 'gold', bevel=.3); m.transform(s, rot('z', i * 90 + 45), (8, 8, 8))
+    return m, 24, 12
+
+
+GEMS = dict(       # four tones from light to dark, the rock below, shards: foot x and y, lean, length, width (all of 32)
+    ember_crystal=(((255, 236, 150), (255, 168, 52), (232, 92, 22), (140, 38, 14)), (74, 50, 44), ((15.5, 27, 3, 25, 8.5), (10, 27.5, -27, 16, 6.5), (21.5, 27.5, 30, 18, 6.5), (17.5, 28.5, 12, 9, 5.5))),
+    cryon_crystal=(((240, 254, 255), (150, 226, 250), (72, 158, 224), (34, 78, 150)), (98, 110, 128), ((14.5, 27, -5, 26, 7.5), (20.5, 27.5, 16, 20, 6.5), (9, 27.5, -36, 13, 5.5), (24, 28, 44, 11, 5), (15, 28.5, -12, 9, 5))),
+    prism_crystal=(((255, 240, 255), (246, 168, 236), (186, 104, 232), (96, 52, 168)), (88, 64, 110), ((18, 27, 11, 25, 9), (10.5, 27.5, -18, 19, 7), (23.5, 28, 38, 13, 5.5), (14, 28.5, -4, 9, 6))),
+    rift_shard=(((206, 160, 255), (96, 58, 150), (48, 28, 88), (22, 14, 46)), None, ((11, 27, 24, 27, 9.5), (6.5, 17, -14, 11, 4.6), (23.5, 28.5, 32, 11, 5))))
+
+
 ICONS = dict(
+    **{n: None for n in GEMS}, lumen_spore=spore,
+    omega_alloy=alloy, entangled_core=entangled, quantum_cell=qcell, field_coil=coil, singularity_lens=lens,
     quest_book=book,
     scrap_metal=scrap,
     helium_3=helium, fusion_core=fusion,
@@ -247,7 +297,29 @@ ICONS = dict(
     reactor_upgrade=lambda n: upgrade(n, 'reactor', 'blue'), thruster_upgrade=lambda n: upgrade(n, 'thruster', 'steel'), pulsar_upgrade=lambda n: upgrade(n, 'pulsar', 'red'), plating_upgrade=lambda n: upgrade(n, 'plating', 'gt'))
 
 
+def gem(name, size=32):
+    """a cluster of cut shards, painted facet by facet; a rift shard is dark glass with a crack of light in it"""
+    tones, rock, shards = GEMS[name]; k = 8; im = Image.new('RGBA', (size * k, size * k)); d = ImageDraw.Draw(im); u = size * k / 32
+    def poly(pts, c): d.polygon([(x * u, y * u) for x, y in pts], fill=(*c, 255))
+    if rock:
+        poly([(4, 28), (7, 25), (12, 24.4), (20, 24.2), (26, 25.4), (29, 28), (26, 30.6), (7, 30.6)], tuple(int(c * .62) for c in rock)); poly([(5, 27.4), (8, 25.2), (19, 24.6), (25, 26), (17, 28), (9, 28.4)], rock)
+    for x, y, lean, h, w in sorted(shards, key=lambda q: -q[3]):
+        a = math.radians(lean); up, side = np.array([math.sin(a), -math.cos(a)]), np.array([math.cos(a), math.sin(a)]); at = lambda s, t: tuple(np.array([x, y]) + side * s * w + up * t * h)
+        low = 0 if rock else .17; neck = .72; tip = at(.06, 1)
+        L, l, r, R = -.5, -.20, .24, .5
+        poly([at(L, low), at(l, 0), at(l, neck - .07), at(L, neck)], tones[1]); poly([at(l, 0), at(r, 0), at(r, neck - .07), at(l, neck - .07)], tones[2] if rock else tones[1]); poly([at(r, 0), at(R, low), at(R, neck), at(r, neck - .07)], tones[3])
+        poly([at(L, neck), at(l, neck - .07), tip], tones[0]); poly([at(l, neck - .07), at(r, neck - .07), tip], tones[1]); poly([at(r, neck - .07), at(R, neck), tip], tones[2])
+        if rock: poly([at(L + .07, .2), at(L + .19, .17), at(L + .19, .58), at(L + .07, .62)], tones[0])
+        else:                                                 # light in the crack
+            z = [(-.04, .10), (.10, .27), (-.10, .41), (.12, .56), (-.02, .74), (.05, .90)]; wide = .15 if w > 8 else .17
+            for g, c in ((wide, (214, 92, 255)), (wide * .45, (255, 224, 255))): poly([at(s - g * (1 - abs(t - .45) * 1.5), t) for s, t in z] + [at(s + g * (1 - abs(t - .45) * 1.5), t) for s, t in z[::-1]], c)
+    px = np.array(im, float).reshape(size, k, size, k, 4); A = px[..., 3].mean((1, 3)) / 255; rgb = (px[..., :3] * px[..., 3:] / 255).mean((1, 3)) / np.maximum(A, 1e-3)[..., None]; solid = A > .42
+    nb = np.zeros_like(solid); nb[1:] |= ~solid[:-1]; nb[:-1] |= ~solid[1:]; nb[:, 1:] |= ~solid[:, :-1]; nb[:, :-1] |= ~solid[:, 1:]
+    return Image.fromarray(np.dstack([np.clip(np.where((nb & solid)[..., None], rgb * .55, rgb), 0, 255), solid * 255.]).astype(np.uint8), 'RGBA')
+
+
 def icon(name, size=32):
+    if name in GEMS: return gem(name, size)
     m, yaw, pitch = ICONS[name](name)
     V = np.concatenate([q['v'] for q in m.quads]); R = rot('x', pitch) @ rot('y', yaw); c = (V.min(0) + V.max(0)) / 2; p = (V - c) @ R.T
     c = c + np.linalg.inv(R) @ ((p.min(0) + p.max(0)) / 2 * [1, 1, 0]); ext = max(np.ptp(p[:, 0]), np.ptp(p[:, 1])); S = 224; sc = S * .93 / ext

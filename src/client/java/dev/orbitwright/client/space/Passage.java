@@ -1,5 +1,6 @@
 package dev.orbitwright.client.space;
 
+import dev.orbitwright.multiverse.Homes;
 import dev.orbitwright.space.Voyage;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
@@ -23,7 +24,7 @@ public final class Passage {
 		now = key;
 		since = changed = System.currentTimeMillis();
 		ship = riding && before != null && now != null;
-		burn = ship || before != null && now != null && (before == Voyage.DEEP && now == World.OVERWORLD || now == Voyage.DEEP);
+		burn = ship || before != null && now != null && (before == Voyage.DEEP && Homes.is(now) || now == Voyage.DEEP);
 	}
 
 	public static void tick() {
@@ -34,7 +35,7 @@ public final class Passage {
 	/** Is the world behind the loading screen one that is there at once? */
 	public static boolean seamless() {
 		look();
-		return before != null && (now == Voyage.DEEP || now == Voyage.MOON && before == Voyage.DEEP || now == World.OVERWORLD && before == Voyage.DEEP);
+		return before != null && (now == Voyage.DEEP || now == Voyage.MOON && before == Voyage.DEEP || Homes.is(now) && (before == Voyage.DEEP || Homes.is(before) && SpaceView.globe() > .5f || Homes.is(before) && dev.orbitwright.client.multiverse.Other.arriving()));
 	}
 
 	public static void render(DrawContext ctx) {

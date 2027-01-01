@@ -457,7 +457,7 @@ final class ShipTest extends Script {
 		key(UP, true);
 		ticks(20);
 		key(UP, false);
-		float[] m = call(() -> angles(new Vec3d(Journey.moon())));
+		float[] m = call(() -> angles(new Vec3d(Journey.moon(me().getY()))));
 		look(m[0], -80);
 		thrust(true);
 		until(1200, () -> mine() == null || mine().getY() > 320);

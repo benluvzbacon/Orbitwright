@@ -30,6 +30,11 @@ public final class Clouds {
 		return Pipeline.active() && Frame.place == Frame.Place.EARTH && OwConfig.get().graphics.clouds && mc.options.getCloudRenderModeValue() != CloudRenderMode.OFF;
 	}
 
+	/** Upper edge: thunderheads tower far above the other clouds. */
+	public static float top() {
+		return TOP + 300 * Frame.storm;
+	}
+
 	/** 0..1: from high above, the clouds of the globe take over. */
 	public static float amount() {
 		return on() && done >= NOISE ? 1 - SpaceView.globe() : 0;

@@ -27,7 +27,10 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import net.minecraft.text.Text;
 import net.minecraft.util.Language;
+import dev.orbitwright.entity.RiftEntity;
+import dev.orbitwright.multiverse.Earth;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.GameMode;
 import org.lwjgl.glfw.GLFW;
 
@@ -51,6 +54,7 @@ final class QuestTest extends Script {
 			case 1 -> pages();
 			case 2 -> facts();
 			case 3 -> jim();
+			case 5 -> earths();
 			default -> far();
 		}
 	}
@@ -86,6 +90,65 @@ final class QuestTest extends Script {
 
 	private boolean done(String quest) {
 		return until(60, () -> QuestLog.of(me()).done().contains(quest));
+	}
+
+	// ------------------------------------------------------------------ other Earths, ice and storms
+
+	private void earths() {
+		create("quest_earths", true, GameMode.SURVIVAL);
+		cmd("gamerule doMobSpawning false");
+		cmd("gamerule doWeatherCycle false");
+		cmd("time set 1000");
+		cmd("tp @s 0.5 -60 0.5 0 0");
+		cmd("give @s diamond_sword");
+		ticks(30);
+		cmd("incursion start instability viridia");
+		ticks(5);
+		world(w -> w.spawnEntity(RiftEntity.make(w, new Vec3d(.5, -59, 3), RiftEntity.Kind.FRACTURE, Earth.VIRIDIA, 4000)));
+		run(() -> me().getInventory().selectedSlot = 0);
+		ticks(50);
+		int shards = count(ModItems.RIFT_SHARD);
+		for (int i = 0; i < 30 && !log().done().contains("seal"); i++) {
+			lookAt(.5, -58.6, 3);
+			mouse(0, true);
+			ticks(2);
+			mouse(0, false);
+			ticks(12);
+			if (i == 2) shot("fracture");
+		}
+		check("closing a fracture by hand", done("seal"), log().facts());
+		ticks(40);
+		for (double z : new double[]{2, 3, 4}) {
+			cmd("tp @s 0.5 -60 " + z + " 0 0");
+			ticks(8);
+		}
+		check("it leaves a shard", count(ModItems.RIFT_SHARD) > shards, count(ModItems.RIFT_SHARD));
+		cmd("incursion stop");
+		cmd("orbitwright suit @s mk_2");
+		cmd("orbitwright ice @s 50");
+		ticks(30);
+		cmd("orbitwright ice @s 0");
+		check("icing up and thawing", done("ice"), log().facts());
+		cmd("orbitwright weather storm");
+		cmd("orbitwright tornado 60 0.8");
+		check("a tornado near by", until(400, () -> QuestLog.of(me()).done().contains("storm")), log().facts());
+		cmd("orbitwright weather clear");
+		cmd("incursion start critical");
+		ticks(30);
+		cmd("incursion resolve");
+		check("being there when reality holds", until(900, () -> QuestLog.of(me()).done().contains("hold")), log().facts());
+		cmd("incursion stop");
+		cmd("gamemode creative");
+		cmd("execute in orbitwright:earth_prisma run tp @s 0 160 0");
+		check("another Earth", until(600, () -> QuestLog.of(me()).done().contains("other")), log().facts());
+		cmd("execute in minecraft:overworld run tp @s 0 -60 0");
+		ticks(60);
+		open("omega");
+		ticks(20);
+		shot("omega");
+		open("stabilizer");
+		ticks(20);
+		shot("stabilizer");
 	}
 
 	// ------------------------------------------------------------------ the first minutes
@@ -196,7 +259,7 @@ final class QuestTest extends Script {
 		create("quest_pages", true, GameMode.SURVIVAL);
 		cmd("gamerule doMobSpawning false");
 		cmd("tp @s 0.5 -60 0.5 0 0");
-		check("80 quests in 8 chapters", Quests.ALL.size() == 80 && Quests.CHAPTERS.size() == 8, Quests.ALL.size());
+		check("102 quests in 9 chapters", Quests.ALL.size() == 102 && Quests.CHAPTERS.size() == 9, Quests.ALL.size());
 		List<String> bad = new ArrayList<>();
 		Language lang = Language.getInstance();
 		for (Quests.Quest q : Quests.ALL.values()) {
@@ -263,7 +326,7 @@ final class QuestTest extends Script {
 		});
 		ticks(10);
 		open("fusion");
-		check("claim all works for eighty at once", press("claim_all") && until(60, () -> QuestLog.of(me()).claimed().size() == 80), mine().claimed().size());
+		check("claim all works for all at once", press("claim_all") && until(60, () -> QuestLog.of(me()).claimed().size() == Quests.ALL.size()), mine().claimed().size());
 		ticks(10);
 		shot("e_all_done");
 		run(() -> mc.getWindow().setWindowedSize(720, 540));

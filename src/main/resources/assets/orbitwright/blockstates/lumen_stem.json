@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "axis=x": {
+   "model": "orbitwright:block/lumen_stem_horizontal",
+   "x": 90,
+   "y": 90
+  },
+  "axis=y": {
+   "model": "orbitwright:block/lumen_stem"
+  },
+  "axis=z": {
+   "model": "orbitwright:block/lumen_stem_horizontal",
+   "x": 90
+  }
+ }
+}

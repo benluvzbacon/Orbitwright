@@ -39,10 +39,11 @@ public final class Voyage {
 		Vector3d along = new Vector3d(home).fma(-home.dot(zenith), zenith).normalize();
 		Vector3d a = new Vector3d(DIRECTION).add(0, .15, 0).normalize(Cosmos.DISTANCE * .35).add(from), b = new Vector3d(zenith).mul(.8).fma(.6, along).normalize(Cosmos.DISTANCE * .16).add(to);
 		double[] sum = new double[FINE + 1];
-		Vector3d last = new Vector3d(from), p = new Vector3d();
+		Vector3d last = new Vector3d(from), p = new Vector3d(), q = new Vector3d();
+		ARRIVED = new Quaternionf().rotationTo(new Vector3f((float) zenith.x, (float) zenith.y, (float) zenith.z), new Vector3f(0, 1, 0));
 		for (int i = 1; i <= FINE; i++) {
 			bezier(from, a, b, to, (double) i / FINE, p);
-			double earth = Math.max(1, p.length() - Cosmos.EARTH), moon = Math.max(1, p.distance(CENTRE) - Cosmos.MOON);
+			double earth = Math.max(1, Cosmos.outside(p, Cosmos.EARTH)), moon = Math.max(1, moon(p, q));
 			sum[i] = sum[i - 1] + p.distance(last) * (1 / earth + 1 / moon);
 			last.set(p);
 		}
@@ -51,7 +52,6 @@ public final class Voyage {
 			while (k < FINE - 1 && sum[k + 1] < want) k++;
 			PLACE[i] = bezier(from, a, b, to, (k + (want - sum[k]) / (sum[k + 1] - sum[k])) / FINE, new Vector3d());
 		}
-		ARRIVED = new Quaternionf().rotationTo(new Vector3f((float) zenith.x, (float) zenith.y, (float) zenith.z), new Vector3f(0, 1, 0));
 		CURVE[0] = BEGIN;
 		for (int i = 0; i <= N; i++) {
 			Vector3d d = new Vector3d(PLACE[Math.min(N, i + 1)]).sub(PLACE[Math.max(0, i - 1)]).normalize();
@@ -59,6 +59,11 @@ public final class Voyage {
 			HEADING[i] = new Vec3d(v.x, v.y, v.z);
 			if (i > 0) CURVE[i] = CURVE[i - 1].add(HEADING[i - 1].add(HEADING[i]).multiply(LENGTH / N / 2));
 		}
+	}
+
+	/** Height over the Moon, whose faces lie as the blocks on it do. */
+	private static double moon(Vector3d place, Vector3d out) {
+		return Cosmos.outside(ARRIVED.transform(out.set(place).sub(CENTRE)), Cosmos.MOON);
 	}
 
 	private static Vector3d axis(Vector3d a, Vector3d b) {
@@ -115,11 +120,11 @@ public final class Voyage {
 
 	/** Kilometres to the ground of either body. */
 	public static double toEarth(double s) {
-		return (place(s).length() - Cosmos.EARTH) * Cosmos.KM;
+		return Cosmos.outside(place(s), Cosmos.EARTH) * Cosmos.KM;
 	}
 
 	public static double toMoon(double s) {
-		return (place(s).distance(CENTRE) - Cosmos.MOON) * Cosmos.KM;
+		return moon(place(s), new Vector3d()) * Cosmos.KM;
 	}
 
 	private Voyage() {}

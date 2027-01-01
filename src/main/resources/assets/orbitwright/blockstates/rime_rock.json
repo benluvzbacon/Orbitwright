@@ -1,0 +1,21 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "orbitwright:block/rime_rock"
+   },
+   {
+    "model": "orbitwright:block/rime_rock",
+    "y": 90
+   },
+   {
+    "model": "orbitwright:block/rime_rock",
+    "y": 180
+   },
+   {
+    "model": "orbitwright:block/rime_rock",
+    "y": 270
+   }
+  ]
+ }
+}

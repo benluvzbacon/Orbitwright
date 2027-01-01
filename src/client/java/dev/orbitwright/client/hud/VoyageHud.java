@@ -69,7 +69,7 @@ final class VoyageHud {
 	private static void orbit(DrawContext ctx, ClientPlayerEntity p, Vec3d eye, float w, float h, float a, int color, float time) {
 		boolean ready = p.getY() >= OwConfig.spaceAltitude() + 60;
 		if (!ready || !Journey.flying(p)) return;
-		Vector3f d = Journey.moon();
+		Vector3f d = Journey.moon(p.getY());
 		int main = Ui.fade(color, a);
 		boolean seen = bracket(ctx, at(eye, d), 13 + MathHelper.sin(time * .15f), w, h, main, tr("moon_course"), tr("to_moon", Ui.number(Math.round((Cosmos.DISTANCE - Cosmos.EARTH - Cosmos.MOON) * Cosmos.KM / 100) * 100)));
 		if (!seen) pointer(ctx, p, new Vec3d(d), w, h, main);

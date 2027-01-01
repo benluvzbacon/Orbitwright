@@ -2,7 +2,7 @@
 	"schemaVersion": 1,
 	"id": "orbitwright_gametest",
 	"version": "1.0.0",
-	"name": "Orbitwright server tests",
+	"name": "Stark Solutions server tests",
 	"description": "Runs the mod's machines and suits on a headless dedicated server. Not part of the release.",
 	"environment": "*",
 	"entrypoints": { "fabric-gametest": ["dev.orbitwright.gametest.ServerTests"] },

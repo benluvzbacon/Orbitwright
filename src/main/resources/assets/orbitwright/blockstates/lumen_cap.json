@@ -1,0 +1,21 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "orbitwright:block/lumen_cap"
+   },
+   {
+    "model": "orbitwright:block/lumen_cap",
+    "y": 90
+   },
+   {
+    "model": "orbitwright:block/lumen_cap",
+    "y": 180
+   },
+   {
+    "model": "orbitwright:block/lumen_cap",
+    "y": 270
+   }
+  ]
+ }
+}

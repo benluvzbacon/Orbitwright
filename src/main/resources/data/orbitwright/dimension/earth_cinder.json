@@ -1,0 +1,11 @@
+{
+ "type": "orbitwright:earth_cinder",
+ "generator": {
+  "type": "orbitwright:alternate_earth",
+  "earth": "cinder",
+  "biome_source": {
+   "type": "minecraft:fixed",
+   "biome": "orbitwright:cinder"
+  }
+ }
+}

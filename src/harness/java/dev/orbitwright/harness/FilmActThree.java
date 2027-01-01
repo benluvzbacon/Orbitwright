@@ -16,6 +16,7 @@ import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.GameMode;
 import net.minecraft.world.Heightmap;
 
+import java.nio.file.Path;
 import java.util.Locale;
 import java.util.function.Function;
 
@@ -35,6 +36,7 @@ final class FilmActThree extends FilmTest {
 			case "ship" -> ship();
 			case "guns" -> guns();
 			case "orbit" -> orbit();
+			case "thumb" -> thumb();
 			default -> moon();
 		}
 	}
@@ -126,6 +128,89 @@ final class FilmActThree extends FilmTest {
 			mc.world.setTimeOfDay((long) lerp(t / 12, 21650, 22750));
 		});
 		cut(12);
+	}
+
+	// ------------------------------------------------------------------ pictures for a thumbnail
+
+	/** {toCamera, turn, side, up, far, lookSide, lookUp, fov, shipSide, shipUp, shipBehind, shipTurn, shipPitch, shipRoll} */
+	private static double[][] poses() throws java.io.IOException {
+		return java.nio.file.Files.readAllLines(Path.of(System.getenv("OW_REELS"), "thumb.txt")).stream().map(String::strip).filter(l -> !l.isEmpty() && l.charAt(0) != '#')
+			.map(l -> java.util.Arrays.stream(l.split("[ ,]+")).mapToDouble(Double::parseDouble).toArray()).toArray(double[][]::new);
+	}
+
+	private void thumb() {
+		double[][] k;
+		try {
+			k = poses();
+		} catch (java.io.IOException e) {
+			throw new RuntimeException(e);
+		}
+		String[] suits = System.getenv().getOrDefault("OW_SUITS", "mk_2,mk_43").split(",");
+		stage("film_thumb", false, GameMode.CREATIVE, true, 8);
+		run(() -> Film.prepare(3840, 2160, 1));
+		cmd("time set " + System.getenv().getOrDefault("OW_TIME", "3000"));
+		cmd("tp @s 1354 700 1400 180 0");
+		cmd("gamemode survival");
+		cmd("effect give @s minecraft:resistance infinite 4 true");
+		wear(SuitType.byKey(suits[0]));
+		view(Perspective.THIRD_PERSON_BACK);
+		hover("1354 700 1400", 180, 0);
+		until(900, () -> SpaceProbe.charted() && SpaceProbe.ready() && Horizon.complete() > .97f);
+		hover("1354 1300 1400", 180, 0);
+		tap(72);
+		park(1354, 1300, 1380, 0);
+		ticks(60);
+		for (String suit : suits) {
+			cmd("clear @s");
+			wear(SuitType.byKey(suit));
+			hover("1354 1300 1400", 180, 0);
+			ticks(40);
+			Vec3d hero = call(() -> me().getPos());
+			for (boolean there : new boolean[]{true, false}) {
+				if (!there && !"1".equals(System.getenv("OW_MASK"))) break;
+				if (!there) {
+					cmd("tp @s 1354 1300 1480");
+					ticks(20);
+				}
+				head(t -> new float[]{(float) (k[now(t, k)][0] + k[now(t, k)][1]), 0});
+				roll("thumb_" + suit + (there ? "" : "_without"), (t, d, v) -> {
+					double[] a = k[now(t, k)];
+					v.pos = beside(hero, a[0], a[2], a[3], a[4]);
+					v.look = beside(hero, a[0], a[5], a[6], 0);
+					v.fov = (float) a[7];
+					mc.player.hurtTime = 0;
+					if (a[4] < 0) {                                                  // the sky alone
+						v.look = null;
+						v.pos = hero.add(0, 40, 0);
+						v.yaw = (float) a[5];
+						v.pitch = (float) a[6];
+					}
+					mc.player.bodyYaw = mc.player.prevBodyYaw = (float) (a[0] + a[1] * .6);
+					for (var e : mc.world.getEntities()) if (e instanceof StarshipEntity s) pose(s, there ? beside(hero, a[0], a[8], a[9], -a[10]) : hero.add(0, -300, 0), a);
+				});
+				cut(k.length / 6.0);
+			}
+		}
+	}
+
+	private static int now(double t, double[][] k) {
+		return Math.clamp((int) (t * 6), 0, k.length - 1);
+	}
+
+	/** Full speed, wings out, wheels in. */
+	private static void pose(StarshipEntity s, Vec3d at, double[] a) {
+		s.setPosition(at);
+		s.prevX = s.lastRenderX = at.x;
+		s.prevY = s.lastRenderY = at.y;
+		s.prevZ = s.lastRenderZ = at.z;
+		s.setYaw(s.prevYaw = (float) (a[0] + a[11]));
+		s.setPitch(s.prevPitch = (float) a[12]);
+		s.roll = s.prevRoll = (float) a[13];
+		s.fold = s.prevFold = s.gear = s.prevGear = s.tilt = s.prevTilt = s.hatch = s.prevHatch = s.sweep = s.prevSweep = 0;
+		s.spool = s.prevSpool = 1;
+		s.thrust = s.prevThrust = 1.15f;
+		Vec3d nose = Vec3d.fromPolar(s.getPitch(), s.getYaw());
+		for (int i = 0; i < 4; i++) for (int n = 0; n < s.wake[i].length; n++) s.wake[i][n] = s.trailing(1, i).add(nose.multiply(-2.2 * n));
 	}
 
 	// ------------------------------------------------------------------ the ship

@@ -38,8 +38,11 @@ public final class ItemRenderers {
 		machine(ModItems.HOLO_DISPLAY, "holo_display");
 		machine(ModItems.CHARGING_STATION, "charging_station");
 		machine(ModItems.ARMOR_BAY, "armor_bay");
+		machine(ModItems.ROBOT_DOCK, "robot_dock");
+		machine(ModItems.WORKSHOP_BOT, "workshop_bot");
 		machine(ModItems.STARSHIP, "starship");
 		machine(ModItems.SUITCASE, "mk_5_case");
+		for (String n : new String[]{"multiverse_monitor", "dimensional_scanner", "spatial_anchor", "omega_forge", "reality_stabilizer", "earthbreaker"}) machine(net.minecraft.registry.Registries.ITEM.get(dev.orbitwright.Orbitwright.id(n)), n);
 	}
 
 	/** Meshes may change on a resource reload. */
@@ -60,6 +63,7 @@ public final class ItemRenderers {
 			matrices.translate(cube ? 0 : -(b[0] + b[3]) / 32, cube ? -.5f : -(b[1] + b[4]) / 32, cube ? 0 : -(b[2] + b[5]) / 32);
 			if (mesh.equals("mk_5_case") && mode == ModelTransformationMode.GUI) matrices.translate(0, .16f, 0);
 			MeshPose p = m.pose();
+			if (mesh.equals("workshop_bot")) BotRenderer.folded(p);
 			if (mesh.equals("gantry")) p.offset("ring", 0, 5.8f, 0).tint("status", 0x3FB8FF);
 			MeshRenderer.draw(m, p, matrices, buffers, light, overlay, view(mode), 1);
 			matrices.pop();

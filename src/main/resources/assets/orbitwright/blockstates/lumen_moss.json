@@ -1,0 +1,21 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "orbitwright:block/lumen_moss"
+   },
+   {
+    "model": "orbitwright:block/lumen_moss",
+    "y": 90
+   },
+   {
+    "model": "orbitwright:block/lumen_moss",
+    "y": 180
+   },
+   {
+    "model": "orbitwright:block/lumen_moss",
+    "y": 270
+   }
+  ]
+ }
+}

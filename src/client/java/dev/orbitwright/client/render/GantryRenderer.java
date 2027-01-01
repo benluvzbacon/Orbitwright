@@ -579,7 +579,7 @@ public final class GantryRenderer implements BlockEntityRenderer<GantryBlockEnti
 		}
 	}
 
-	private static void draw(Mesh mesh, MatrixStack matrices, VertexConsumerProvider buffers, int light, int overlay, float power, Vector3f at, Vector3f dir, Vector3f hinge, float grip, String bone) {
+	static void draw(Mesh mesh, MatrixStack matrices, VertexConsumerProvider buffers, int light, int overlay, float power, Vector3f at, Vector3f dir, Vector3f hinge, float grip, String bone) {
 		matrices.push();
 		align(matrices, at, dir, hinge);
 		MeshPose pose = mesh.pose();

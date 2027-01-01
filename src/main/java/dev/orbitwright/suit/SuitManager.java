@@ -192,7 +192,7 @@ public final class SuitManager {
 		int cap = capacity(p);
 		r.sinceUse++;
 		if (t != null && l.works(SuitSlot.CHEST) && energy(p) < cap) {
-			double rate = t.reactor.recharge() * (1 + .25 * SuitPieceItem.upgrades(chest).reactor()) * OwConfig.get().reactorRecharge;
+			double rate = t.reactor.recharge() * (1 + .25 * SuitPieceItem.upgrades(chest).reactor()) * OwConfig.get().reactorRecharge * (1 - .4 * Icing.burden(p));
 			r.regen += (float) (r.sinceUse > 60 ? rate : rate * .35);      // full output only while the systems are idle
 			int whole = (int) r.regen;
 			r.regen -= whole;
@@ -263,6 +263,7 @@ public final class SuitManager {
 			double k = MathHelper.clamp(r.speed / Math.max(.1, f.cruise() * OwConfig.get().flightSpeed), 0, 1);
 			double cost = SuitFlag.BOOST.on(p) ? f.boostCost() : MathHelper.lerp(k, base, f.cruiseCost());
 			cost *= 1 - .12 * upgrades(p).thrusters();
+			cost *= 1 + 1.1 * Icing.burden(p);                                // ice is heavy and has the wrong shape
 			if (Space.contains(p)) cost *= .25;                                // nothing to push through
 			if (p.hasVehicle() || p.isSleeping() || !online(p) || !consume(p, cost)) stopFlight(p);
 			if (SuitFlag.EMERGENCY.on(p) && ++r.emergencyTicks > 45) {
@@ -280,17 +281,7 @@ public final class SuitManager {
 			}
 		}
 		if (r.emergencyCooldown > 0) r.emergencyCooldown--;
-		// MK 2: the original icing problem
-		boolean freezing = flying && boots != null && boots.has(Ability.ICING) && p.getY() > 230 && !Space.airless(p);      // no water, no ice
-		r.icing = MathHelper.clamp(r.icing + (freezing ? 1 : -3), 0, 240);
-		SuitFlag.ICING.set(p, r.icing > 60);
-		if (r.icing == 61 && freezing) OwNetworking.notice(p, "notice.orbitwright.icing", true);
-		if (r.icing >= 220 && flying) {
-			stopFlight(p);
-			r.emergencyCooldown = 100;
-			OwNetworking.notice(p, "notice.orbitwright.frozen", true);
-			sound(p, ModSounds.POWER_DOWN, 1f, 1.2f);
-		}
+		Icing.tick(p, r, l);
 	}
 
 	private static boolean groundWithin(ServerPlayerEntity p, double distance) {
@@ -307,6 +298,7 @@ public final class SuitManager {
 		if (r.recallCooldown > 0) r.recallCooldown--;
 		if (l.isEmpty()) {
 			if (SuitFlag.flags(p) != 0) p.setAttached(ModAttachments.STATE, 0);
+			if (r.ice != 0) Icing.put(p, 0);
 			if (r.lastSyncedEnergy != -1) {
 				r.lastSyncedEnergy = -1;
 				p.setAttached(ModAttachments.ENERGY, 0);
@@ -334,9 +326,7 @@ public final class SuitManager {
 			ItemStack stack = l.get(s);
 			if (stack.isEmpty() || !stack.isDamaged() || !l.type(s).has(Ability.SELF_REPAIR)) continue;
 			if (!consume(p, 500)) return;
-			boolean broken = SuitPieceItem.isBroken(stack);
-			stack.setDamage(Math.max(0, stack.getDamage() - 12));
-			player(p, l, broken);
+			mend(p, s, 12);
 		}
 	}
 
@@ -345,28 +335,23 @@ public final class SuitManager {
 		if (recompute) refresh(p);
 	}
 
-	/** Called for damage that armour takes part in: worn components wear like armour, but never vanish. */
-	public static void damage(ServerPlayerEntity p, float amount) {
-		SuitLoadout l = SuitLoadout.of(p);
-		if (l.isEmpty() || SuitFlag.RETRACTED.on(p) || p.isCreative()) return;
-		double per = Math.max(1, amount / 4) / OwConfig.get().suitDurability;
-		boolean broke = false, changed = false;
-		for (SuitSlot s : SuitSlot.VALUES) {
-			ItemStack stack = l.get(s);
-			if (stack.isEmpty() || SuitPieceItem.isBroken(stack)) continue;
-			int d = (int) per + (p.getRandom().nextDouble() < per - (int) per ? 1 : 0);
-			if (d == 0) continue;
-			stack.setDamage(Math.min(stack.getMaxDamage() - 1, stack.getDamage() + d));
-			changed = true;
-			broke |= SuitPieceItem.isBroken(stack);
-		}
-		if (!changed) return;
+	/** Components have been hit: everybody has to see it, and what has failed stops working. */
+	static void worn(ServerPlayerEntity p, SuitLoadout l, boolean broke) {
 		player(p, l, broke);
-		if (broke) {
-			sound(p, ModSounds.POWER_DOWN, .7f, 1.5f);
-			OwNetworking.notice(p, "notice.orbitwright.component_lost", true);
-			if (!SuitLoadout.of(p).canFly()) stopFlight(p);
-		}
+		if (!broke) return;
+		sound(p, ModSounds.POWER_DOWN, .7f, 1.5f);
+		OwNetworking.notice(p, "notice.orbitwright.component_lost", true);
+		if (!SuitLoadout.of(p).canFly()) stopFlight(p);
+	}
+
+	/** Repairs what the player wears. @return whether there was something to do */
+	public static boolean mend(ServerPlayerEntity p, SuitSlot s, int points) {
+		SuitLoadout l = SuitLoadout.of(p);
+		ItemStack stack = l.get(s);
+		boolean broken = SuitPieceItem.isBroken(stack);
+		if (!SuitWear.mend(stack, points)) return false;
+		player(p, l, broken);
+		return true;
 	}
 
 	// ------------------------------------------------------------------ controls

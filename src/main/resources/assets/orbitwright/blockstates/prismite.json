@@ -1,0 +1,21 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "orbitwright:block/prismite"
+   },
+   {
+    "model": "orbitwright:block/prismite",
+    "y": 90
+   },
+   {
+    "model": "orbitwright:block/prismite",
+    "y": 180
+   },
+   {
+    "model": "orbitwright:block/prismite",
+    "y": 270
+   }
+  ]
+ }
+}

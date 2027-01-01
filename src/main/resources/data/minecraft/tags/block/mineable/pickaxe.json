@@ -9,6 +9,7 @@
   "orbitwright:holo_display",
   "orbitwright:charging_station",
   "orbitwright:armor_bay",
+  "orbitwright:robot_dock",
   "orbitwright:forge_anvil",
   "orbitwright:assembly_gantry",
   "orbitwright:power_cable",
@@ -25,6 +26,20 @@
   "orbitwright:palladium_ore",
   "orbitwright:deepslate_palladium_ore",
   "orbitwright:lunar_titanium_ore",
-  "orbitwright:helium_crystal"
+  "orbitwright:helium_crystal",
+  "orbitwright:cinder_rock",
+  "orbitwright:ember_ore",
+  "orbitwright:viridian_rock",
+  "orbitwright:lumen_ore",
+  "orbitwright:rime_rock",
+  "orbitwright:cryon_ore",
+  "orbitwright:prismite",
+  "orbitwright:prism_ore",
+  "orbitwright:multiverse_monitor",
+  "orbitwright:omega_forge",
+  "orbitwright:dimensional_scanner",
+  "orbitwright:spatial_anchor",
+  "orbitwright:reality_stabilizer",
+  "orbitwright:earthbreaker"
  ]
 }

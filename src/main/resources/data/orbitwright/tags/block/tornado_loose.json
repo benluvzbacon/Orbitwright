@@ -1,0 +1,30 @@
+{
+ "replace": false,
+ "values": [
+  "#minecraft:leaves",
+  "#minecraft:flowers",
+  "#minecraft:saplings",
+  "minecraft:short_grass",
+  "minecraft:tall_grass",
+  "minecraft:fern",
+  "minecraft:large_fern",
+  "minecraft:dead_bush",
+  "minecraft:snow",
+  "minecraft:vine",
+  "minecraft:cobweb",
+  "minecraft:sugar_cane",
+  "minecraft:brown_mushroom",
+  "minecraft:red_mushroom",
+  "minecraft:sweet_berry_bush",
+  "minecraft:moss_carpet",
+  "minecraft:azalea",
+  "minecraft:flowering_azalea",
+  "minecraft:bamboo_sapling",
+  "minecraft:hanging_roots",
+  "minecraft:warped_roots",
+  "minecraft:crimson_roots",
+  "minecraft:melon",
+  "minecraft:pumpkin",
+  "minecraft:hay_block"
+ ]
+}

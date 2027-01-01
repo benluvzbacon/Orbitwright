@@ -1,0 +1,11 @@
+{
+ "type": "orbitwright:earth_viridia",
+ "generator": {
+  "type": "orbitwright:alternate_earth",
+  "earth": "viridia",
+  "biome_source": {
+   "type": "minecraft:fixed",
+   "biome": "orbitwright:viridia"
+  }
+ }
+}

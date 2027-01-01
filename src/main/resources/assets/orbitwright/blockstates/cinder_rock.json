@@ -1,0 +1,21 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "orbitwright:block/cinder_rock"
+   },
+   {
+    "model": "orbitwright:block/cinder_rock",
+    "y": 90
+   },
+   {
+    "model": "orbitwright:block/cinder_rock",
+    "y": 180
+   },
+   {
+    "model": "orbitwright:block/cinder_rock",
+    "y": 270
+   }
+  ]
+ }
+}

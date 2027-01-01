@@ -22,6 +22,13 @@ public final class ModAttachments {
 	public static final AttachmentType<Integer> TARGET = AttachmentRegistry.create(Orbitwright.id("target"),
 			b -> b.syncWith(PacketCodecs.VAR_INT, AttachmentSyncPredicate.targetOnly()));
 
+	/** How much ice there is on the suit, 0..1000; shown to everyone. */
+	public static final AttachmentType<Integer> ICE = AttachmentRegistry.create(Orbitwright.id("ice"),
+			b -> b.persistent(com.mojang.serialization.Codec.INT).syncWith(PacketCodecs.VAR_INT, AttachmentSyncPredicate.all()));
+	/** Tenths of a degree around the pilot, only sent to the wearer. */
+	public static final AttachmentType<Integer> COLD = AttachmentRegistry.create(Orbitwright.id("cold"),
+			b -> b.syncWith(PacketCodecs.VAR_INT, AttachmentSyncPredicate.targetOnly()));
+
 	/** A suit-up that is running: saved, so a component in mid-air survives a crash, and shown to everyone. */
 	public static final AttachmentType<Deployment> DEPLOYMENT = AttachmentRegistry.create(Orbitwright.id("deployment"),
 			b -> b.persistent(Deployment.CODEC).syncWith(Deployment.PACKET_CODEC, AttachmentSyncPredicate.all()));

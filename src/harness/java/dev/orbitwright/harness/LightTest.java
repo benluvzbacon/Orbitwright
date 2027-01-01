@@ -200,11 +200,11 @@ final class LightTest extends Script {
 		shot("storm");
 		cmd("weather clear");
 		cmd("time set 2500");
-		for (int i = 0; i < 3; i++) {
+		for (int i = 0; i < 5; i++) {
 			run(() -> mc.setScreen(new dev.orbitwright.client.screen.ConfigScreen(null)));
 			ticks(3);
-			double x = call(() -> screen().width / 2.0 - 190 + 196 + 28), y = call(() -> Math.max(4, screen().height / 2.0 - 90) + 8);
-			click(x + i * 60, y, 0);
+			double x = call(() -> screen().width / 2.0 - 190 + 92 + 27), y = call(() -> Math.max(4, screen().height / 2.0 - 90) + 8);
+			click(x + i * 57, y, 0);
 			ticks(6);
 			shot("settings_" + i);
 			close();

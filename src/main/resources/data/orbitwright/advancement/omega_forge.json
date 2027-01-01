@@ -1,0 +1,27 @@
+{
+ "parent": "orbitwright:fusion",
+ "display": {
+  "icon": {
+   "id": "orbitwright:omega_forge"
+  },
+  "title": {
+   "translate": "advancements.orbitwright.omega_forge.title"
+  },
+  "description": {
+   "translate": "advancements.orbitwright.omega_forge.description"
+  },
+  "frame": "goal"
+ },
+ "criteria": {
+  "done": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "orbitwright:omega_forge"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -17,9 +17,11 @@ import java.util.regex.Pattern;
  * @param unknown what was said when there is no such suit
  */
 public record Order(What what, @Nullable SuitType suit, @Nullable String name, @Nullable String unknown) {
-	public enum What { CALL, RETURN, STAND, LIST, HELP, CHAT }
+	public enum What { CALL, RETURN, STAND, LIST, HELP, CHAT, BOT, BOT_HOME, REPAIR }
 
 	private static final Pattern JIM = Pattern.compile("^(?:(?:hey|ok|okay|yo|hi|hello)[ ,]+)?jim\\b[\\s.,:;!?-]*(.*)$", Pattern.CASE_INSENSITIVE | Pattern.DOTALL);
+	private static final Pattern BOT = Pattern.compile("\\b(dum ?[- ]?e|dummy|robots?|bot)\\b"), AWAY = Pattern.compile("\\b(home|away|back|stay|stop|wait|park|dock|charge|recharge|rest|sleep|dismiss)\\b");
+	private static final Pattern REPAIR = Pattern.compile("\\b(repair|fix|mend|patch (it |me |this )?up|weld)\\b");
 	private static final Pattern RETURN = Pattern.compile("\\b(send (it|the suit|this|my suit|the armou?r)?\\s*(back|home|away)|return|dismiss|go home|put (it|the suit|this) (back|away)|store|take (it|this|the suit) (off|back|away)|suit off|stand down)\\b");
 	private static final Pattern STAND = Pattern.compile("\\b(sentry( mode)?|stand guard|stand by|stand here|stay here|wait here|open (up|the suit|it)|let me out|get me out|step out|climb out)\\b");
 	private static final Pattern CALL = Pattern.compile("\\b(call|summon|bring|get|send|deploy|fetch|launch|activate|i need|i want|give me|suit me up|suit up|prepare|prep|initiate)\\b(.*)$");
@@ -46,6 +48,8 @@ public record Order(What what, @Nullable SuitType suit, @Nullable String name, @
 		String s = m.group(1).toLowerCase(Locale.ROOT).replaceAll("[\"“”.,!?;:()]", " ").replaceAll("\\s+", " ").strip();
 		if (s.isEmpty()) return new Order(What.CHAT, null, null, null);
 		if (s.matches("(help|commands|what can you do).*")) return new Order(What.HELP, null, null, null);
+		if (BOT.matcher(s).find()) return new Order(AWAY.matcher(s).find() ? What.BOT_HOME : REPAIR.matcher(s).find() ? What.REPAIR : What.BOT, null, null, null);
+		if (REPAIR.matcher(s).find()) return new Order(What.REPAIR, null, null, null);
 		if (STAND.matcher(s).find()) return new Order(What.STAND, null, null, null);
 		if (RETURN.matcher(s).find()) return new Order(What.RETURN, null, null, null);
 		Matcher c = CALL.matcher(s);

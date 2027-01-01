@@ -107,8 +107,11 @@ public final class Jim {
 			case LIST -> list(p);
 			case HELP -> {
 				say(p, false, "help");
-				for (String l : new String[]{"help_call", "help_any", "help_return", "help_stand", "help_list"}) p.sendMessage(Text.literal("  ").append(Text.translatable("jim.orbitwright." + l).withColor(0x9FB8C4)));
+				for (String l : new String[]{"help_call", "help_any", "help_return", "help_stand", "help_bot", "help_list"}) p.sendMessage(Text.literal("  ").append(Text.translatable("jim.orbitwright." + l).withColor(0x9FB8C4)));
 			}
+			case BOT -> dev.orbitwright.workshop.Bots.order(p, false, false);
+			case BOT_HOME -> dev.orbitwright.workshop.Bots.order(p, true, false);
+			case REPAIR -> dev.orbitwright.workshop.Bots.order(p, false, true);
 			case CHAT -> say(p, false, "greeting_" + p.getRandom().nextInt(3));
 		}
 	}

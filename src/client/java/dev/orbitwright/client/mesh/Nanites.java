@@ -134,7 +134,32 @@ public final class Nanites {
 		}
 	}
 
-	private static int parts(float[] d, int q, int a, int b, boolean base) {
+	/** One cell of a quad as a little block that stands out by {@code lift} and has walls {@code deep} long. {@code down} moves it towards the feet. */
+	static void block(VertexConsumer out, Mesh mesh, int q, Matrix4f m, Matrix3f n, float s0, float s1, float t0, float t1, float size, float lift, float down, float deep, boolean light_only, int color, boolean raw, int light, int overlay, float nx, float ny, float nz) {
+		float[] d = mesh.data;
+		float cs = (s0 + s1) / 2, ct = (t0 + t1) / 2, hs = (s1 - s0) / 2 * size, ht = (t1 - t0) / 2 * size;
+		corner(d, q, cs - hs, ct - ht, 0);
+		corner(d, q, cs + hs, ct - ht, 3);
+		corner(d, q, cs + hs, ct + ht, 6);
+		corner(d, q, cs - hs, ct + ht, 9);
+		float X = nx * lift, Y = ny * lift + down, Z = nz * lift;
+		for (int v = 0; v < 12; v += 3) {
+			float s = v == 0 || v == 9 ? s0 : s1, t = v < 6 ? t0 : t1;
+			put(out, m, n, P[v] + X, P[v + 1] + Y, P[v + 2] + Z, nx, ny, nz, color, light_only ? .008f : raw ? mesh.rawU : at(d, q + 3, s, t), light_only ? .008f : raw ? mesh.rawV : at(d, q + 4, s, t), light_only ? OverlayTexture.DEFAULT_UV : overlay, light_only ? MeshRenderer.FULL_BRIGHT : light);
+		}
+		if (light_only || deep < .05f) return;
+		float u = raw ? mesh.rawU : at(d, q + 3, cs, ct), w = raw ? mesh.rawV : at(d, q + 4, cs, ct);
+		for (int a = 0; a < 12; a += 3) {
+			int b = (a + 3) % 12;
+			float ex = P[b] - P[a], ey = P[b + 1] - P[a + 1], ez = P[b + 2] - P[a + 2], wx = ey * nz - ez * ny, wy = ez * nx - ex * nz, wz = ex * ny - ey * nx, x = X - nx * deep, y = Y - ny * deep, z = Z - nz * deep;
+			put(out, m, n, P[a] + X, P[a + 1] + Y, P[a + 2] + Z, wx, wy, wz, color, u, w, overlay, light);
+			put(out, m, n, P[a] + x, P[a + 1] + y, P[a + 2] + z, wx, wy, wz, color, u, w, overlay, light);
+			put(out, m, n, P[b] + x, P[b + 1] + y, P[b + 2] + z, wx, wy, wz, color, u, w, overlay, light);
+			put(out, m, n, P[b] + X, P[b + 1] + Y, P[b + 2] + Z, wx, wy, wz, color, u, w, overlay, light);
+		}
+	}
+
+	static int parts(float[] d, int q, int a, int b, boolean base) {
 		float x = d[q + b] - d[q + a], y = d[q + b + 1] - d[q + a + 1], z = d[q + b + 2] - d[q + a + 2];
 		return MathHelper.clamp(Math.round(MathHelper.sqrt(x * x + y * y + z * z) / (base ? .46f : .55f)), 1, 3);
 	}

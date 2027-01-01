@@ -1,0 +1,59 @@
+{
+ "type": "orbitwright:strategic",
+ "ingredients": [
+  {
+   "ingredient": {
+    "item": "orbitwright:omega_alloy"
+   },
+   "count": 24
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:field_coil"
+   },
+   "count": 8
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:quantum_cell"
+   },
+   "count": 8
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:entangled_core"
+   },
+   "count": 4
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:singularity_lens"
+   },
+   "count": 2
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:fusion_core"
+   },
+   "count": 2
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:exotic_core"
+   },
+   "count": 2
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:heavy_servo"
+   },
+   "count": 12
+  }
+ ],
+ "result": {
+  "id": "orbitwright:earthbreaker",
+  "count": 1
+ },
+ "energy": 4000000,
+ "time": 3600
+}

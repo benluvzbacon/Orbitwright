@@ -26,6 +26,9 @@ public final class ModComponents {
 	/** An uplink whose suit has been registered with the satellite, and by whom. */
 	public static final ComponentType<UUID> LINKED = register("linked", b -> b.codec(Uuids.CODEC).packetCodec(Uuids.PACKET_CODEC));
 
+	/** What the hits it has taken have left behind, see {@link dev.orbitwright.suit.SuitWear}. */
+	public static final ComponentType<List<Integer>> SCARS = register("scars", b -> b.codec(Codec.INT.listOf(0, 32)).packetCodec(PacketCodecs.VAR_INT.collect(PacketCodecs.toList(32))));
+
 	private static <T> ComponentType<T> register(String name, UnaryOperator<ComponentType.Builder<T>> op) {
 		return Registry.register(Registries.DATA_COMPONENT_TYPE, Orbitwright.id(name), op.apply(ComponentType.builder()).build());
 	}

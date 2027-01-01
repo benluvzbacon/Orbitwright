@@ -3,6 +3,9 @@ package dev.orbitwright.client.render;
 import dev.orbitwright.block.MachineBlock;
 import dev.orbitwright.block.entity.*;
 import dev.orbitwright.client.fx.Fx;
+import dev.orbitwright.client.multiverse.Other;
+import dev.orbitwright.multiverse.Earth;
+import dev.orbitwright.multiverse.Incursion;
 import dev.orbitwright.client.mesh.Mesh;
 import dev.orbitwright.client.mesh.MeshPose;
 import dev.orbitwright.client.mesh.MeshRenderer;
@@ -15,6 +18,7 @@ import dev.orbitwright.suit.SuitType;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.font.TextRenderer;
 import net.minecraft.client.render.OverlayTexture;
+import net.minecraft.client.render.VertexConsumer;
 import net.minecraft.client.render.VertexConsumerProvider;
 import net.minecraft.client.render.WorldRenderer;
 import net.minecraft.client.render.block.entity.BlockEntityRenderer;
@@ -68,7 +72,7 @@ public final class MachineRenderer<T extends MachineBlockEntity> implements Bloc
 
 	@Override
 	public boolean rendersOutsideBoundingBox(T be) {
-		return be instanceof ChargingStationBlockEntity || be instanceof HoloDisplayBlockEntity;
+		return be instanceof ChargingStationBlockEntity || be instanceof RobotDockBlockEntity || be instanceof HoloDisplayBlockEntity || be instanceof AnchorBlockEntity || be instanceof ScannerBlockEntity || be instanceof MonitorBlockEntity;
 	}
 
 	@Override
@@ -216,6 +220,26 @@ public final class MachineRenderer<T extends MachineBlockEntity> implements Bloc
 		});
 	}
 
+	public static MachineRenderer<RobotDockBlockEntity> dock(BlockEntityRendererFactory.Context c) {
+		return new MachineRenderer<>(c, "robot_dock", (be, p, t, d) -> {
+			float k = approach(be, be.occupied() ? 1 : 0, .2f);
+			p.offset("plug", 0, 0, 1.6f * k);
+			boolean on = be.stored() > 0;
+			p.tint("status", !on ? 0x702018 : be.charging() ? 0x54C8FF : be.occupied() ? 0x5CFF8A : 0xFFB444);
+			return !on ? .1f : be.charging() ? .7f + .3f * MathHelper.sin(t * .2f) : .9f;
+		}, (be, m, b, light, t, d, text) -> {
+			if (be.stored() <= 0) return;
+			m.push();
+			m.translate(0, 17.8f / 16, -5.34f / 16);
+			m.scale(.0072f, -.0072f, .0072f);
+			Matrix4f mat = m.peek().getPositionMatrix();
+			Text a = !be.known() ? Text.translatable("screen.orbitwright.dock.free") : be.occupied() ? Text.literal(be.charge() + "%") : Text.translatable("screen.orbitwright.dock.out");
+			text.draw(a, -text.getWidth(a) / 2f, -10, 0xFF06202E, false, mat, b, TextRenderer.TextLayerType.POLYGON_OFFSET, 0, MeshRenderer.FULL_BRIGHT);
+			if (be.known()) Holo.bar(b, mat, -30, 4, 60, 5, be.charge() / 100f, 0x0A4A6A);
+			m.pop();
+		});
+	}
+
 	public static MachineRenderer<ChargingStationBlockEntity> charging(BlockEntityRendererFactory.Context c) {
 		return new MachineRenderer<>(c, "charging_station", (be, p, t, d) -> {
 			float k = approach(be, be.isEmpty() ? 0 : 1, .15f);
@@ -225,9 +249,11 @@ public final class MachineRenderer<T extends MachineBlockEntity> implements Bloc
 			if (be.isEmpty()) return;
 			SuitType main = SuitType.MK_1;
 			SuitRig rig = SuitRig.stand(null);
+			rig.wear = dev.orbitwright.client.mesh.Wear.of(be);
 			for (SuitSlot s : SuitSlot.VALUES) {
 				rig.type[s.ordinal()] = be.heldPiece(s).getItem() instanceof SuitPieceItem p ? p.suit : null;
 				if (rig.type[s.ordinal()] != null) main = rig.type[s.ordinal()];
+				dev.orbitwright.client.mesh.Wear.put(rig.wear, s, be.heldPiece(s));
 			}
 			rig.relax(main);
 			rig.power = be.charging() ? .55f + .45f * MathHelper.sin(t * .15f) : 1;
@@ -243,5 +269,97 @@ public final class MachineRenderer<T extends MachineBlockEntity> implements Bloc
 			if (body != null) Fx.halo(b, body, 0, SuitRig.reactorY(main), SuitRig.reactorZ(main), .3f, main.thrusterColor, .5f * rig.power);
 			m.pop();
 		});
+	}
+
+	// ------------------------------------------------------------------ between the Earths
+
+	public static MachineRenderer<MonitorBlockEntity> monitor(BlockEntityRendererFactory.Context c) {
+		return new MachineRenderer<>(c, "multiverse_monitor", (be, p, t, d) -> {
+			float k = approach(be, be.powered() ? 1 : 0, .08f);
+			p.rotate("ring_a", .18f * k * MathHelper.sin(t * .021f), t * .013f * k, .22f * k).rotate("ring_b", -.3f * k, -t * .019f * k, .16f * k * MathHelper.cos(t * .017f)).offset("ring_a", 0, -4.4f * (1 - k), 0).offset("ring_b", 0, -4.4f * (1 - k), 0);
+			return .06f + .9f * k;
+		}, (be, m, b, light, t, d, text) -> {
+			float k = be.clientState instanceof float[] f ? f[0] : 0;
+			if (k < .05f) return;
+			Matrix4f mat = m.peek().getPositionMatrix();
+			Earth here = Earth.of(be.getWorld().getRegistryKey());
+			Globes.draw(b, mat, 0, 13 / 16f, 0, .19f * k, here == null ? Earth.HOME : here, t * .012f, 1, .6f);
+			Incursion now = Other.here();
+			for (Earth e : Earth.ALL) {
+				if (e == here || !Other.known(e) || Other.gone(e)) continue;
+				boolean comes = now != null && now.target == e;
+				float a = t * .004f * (1 + e.ordinal() * .13f) + e.ordinal() * 1.7f, far = comes ? MathHelper.lerp(MathHelper.clamp(now.step() / 5, 0, 1), .62f, .27f) : .62f + .05f * e.ordinal(), y = 13 / 16f + .10f * MathHelper.sin(a * 2 + e.ordinal());
+				float x = MathHelper.cos(a) * far * k, z = MathHelper.sin(a) * far * k;
+				Globes.draw(b, mat, x, y, z, (comes ? .10f : .065f) * k, e, t * .02f, 1, .6f);
+				Fx.halo(b, mat, x, y, z, (comes ? .34f + .05f * MathHelper.sin(t * .3f) : .18f) * k, comes ? 0xFF6A40 : e.air, (comes ? .9f : .5f) * k);
+			}
+			Fx.halo(b, mat, 0, 13 / 16f, 0, .62f, 0x5FC8FF, .45f * k);
+		});
+	}
+
+	public static MachineRenderer<ScannerBlockEntity> scanner(BlockEntityRendererFactory.Context c) {
+		return new MachineRenderer<>(c, "dimensional_scanner", (be, p, t, d) -> {
+			float k = approach(be, be.scan(d) > 0 ? 1 : be.gate() ? .7f : 0, .1f), on = be.stored() > 0 ? 1 : 0;
+			p.rotate("hoop", 0, t * (.01f * on + .22f * k), 0).rotate("hoop2", t * (.014f * on + .30f * k), 0, 0);
+			return on == 0 ? .06f : .6f + .4f * k;
+		}, (be, m, b, light, t, d, text) -> {
+			if (be.stored() <= 0) return;
+			Matrix4f mat = m.peek().getPositionMatrix();
+			float scan = be.scan(d), y = 15.2f / 16;
+			Earth show = scan > 0 ? null : be.target();
+			if (show != null) Globes.draw(b, mat, 0, y, -.1f, .125f, show, t * .015f, 1, .5f);
+			Fx.halo(b, mat, 0, y, -.1f, .35f + .5f * scan, show == null ? 0x8FE8FF : show.air, .6f + .3f * scan);
+			if (scan > 0) for (int i = 0; i < 4; i++) {                     // rings that run out into nothing
+				float u = (t * .03f + i * .25f) % 1;
+				Fx.arc(b, mat, 0, y - .8f + 1.6f * u, -.1f, .35f + 2.2f * u, .42f + 2.3f * u, 0, MathHelper.TAU, 0x7FDCFF, .6f * (1 - u), 0);
+			}
+			if (be.gate()) Fx.beam(b, at(mat, 0, y, -.1f), at(mat, 0, 1.7f, 3), .05f, show == null ? 0x8FE8FF : show.rift, .8f, t, false);
+		});
+	}
+
+	private static net.minecraft.util.math.Vec3d at(Matrix4f m, float x, float y, float z) {
+		org.joml.Vector3f p = m.transformPosition(x, y, z, new org.joml.Vector3f());
+		return new net.minecraft.util.math.Vec3d(p.x, p.y, p.z);
+	}
+
+	public static MachineRenderer<AnchorBlockEntity> anchor(BlockEntityRendererFactory.Context c) {
+		return new MachineRenderer<>(c, "spatial_anchor", (be, p, t, d) -> {
+			float k = approach(be, be.holding() ? 1 : 0, .06f);
+			p.offset("spike", 0, -5.5f + k * (5.5f + .5f * MathHelper.sin(t * .06f)), 0).rotate("spike", 0, t * .05f * k, 0).offset("orbit", 0, -6.4f * (1 - k), 0).rotate("orbit", .25f * k * MathHelper.sin(t * .03f), -t * .035f * k, .25f * k * MathHelper.cos(t * .03f));
+			return .05f + .95f * k;
+		}, (be, m, b, light, t, d, text) -> {
+			float k = be.clientState instanceof float[] f ? f[0] : 0;
+			if (k < .05f) return;
+			Matrix4f mat = m.peek().getPositionMatrix();
+			Fx.halo(b, mat, 0, 22 / 16f, 0, .55f + .06f * MathHelper.sin(t * .2f), 0x8FE0FF, .8f * k);
+			for (int i = 0; i < 3; i++) {                                     // waves that run over the ground, as far as it reaches
+				float u = (t / 130f + i / 3f) % 1, r = u * 9;
+				Fx.arc(b, mat, 0, .05f, 0, Math.max(0, r - .5f), r, 0, MathHelper.TAU, 0x6FD0FF, 0, .34f * (1 - u) * k);
+			}
+			// the edge of its field can be seen from close by
+			double far = Math.sqrt(be.getPos().getSquaredDistance(MinecraftClient.getInstance().gameRenderer.getCamera().getPos())), off = Math.abs(far - AnchorBlockEntity.RADIUS);
+			if (off > 22) return;
+			float a = .5f * k * (float) (1 - off / 22);
+			VertexConsumer v = b.getBuffer(net.minecraft.client.render.RenderLayer.getLightning());
+			for (int i = 0; i < 24; i++) for (int j = 0; j < 20; j++) {           // thin lines of a globe, a light runs over them
+				float u0 = MathHelper.PI * (j / 20f - .5f), u1 = MathHelper.PI * ((j + 1) / 20f - .5f), w = MathHelper.TAU * i / 24;
+				wire(v, mat, u0, w, u1, w, .0011f, a, t);
+				float la = MathHelper.PI * ((i % 12 + .5f) / 12f - .5f), lo = MathHelper.TAU * (j + (i < 12 ? 0 : .5f)) / 20;
+				wire(v, mat, la, lo, la, lo + MathHelper.TAU / 40, .0011f, a, t);
+			}
+		});
+	}
+
+	/** A thin line on the sphere of the anchor's field, from one pair of latitude and longitude to another. */
+	private static void wire(VertexConsumer v, Matrix4f m, float la0, float lo0, float la1, float lo1, float wide, float alpha, float time) {
+		float r = AnchorBlockEntity.RADIUS, shine = .25f + .75f * (float) Math.pow(Math.max(0, MathHelper.sin(time * .04f + la0 * 2.5f + lo0 * 2)), 3);
+		int c = (int) (255 * alpha * shine) << 24 | 0x6FD0FF;
+		boolean up = lo0 == lo1;
+		float a = up ? 0 : wide, o = up ? wide / Math.max(.08f, MathHelper.cos((la0 + la1) / 2)) : 0;
+		float[][] q = {{la0 - a, lo0 - o}, {la1 - a, lo1 - o}, {la1 + a, lo1 + o}, {la0 + a, lo0 + o}};
+		for (int side = 0; side < 2; side++) for (int n = 0; n < 4; n++) {
+			float[] e = q[side == 0 ? n : 3 - n];
+			v.vertex(m, MathHelper.cos(e[0]) * MathHelper.cos(e[1]) * r, .5f + MathHelper.sin(e[0]) * r, MathHelper.cos(e[0]) * MathHelper.sin(e[1]) * r).color(c);
+		}
 	}
 }

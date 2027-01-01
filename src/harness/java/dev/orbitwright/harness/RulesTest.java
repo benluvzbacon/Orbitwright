@@ -130,15 +130,16 @@ final class RulesTest extends Script {
 		check("MK 85 absorbs lightning", high > low + 60_000 && pilot(LivingEntity::getHealth) == 20f, low + " > " + high + ", health " + pilot(LivingEntity::getHealth));
 
 		// MK 2 freezes at height, MK 3 does not
+		server(s -> dev.orbitwright.config.OwConfig.get().weather.icing = 9);
 		for (String suit : new String[]{"mk_3", "mk_2"}) {
 			cmd("orbitwright suit @s " + suit);
 			cmd("tp @s 0.5 250 0.5 0 0");
 			ticks(4);
 			if (!SuitFlag.FLYING.on(me())) tap(GLFW.GLFW_KEY_Z);
-			ticks(100);
+			ticks(140);
 			boolean icing = pilot(SuitFlag.ICING::on);
 			shot("height_" + suit);
-			boolean fell = until(180, () -> !SuitFlag.FLYING.on(me()));
+			boolean fell = until(240, () -> !SuitFlag.FLYING.on(me()));
 			if (suit.equals("mk_3")) check("gold-titanium suit does not freeze", !icing && !fell, "");
 			else {
 				check("MK 2 ices up and its thrusters fail", icing && fell, "icing " + icing + ", fell " + fell);

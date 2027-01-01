@@ -79,7 +79,7 @@ public class AssemblyTableBlockEntity extends MachineBlockEntity {
 		if (progress < DURATION) return;
 		ItemStack p = items.get(PIECE);
 		if (job == Job.UPGRADE) p.set(ModComponents.UPGRADES, SuitPieceItem.upgrades(p).plus(((UpgradeItem) items.get(MODULE).getItem()).kind));
-		else p.setDamage(Math.max(0, p.getDamage() - (p.getMaxDamage() + 3) / 4));
+		else dev.orbitwright.suit.SuitWear.mend(p, (p.getMaxDamage() + 3) / 4);
 		items.get(MODULE).decrement(1);
 		progress = job == Job.REPAIR && job() == Job.REPAIR ? 0 : -1;
 		world.playSound(null, pos, ModSounds.GANTRY_COMPLETE, SoundCategory.BLOCKS, .5f, 1.3f);

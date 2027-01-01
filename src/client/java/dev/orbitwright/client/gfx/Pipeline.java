@@ -158,8 +158,16 @@ public final class Pipeline {
 		Gl.doneEditing();
 	}
 
-	/** Copy of what has been drawn so far. */
+	/** Copy of what has been drawn so far; until the next one it shows the picture before this one, which is what metal mirrors. */
 	static final Target SCENE = new Target(true, true, GL30.GL_RGBA16F);
+	/** The finished picture with the hand in it. */
+	private static final Target WHOLE = new Target(false, true, GL30.GL_RGBA16F);
+	private static int copied = -9;
+
+	/** Is there a picture that can be mirrored? */
+	static boolean mirrors() {
+		return frames - copied <= 2;
+	}
 
 	static {
 		SCENE.depthFormat = GL11.GL_DEPTH_COMPONENT;                              // must be the same as the game's to be copied
@@ -169,6 +177,7 @@ public final class Pipeline {
 		Framebuffer f = MinecraftClient.getInstance().getFramebuffer();
 		SCENE.size(f.textureWidth, f.textureHeight);
 		SCENE.copy(f.fbo, f.textureWidth, f.textureHeight, what);
+		copied = frames;
 		Gl.main();
 	}
 
@@ -226,8 +235,8 @@ public final class Pipeline {
 		copy(GL11.GL_COLOR_BUFFER_BIT | GL11.GL_DEPTH_BUFFER_BIT);
 	}
 
-	private static final Program[] VOLUME = {
-			Program.screen("volume", "STEPS 16", "RAYS 8"), Program.screen("volume", "STEPS 28", "RAYS 12"), Program.screen("volume", "STEPS 44", "RAYS 20")};
+	private static final Program VOLUME = Program.screen("volume");
+	private static final int[] STEPS = {14, 24, 42, 64}, RAYS = {0, 8, 14, 24}, TURNS = {12, 16, 26, 40}, FAR = {6000, 10000, 17000, 26000};
 	private static final Program BLEND = Program.screen("volume_blend"), AIR = Program.screen("volume_compose");
 	private static final Target now = new Target(false, false, GL30.GL_RGBA16F, GL30.GL_RG32F);
 	private static final Target[] past = {new Target(false, true, GL30.GL_RGBA16F, GL30.GL_RG32F), new Target(false, true, GL30.GL_RGBA16F, GL30.GL_RG32F)};
@@ -251,15 +260,17 @@ public final class Pipeline {
 			return;
 		}
 		copy(GL11.GL_COLOR_BUFFER_BIT | GL11.GL_DEPTH_BUFFER_BIT);
-		int w = Math.max(1, SCENE.width / 2), h = Math.max(1, SCENE.height / 2);
+		OwConfig.Graphics g = OwConfig.get().graphics;
+		int part = g.cloudQuality == 0 ? 3 : 2, w = Math.max(1, SCENE.width / part), h = Math.max(1, SCENE.height / part);
 		if (now.size(w, h)) known = false;
 		for (Target t : past) if (t.size(w, h)) known = false;
 		Gl.flat(false);
-		Program p = VOLUME[Math.max(0, Math.min(2, OwConfig.get().graphics.shaders - 1))];
+		Program p = VOLUME;
 		now.bind();
 		if (p.use()) {
 			Clouds.textures(p);
 			scene(p);
+			p.set("Steps", STEPS[g.cloudQuality]).set("Rays", RAYS[g.volumetric]).set("Turns", TURNS[Math.min(3, g.tornado)]).set("Far", (float) FAR[g.cloudDistance]);
 			p.texture("ShadowMap", ShadowMap.ready() ? ShadowMap.texture() : Materials.white());
 			Gl.screen();
 		}
@@ -294,11 +305,14 @@ public final class Pipeline {
 		drawing = false;
 		MinecraftClient mc = MinecraftClient.getInstance();
 		mc.getEntityRenderDispatcher().setRenderShadows(true);
-		copy(GL11.GL_COLOR_BUFFER_BIT);
+		Framebuffer f = mc.getFramebuffer();
+		WHOLE.size(f.textureWidth, f.textureHeight);
+		WHOLE.copy(f.fbo, f.textureWidth, f.textureHeight, GL11.GL_COLOR_BUFFER_BIT);
+		Gl.main();
 		boolean bloom = OwConfig.get().graphics.bloom;
 		Gl.flat(false);
 		if (bloom) {
-			int w = SCENE.width, h = SCENE.height, from = SCENE.color();
+			int w = WHOLE.width, h = WHOLE.height, from = WHOLE.color();
 			for (int i = 0; i < halves.length; i++) {
 				halves[i].size(w = Math.max(1, w / 2), h = Math.max(1, h / 2));
 				halves[i].bind();
@@ -319,7 +333,7 @@ public final class Pipeline {
 		}
 		Gl.main();
 		if (FINAL.use()) {
-			FINAL.texture("Scene", SCENE.color()).texture("Bloom", bloom && halves[0].exists() ? halves[0].color() : Materials.black()).set("Strength", bloom ? .085f : 0).set("Exposure", exposure()).set("Vivid", Frame.place == Frame.Place.OTHER ? 0f : 1f);
+			FINAL.texture("Scene", WHOLE.color()).texture("Bloom", bloom && halves[0].exists() ? halves[0].color() : Materials.black()).set("Strength", bloom ? .085f : 0).set("Exposure", exposure()).set("Vivid", Frame.place == Frame.Place.OTHER ? 0f : 1f);
 			Gl.screen();
 		}
 		Gl.restore();

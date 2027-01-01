@@ -24,6 +24,7 @@ public final class OwParticles {
 		register(ModParticles.MOON_DUST, Kind.DUST);
 		register(ModParticles.STEAM, Kind.STEAM);
 		register(ModParticles.HAZE, Kind.HAZE);
+		Flake.init();
 	}
 
 	private static void register(SimpleParticleType type, Kind kind) {

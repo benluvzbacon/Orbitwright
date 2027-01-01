@@ -1,0 +1,62 @@
+{
+ "has_precipitation": false,
+ "temperature": 1.4,
+ "downfall": 0.6,
+ "effects": {
+  "fog_color": 15253744,
+  "sky_color": 12095720,
+  "water_color": 9067224,
+  "water_fog_color": 2757712,
+  "mood_sound": {
+   "sound": "minecraft:ambient.cave",
+   "tick_delay": 6000,
+   "block_search_extent": 8,
+   "offset": 2.0
+  }
+ },
+ "carvers": {},
+ "spawn_costs": {},
+ "features": [
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [
+   "orbitwright:prisma_prism_ore",
+   "orbitwright:prisma_rich",
+   "orbitwright:prisma_deep"
+  ]
+ ],
+ "spawners": {
+  "monster": [
+   {
+    "type": "minecraft:enderman",
+    "weight": 30,
+    "minCount": 1,
+    "maxCount": 3
+   },
+   {
+    "type": "minecraft:endermite",
+    "weight": 15,
+    "minCount": 1,
+    "maxCount": 2
+   },
+   {
+    "type": "minecraft:phantom",
+    "weight": 4,
+    "minCount": 1,
+    "maxCount": 1
+   }
+  ],
+  "creature": [
+   {
+    "type": "minecraft:llama",
+    "weight": 10,
+    "minCount": 2,
+    "maxCount": 4
+   }
+  ]
+ }
+}

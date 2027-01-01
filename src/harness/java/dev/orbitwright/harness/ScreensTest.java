@@ -195,7 +195,7 @@ final class ScreensTest extends Script {
 		click(left + 8 + 150, top + 26 + 7, 0);
 		ticks(2);
 		shot("settings");
-		click(left + 196 + 60 + 28, top + 8, 0);                              // the page of the display
+		click(left + 92 + 2 * 57 + 27, top + 8, 0);                           // the page of the display
 		ticks(3);
 		click(left + 8 + 150, top + 26 + 17 + 7, 0);
 		ticks(2);
@@ -205,7 +205,7 @@ final class ScreensTest extends Script {
 		click(left + 196 + 40, top + 156 + 7, 0);
 		ticks(2);
 		check("defaults button", OwConfig.get().flightSpeed == 1 && OwConfig.get().hud.targetBoxes, OwConfig.get().flightSpeed);
-		click(left + 196 + 28, top + 8, 0);                                   // back to the first page
+		click(left + 92 + 27, top + 8, 0);                                    // back to the first page
 		ticks(3);
 		click(left + 8 + 150, top + 26 + 7, 0);
 		click(left + 196 + 130, top + 156 + 7, 0);

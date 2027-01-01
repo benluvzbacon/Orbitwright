@@ -1,0 +1,47 @@
+{
+ "type": "orbitwright:strategic",
+ "ingredients": [
+  {
+   "ingredient": {
+    "item": "orbitwright:gold_titanium_plate"
+   },
+   "count": 12
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:quantum_processor"
+   },
+   "count": 4
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:precision_circuit"
+   },
+   "count": 12
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:pulsar_emitter"
+   },
+   "count": 4
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:ender_eye"
+   },
+   "count": 8
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:exotic_core"
+   },
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "orbitwright:dimensional_scanner",
+  "count": 1
+ },
+ "energy": 400000,
+ "time": 1000
+}

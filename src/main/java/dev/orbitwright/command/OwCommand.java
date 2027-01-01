@@ -1,5 +1,6 @@
 package dev.orbitwright.command;
 
+import dev.orbitwright.weather.Skies;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
@@ -60,6 +61,30 @@ public final class OwCommand {
 					c.getSource().sendFeedback(() -> Text.translatable("command.orbitwright.quests_done"), true);
 					return 1;
 				})))))
+				.then(weather("clear", Skies.Kind.CLEAR, weather("overcast", Skies.Kind.OVERCAST, weather("rain", Skies.Kind.RAIN, weather("storm", Skies.Kind.STORM, literal("weather"))))))
+				.then(literal("wear").then(argument("players", EntityArgumentType.players()).then(argument("percent", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0, 100)).executes(c -> {
+					int n = com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "percent"), all = 0;
+					for (ServerPlayerEntity p : EntityArgumentType.getPlayers(c, "players")) if (dev.orbitwright.suit.SuitWear.age(p, n / 100f)) all++;
+					return all;
+				}))))
+				.then(literal("ice").then(argument("players", EntityArgumentType.players()).then(argument("percent", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0, 100)).executes(c -> {
+					Collection<ServerPlayerEntity> all = EntityArgumentType.getPlayers(c, "players");
+					int percent = com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "percent");
+					for (ServerPlayerEntity p : all) dev.orbitwright.suit.Icing.put(p, percent / 100f);
+					c.getSource().sendFeedback(() -> Text.translatable("command.orbitwright.ice", all.size(), percent), true);
+					return all.size();
+				}))))
+				.then(literal("tornado").executes(c -> tornado(c.getSource(), 70, .9f)).then(argument("distance", com.mojang.brigadier.arguments.IntegerArgumentType.integer(10, 400)).executes(c -> tornado(c.getSource(), com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "distance"), .9f))
+						.then(argument("strength", com.mojang.brigadier.arguments.FloatArgumentType.floatArg(.2f, 1.3f)).executes(c -> tornado(c.getSource(), com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "distance"), com.mojang.brigadier.arguments.FloatArgumentType.getFloat(c, "strength"))))))
+				.then(literal("earth").executes(c -> earths(c.getSource())).then(argument("number", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1)).suggests((c, b) -> {
+					for (int n : dev.orbitwright.multiverse.Homes.get(c.getSource().getServer()).numbers()) b.suggest(n);
+					return b.buildFuture();
+				}).executes(c -> {
+					int n = com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "number");
+					if (dev.orbitwright.multiverse.Escape.go(c.getSource().getPlayerOrThrow(), n)) return n;
+					c.getSource().sendError(Text.translatable("command.orbitwright.earth_gone", n));
+					return 0;
+				})))
 				.then(literal("config").then(literal("reload").executes(c -> {
 					OwConfig.load();
 					OwNetworking.syncConfig(c.getSource().getServer());
@@ -74,6 +99,12 @@ public final class OwCommand {
 			for (SuitType t : SuitType.values()) if (t.key.startsWith(b.getRemainingLowerCase())) b.suggest(t.key);
 			return b.buildFuture();
 		});
+	}
+
+	private static int earths(ServerCommandSource s) {
+		dev.orbitwright.multiverse.Homes h = dev.orbitwright.multiverse.Homes.get(s.getServer());
+		s.sendFeedback(() -> Text.translatable("command.orbitwright.earth_list", String.join(", ", h.numbers().stream().map(String::valueOf).toList()), h.now()), false);
+		return h.count();
 	}
 
 	private interface Action {
@@ -105,5 +136,34 @@ public final class OwCommand {
 
 	private static void unlock(ServerPlayerEntity p, SuitType t) {
 		ResearchState.get(p.server).unlock(p.server, p.getUuid(), t);
+	}
+
+	private static com.mojang.brigadier.builder.LiteralArgumentBuilder<ServerCommandSource> weather(String name, Skies.Kind kind, com.mojang.brigadier.builder.LiteralArgumentBuilder<ServerCommandSource> to) {
+		return to.then(literal(name).executes(c -> {
+			net.minecraft.server.world.ServerWorld w = c.getSource().getWorld();
+			if (dev.orbitwright.multiverse.Earth.of(w.getRegistryKey()) == null) {
+				c.getSource().sendError(Text.translatable("command.orbitwright.tornado_none"));
+				return 0;
+			}
+			Skies.get(w).set(w, kind, 24000);
+			c.getSource().sendFeedback(() -> Text.translatable("command.orbitwright.weather", name), true);
+			return 1;
+		}));
+	}
+
+	/** In front of whoever asks for it, already in full strength. It lasts five minutes and brings the storm it needs. */
+	private static int tornado(ServerCommandSource s, int distance, float strength) {
+		net.minecraft.server.world.ServerWorld w = s.getWorld();
+		if (dev.orbitwright.multiverse.Earth.of(w.getRegistryKey()) == null) {
+			s.sendError(Text.translatable("command.orbitwright.tornado_none"));
+			return 0;
+		}
+		net.minecraft.util.math.Vec3d p = s.getPosition().add(net.minecraft.util.math.Vec3d.fromPolar(0, s.getRotation().y).multiply(distance));
+		Skies sky = Skies.get(w);
+		if (sky.kind(w) != Skies.Kind.STORM) sky.set(w, Skies.Kind.STORM, 12000);
+		sky.rise(.6f);
+		sky.spawn(w, p.x, p.z, strength, 7600).grown();
+		s.sendFeedback(() -> Text.translatable("command.orbitwright.tornado", distance), true);
+		return 1;
 	}
 }
