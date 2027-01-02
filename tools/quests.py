@@ -30,7 +30,7 @@ def q(chapter, id, title, icon, at, needs, tasks, rewards, xp, text, big=False):
 
 # ------------------------------------------------------------------ first steps
 q('start', 'welcome', 'Welcome', 'quest_book', (0, 0), '', ['read'], dict(bread=8, torch=16), 10,
-  'You start with bare hands. By the end you will own ten suits, a starfighter and a power plant fed from the Moon. This book shows you the way.\n'
+  'You start with bare hands. By the end you will own eleven suits, a starfighter and a power plant fed from the Moon. This book shows you the way.\n'
   'Drag the map to move it and scroll to zoom. Click a quest to read it. The lines show a good order, but nothing here is locked: <do what you like, when you like>.\n'
   'Click any item in this book to see <how it is made>. Finished quests hold a reward, so come back to collect it.\n'
   'Press {quests} at any time to open the book, even if you have lost it. Tick the box below to begin.', big=True)
@@ -183,7 +183,6 @@ q('suits', 'mk_50', 'Flowing Armor', 'mk_50_chestplate', (7.5, .8), 'nanites', [
   '32 chips. The suit lives in the housing on your chest and pours over your body. It <repairs itself>, and {special} forms a shield.', big=True)
 q('suits', 'mk_85', 'The Last Word', 'mk_85_chestplate', (9.2, .8), 'mk_50', [('mk_85_chestplate', 1, 'mk_85')], dict(netherite_ingot=2, enchanted_golden_apple=1), 1000,
   '48 chips, 196 nanites and two Exotic Matter Cores. {special} grows an <energy blade> on your arm. And stay outside in a thunderstorm: lightning <supercharges> this suit.', big=True)
-
 # ------------------------------------------------------------------ storage, Jim, the orbital drop
 q('gallery', 'bay', 'Suit Gallery', 'armor_bay', (0, 0), 'charging titanium', [('armor_bay', 1, 'armory')], dict(titanium_plate=6), 40,
   'An <Armor Bay> is three blocks high and stores one suit behind glass. Put several next to each other and they join into one long wall.', big=True)
@@ -286,6 +285,11 @@ q('earths', 'hold', 'Hold the Line', 'beacon', (12.8, -.4), 'stabilizer', ['held
   'Live through an incursion and have reality hold, in whatever way: closed fractures, anchors or the stabilizer.', big=True)
 q('earths', 'lens', 'Point of No Return', 'singularity_lens', (11.2, 2), 'quantum_parts', [('singularity_lens', 1)], dict(prism_crystal=8), 150,
   'A <Singularity Lens> focuses more energy than any matter can bear. There is only one machine that needs one, and it melts with every shot.')
+# the last suit needs the other Earths, so it comes after them
+q('suits', 'living_metal', 'It Listens', 'living_metal', (9.2, 2.2), 'mk_85 lens', [('living_metal', 8)], dict(rift_shard=2, nanites=24), 300,
+  'Nanites, alloy and a crystal from each of the four other Earths, melted together in the <Omega Forge>. What comes out is a <liquid that remembers a shape>. An MK 100 takes 128 of it.')
+q('suits', 'mk_100', 'Second Skin', 'mk_100_chestplate', (10.9, .8), 'living_metal', [('mk_100_chestplate', 1, 'mk_100')], dict(netherite_ingot=4, enchanted_golden_apple=2), 2000,
+  '64 chips, 128 Living Metal and a dozen nether stars. The <MK 100> has no plates at all: it flows over you, closes its own wounds and yours, and {special} shoots out <strands> that grab whatever is in front of you. {faceplate} opens the hood; sneak with it and the whole suit flows away.', big=True)
 q('earths', 'breaker', 'The Last Resort', 'earthbreaker', (12.8, 2), 'lens', [('earthbreaker', 1)], dict(quantum_cell=2), 500,
   'The <Earthbreaker> ends an Earth. It saves yours, and it costs theirs: the destroyed Earth is gone for a very long time, with everything that could be found there.\n'
   'It wants open sky, a lens, a full charge and a chosen target, and it asks twice. During the countdown it can still be stopped.', big=True)

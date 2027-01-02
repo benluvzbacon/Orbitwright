@@ -375,7 +375,7 @@ public class ServerTests implements FabricGameTest {
 			t.assertTrue(y > -40 && y < 380, e.designation + " has no ground: " + y);
 		}
 		int projects = server.getRecipeManager().listAllOfType(dev.orbitwright.registry.ModRecipes.STRATEGIC).size();
-		t.assertTrue(projects == 10, projects + " projects");
+		t.assertTrue(projects == 11, projects + " projects");
 		Multiverse m = Multiverse.get(server);
 		m.reset(server);
 		// on an Earth where nobody is, so that its weather does not get into the other tests

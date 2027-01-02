@@ -1,13 +1,15 @@
 # Test report
 
-Tested jar: `StarkSolutions-1.21.1.jar`, 16.6 MB, SHA-256 `4725204a8ada28b55ad54abcd0d43ae950e12ae3677a7173fa945808de798ac3`
+Tested jar: `StarkSolutions-1.21.1.jar`, 17.3 MB, SHA-256 `d85998c54321cd41bd1f78870be64076f3f7dd6d66a6c68b7f707b1b918c9916`
 
-**In the game client: 1186 checks passed, 0 failed. On a headless dedicated server: 14 of 14 passed.**
+**In the game client: 1248 checks passed, 0 failed. On a headless dedicated server: 14 of 14 passed.**
 
 ## How it was tested
 
 - Windows 11, Intel i7-12700, GTX 1660 Super, Java 21, Minecraft 1.21.1, Fabric Loader 0.19.5, Fabric API 0.116.17.
 - The release jar ran in the real game client. A script pressed keys and moved the mouse through the game's own input code, then compared the result on the server and the client. Screenshots were taken along the way and looked at.
+- **MK 100:** put on, hood opened and closed, whole suit sent into its core and back, hit until it had holes and watched until they closed, strands at one and at many enemies, stepped out and in, called by Jim, and built in the gantry with everything it costs.
+- **Movement:** the angle of every joint was recorded in each picture while the suits walked, sprinted, crouched, took off, flew, boosted, aimed, shot and landed, in 4.0.0 and in this version. Sudden changes of speed, added up over all joints, went from 5.40 to 4.52 on the MK 3 and from 7.86 to 4.60 on the MK 85.
 - **Damage:** zombies, arrows, falls and explosions hit every kind of suit. The script checked which parts were marked, that repairs take the marks away, and that they survive saving.
 - **DUM-E:** placed, followed, called, sent home. He welded a worn suit until nothing was left to weld, drove to his station with an empty battery by himself, and came back charged.
 - **Escape:** a player in a suit, one in the starfighter and one on the Moon watched their Earth break apart and came out at a new one. The test compared the land of both, the seed, the inventory, portals, beds, weather and maps, did it twice in a row, went back with the command, and left and reloaded in between. Whoever stays on the ground does not get away.
@@ -17,23 +19,23 @@ Tested jar: `StarkSolutions-1.21.1.jar`, 16.6 MB, SHA-256 `4725204a8ada28b55ad54
 - **Machines:** placed, powered, filled and used through their screens with the mouse. The stabilizer was won and lost, the Earthbreaker fired and called off, gates to all four Earths were walked through.
 - **Two players** saw the same phase, the same storm with its tornado, the same lightning, and the ice on each other's suit.
 - **Ice:** the MK 2 flew in the cold until its thrusters froze and thawed on warm ground. Every resistance was measured.
-- **Worlds from 2.0.0 and 3.0.0:** made with those jars and opened with this one.
+- **Worlds from 2.0.0, 3.0.0 and 4.0.0:** made with those jars and opened with this one.
 - **Quest book:** the script opened it with the key, read every page, clicked through recipes, finished quests by really doing what they ask, collected rewards, and checked the book again after leaving the world and coming back. It also checked that every item a quest asks for can be made or found.
-- **Fit of the suits:** the test player wore a bright magenta and blue skin. The script counted skin pixels in pictures of all ten suits while putting them on, standing, sneaking, sprinting and flying, and measured in steps of half a tick how deep any plate sits in the body.
+- **Fit of the suits:** the test player wore a bright magenta and blue skin. The script counted skin pixels in pictures of all eleven suits while putting them on, standing, sneaking, sprinting and flying, and measured in steps of half a tick how deep any plate sits in the body.
 - **Forging the MK 1:** all six parts, in survival, with real mouse clicks. The script aimed at the bright spot, missed on purpose, hit cold metal, left the world with a half-finished helmet and came back.
 - **Starfighter:** flown from the grass to the Moon and down to the ground with normal keys, low over land that had never been visited, and with a second player aboard. The cannons were fired at targets ahead and beside the ship.
 - **Jim:** commands typed into the chat, wrong names, full bays, unloaded chunks and other players' suits.
 - **Distant land:** the time to make it and what it costs per frame were measured alone, with no other game running.
 - **Bad moments:** leaving, being hit and dying in the middle of a suit-up, on a dedicated server. No piece was lost.
 - **A server that stands still:** in the middle of a flight at full speed, the server was frozen for up to six seconds. The crew stays aboard.
-- **Which build:** the full run was made with version 4.0.0 just before two last small changes: no distant trees on superflat worlds, and the incursion panel sits a little higher in low windows. The superflat change was in place for about two thirds of the run. The scenarios those two lines touch, and every scenario that had failed, ran again with the jar above.
-- **Failed on the way:** seven scenarios did not pass in the full run, and all seven passed when repeated with the jar above.
-  - Two games were closed when the memory of this PC ran out.
-  - Two checks still expected an endless Earth and were corrected for the cube.
-  - One measured the Earth in the sky of the Moon while its map was still arriving. It now waits for the map.
-  - In one, a tornado threw the test player so high that the fall was deadly. Two checks there ("it lifts things", "it lifts animals") could never fail before. They now measure real heights.
-  - One flight to the Moon did not start in time while six games and a film scene shared the PC. Nothing was changed for it. It passed with one other game running.
+- **Which build:** the full run was made with a build of 4.1.0 from shortly before the end. Changed after it: the inside of an opened MK 100, whom its strands may grab (no pets, no friends, no players where players cannot fight), and the height of the rows in the Omega Forge's list. Everything about the MK 100, the forge, and every scenario that had failed ran again after that. Last of all, the way the wounds of an MK 100 are drawn was made faster; everything that shows the MK 100 or damaged nanotech was then repeated. After that came one data file, for the jumps without air; the rules of space and of the Moon and the server tests ran with the jar above.
+- **Failed on the way:** six scenarios did not pass in the full run, and all six passed when repeated.
+  - Three still expected the old numbers of models, recipes and forge projects. One of them also showed that the eleventh project did not fit into the list of the Omega Forge; it does now.
+  - A jump on the Moon was missed in two of three runs: the test pressed the key while the loading screen was still up, where the game ignores keys. It waits for that now. Looking into it also showed a real flaw, which 4.0.0 had as well: a hit from the vacuum reset the speed of whoever had just jumped. That is fixed.
+  - The course of an incursion reached the time limit of the test, without a failed check, while the hard disk was busy. It got more time.
+  - A tornado lifted a pig by 2.4 blocks where the test wants 3. Its path is random, and the weather has not been changed in this version.
 - Four to six games ran at the same time on this PC, so times such as "the server charts the world" are longer than in normal play. The tests that measure frames per second ran alone, in a window of 1280 x 720.
+- **Found by the speed test:** an MK 100 full of holes brought the picture down to 52 frames per second. Its wounds are now worked out once per picture, and more coarsely from further away. The check compares it with an MK 85 that is damaged as much.
 
 ## Seen and not explained
 
@@ -41,7 +43,7 @@ Tested jar: `StarkSolutions-1.21.1.jar`, 16.6 MB, SHA-256 `4725204a8ada28b55ad54
 
 ## Not tested
 
-- **Sound by ear.** The new sounds of this update and the one before (DUM-E, scratches, the collision, fractures, machines, wind, thunder, ice) load without errors and are triggered as intended, but nobody has listened to them yet. Volume or character may need adjusting. **Engine and machine hum** in the settings turns the constant ones down.
+- **Sound by ear.** The new sounds of this update and the two before (liquid metal, strands, DUM-E, scratches, the collision, fractures, machines, wind, thunder, ice) load without errors and are triggered as intended, but nobody has listened to them yet. Volume or character may need adjusting. **Engine and machine hum** in the settings turns the constant ones down.
 - **The Minecraft launcher.** The game was started directly with the launcher's installed files and an offline test account.
 - **A normal public server.** The server tests ran on Fabric's headless test server.
 - **Other mods.** Only Fabric API was installed. Sodium, Iris with shader packs, and the Distant Horizons mod were not tried. The mod looks for them and steps back (see the README), but nobody has seen the result. If the picture looks wrong with one of them, turn off **Light and water** and **Distant land** in the settings.
@@ -72,15 +74,69 @@ Tested jar: `StarkSolutions-1.21.1.jar`, 16.6 MB, SHA-256 `4725204a8ada28b55ad54
 
 ## Results in the game client
 
+### MK 100: a suit of liquid metal
+
+| Result | Check | Measured |
+|---|---|---|
+| pass | closed all over at the end | 1.0 |
+| pass | the hood is open and nothing else has gone | 1.0 |
+| pass | the hood is closed again | 0.0 |
+| pass | sneaking, the same key sends the whole suit back into its housing | 0.1 |
+| pass | and the key alone brings it back | 1.0 |
+| pass | liquid metal is the suit above the MK 85 | Reactor[capacity=1200000, recharge=360] Flight[cruise=1.6, boost=3.1, accel=0.1, drag=0.9, climb=0.9, hoverCost=8, cruiseCost=16, boostCost=46] |
+| pass | with nobody in front the strands stay in and cost nothing | 0 |
+| pass | they seize five of seven at most | 5 |
+| pass | and pull them close | 3.0 |
+| pass | they hurt them | 140.0 → 40.0 |
+| pass | it costs energy | 35622 |
+| pass | then they are back |  |
+| pass | a villager at the side is left alone |  |
+| pass | the suit closes its own wounds | 10980 → 0 |
+| pass | and those of its wearer | 12.0 → 20.0 |
+| pass | the key lets the wearer out |  |
+| pass | the suit stands there on its own | StandingSuitEntity['Standing Suit'/3, l='ServerLevel[liquid_stand]', x=0.5, y=-60.0, z=0.5] |
+| pass | using it opens it |  |
+| pass | the whole suit is on | 6 |
+| pass | a dozen MK 100 cost about as much as a dozen MK 85 | nobody 349, MK 85 115, MK 100 95 frames per second |
+| pass | so does the one you wear, also when both are full of holes | MK 85 311, with holes 153, MK 100 308, with holes 174 frames per second |
+| pass | sees the metal flow over the other player | 0.1 |
+| pass | until it is closed | 1.0 |
+| pass | sees the hood flow back | 1.0 |
+| pass | and close | 0.0 |
+| pass | sees the strands reach for the enemies | [7, 5, 9] |
+| pass | and let go of them |  |
+| pass | where players cannot fight, they are not dragged about either | (0.5, -60.0, 6.3) → (0.5, -60.0, 6.3) |
+| pass | sees the whole suit run back into its core | 0.0 |
+| pass | opens the hood on a remote server | 1.0 |
+| pass | and closes it | 0.0 |
+| pass | grabs three enemies | [7, 5, 9] |
+| pass | the strands leave the other player alone without PvP |  |
+| pass | sends the suit back into its core |  |
+| pass | pause holds everything | 0.4 |
+| pass | the job ends | COMPLETE |
+| pass | step_in mk_100, wide arms: no plate cuts through a limb |  |
+| pass | step_in mk_100, slim arms: no plate cuts through a limb |  |
+| pass | canopy mk_100, wide arms: no plate cuts through a limb |  |
+| pass | canopy mk_100, slim arms: no plate cuts through a limb |  |
+
+### How smoothly the suits move
+
+| Result | Check | Measured |
+|---|---|---|
+| pass | every joint was written down |  |
+| pass | every joint was written down |  |
+| pass | every joint was written down |  |
+| pass | every joint was written down |  |
+
 ### Scratches, soot and crumbling nanotech
 
 | Result | Check | Measured |
 |---|---|---|
 | pass | a new suit has no marks | 0 |
-| pass | a mob leaves scratches | 2 marks, 25 damage |
-| pass | an arrow below the hip damages a leg only | 28 |
-| pass | a fall is taken by the legs | 16 16 0 |
-| pass | an explosion leaves soot | 2 |
+| pass | a mob leaves scratches | 2 marks, 13 damage |
+| pass | an arrow below the hip damages a leg only | 27 |
+| pass | a fall is taken by the legs | 15 15 0 |
+| pass | an explosion leaves soot | 3 |
 | pass | repairs take the marks away | 66 → 0 |
 | pass | nanites close their own holes | 384 → 168 |
 | pass | damage from an older version shows, too | 8 |
@@ -91,17 +147,17 @@ Tested jar: `StarkSolutions-1.21.1.jar`, 16.6 MB, SHA-256 `4725204a8ada28b55ad54
 |---|---|---|
 | pass | the item puts it down | WorkshopBotEntity['DUM-E'/3, l='ServerLevel[bot_rules]', x=0.5, y=-60.0, z=2.5] |
 | pass | it follows | 4.4 |
-| pass | it catches up from far away | 2.2 |
+| pass | it catches up from far away | 3.1 |
 | pass | it starts to work on a damaged suit | REPAIR |
 | pass | it repairs the whole suit | 1980 → 0 |
-| pass | that costs power | 79856 → 51056 |
+| pass | that costs power | 79859 → 51059 |
 | pass | the quest sees it |  |
 | pass | it puts its owner out |  |
 | pass | blows only hurt its feelings | 40.0 |
-| pass | with a low battery it drives to its dock | DOCKED (6.5, -59.8, 6.2) |
-| pass | the dock charges it | 7795 → 32195 |
+| pass | with a low battery it drives to its dock | DOCKED (6.4, -59.8, 5.8) |
+| pass | the dock charges it | 7807 → 31807 |
 | pass | the dock knows it |  |
-| pass | when it is full it comes back | DRIVE 4.9 |
+| pass | when it is full it comes back | DRIVE 4.8 |
 | pass | with an empty battery it stops | FLAT |
 | pass | and wakes up again | IDLE |
 | pass | it also repairs what hangs in a bay | REPAIR (-3.3, -60.0, 3.4) |
@@ -110,7 +166,7 @@ Tested jar: `StarkSolutions-1.21.1.jar`, 16.6 MB, SHA-256 `4725204a8ada28b55ad54
 | pass | JIM sends it home | DOCKED |
 | pass | JIM calls it | 4.9 |
 | pass | its chunk is not loaded any more |  |
-| pass | JIM fetches it from there | 4.2 |
+| pass | JIM fetches it from there | 5.0 |
 | pass | even to the Moon |  |
 | pass | it is still there after a reload |  |
 
@@ -119,31 +175,31 @@ Tested jar: `StarkSolutions-1.21.1.jar`, 16.6 MB, SHA-256 `4725204a8ada28b55ad54
 | Result | Check | Measured |
 |---|---|---|
 | pass | another Earth is home now | ResourceKey[minecraft:dimension / orbitwright:home_2] |
-| pass | the player is above it | ResourceKey[minecraft:dimension / orbitwright:home_2] 1320.0 |
-| pass | it has a seed of its own | 20081102 / -4652638455982291622 |
+| pass | the player is above it | ResourceKey[minecraft:dimension / orbitwright:home_2] 1319.4 |
+| pass | it has a seed of its own | 20081102 / 5787222865952261762 |
 | pass | the client knows where home is |  |
 | pass | still in flight and unharmed | 20.0 true |
 | pass | carries everything | 7, 6 |
 | pass | advancement granted |  |
 | pass | no incursion and no aftermath there |  |
-| pass | its land is another one | 12 of 16 places |
-| pass | there is ground to stand on | (23.5, 66.0, -32.5) |
+| pass | its land is another one | 8 of 16 places |
+| pass | there is ground to stand on | (147.5, 65.0, -185.5) |
 | pass | after loading the save the player is still there | ResourceKey[minecraft:dimension / orbitwright:home_2] |
-| pass | with the same seed | -4652638455982291622 |
-| pass | and what was built | class_2338{x=25, y=66, z=-33} |
+| pass | with the same seed | 5787222865952261762 |
+| pass | and what was built | class_2338{x=149, y=65, z=-186} |
 | pass | the client knows it again |  |
 | pass | the command leads there | ResourceKey[minecraft:dimension / orbitwright:home_2] |
 | pass | it rains here and only here |  |
 | pass | and the client sees it | 0.6 |
 | pass | one clock for both | 6022 / 6022 |
 | pass | and it runs at its usual speed | 40 |
-| pass | a night can be slept through | 1 Right[INSTANCE] |
-| pass | the bed counts | class_2338{x=28, y=64, z=55} orbitwright:home_2 |
+| pass | a night can be slept through | 0 Right[INSTANCE] |
+| pass | the bed counts | class_2338{x=-82, y=71, z=45} orbitwright:home_2 |
 | pass | a portal lights | Block{minecraft:nether_portal}[axis=z] |
 | pass | it leads to the Nether | ResourceKey[minecraft:dimension / minecraft:the_nether] |
-| pass | and back to the Earth it came from | ResourceKey[minecraft:dimension / orbitwright:home_2] class_2338{x=-8, y=59, z=5} |
-| pass | without a bed one wakes up on the new Earth | ResourceKey[minecraft:dimension / orbitwright:home_2] (24.5, 64.0, 47.5) home class_2338{x=27, y=64, z=54} |
-| pass | villages are found, and not where they are on the first Earth | class_2338{x=-384, y=0, z=288} / class_2338{x=720, y=0, z=-224} / true |
+| pass | and back to the Earth it came from | ResourceKey[minecraft:dimension / orbitwright:home_2] class_2338{x=-11, y=59, z=5} |
+| pass | without a bed one wakes up on the new Earth | ResourceKey[minecraft:dimension / orbitwright:home_2] (-72.5, 66.0, 41.5) home class_2338{x=-83, y=71, z=44} |
+| pass | villages are found, and not where they are on the first Earth | class_2338{x=-336, y=0, z=96} / class_2338{x=720, y=0, z=-224} / true |
 | pass | one can go back to the first Earth | ResourceKey[minecraft:dimension / minecraft:overworld] |
 | pass | an Earth that is not there is refused |  |
 | pass | the ship escapes with its pilot | ResourceKey[minecraft:dimension / orbitwright:home_2] |
@@ -158,7 +214,7 @@ Tested jar: `StarkSolutions-1.21.1.jar`, 16.6 MB, SHA-256 `4725204a8ada28b55ad54
 | pass | escape to Earth 3 |  |
 | pass | the player has arrived | ResourceKey[minecraft:dimension / orbitwright:home_3] |
 | pass | three different seeds |  |
-| pass | the server keeps up with three Earths | 4.5 |
+| pass | the server keeps up with three Earths | 1.8 |
 | pass | whoever is on the Moon stays there | ResourceKey[minecraft:dimension / orbitwright:moon] |
 | pass | and home is another Earth |  |
 | pass | advancement granted |  |
@@ -168,13 +224,13 @@ Tested jar: `StarkSolutions-1.21.1.jar`, 16.6 MB, SHA-256 `4725204a8ada28b55ad54
 
 | Result | Check | Measured |
 |---|---|---|
-| pass | blocks float at critical3 | 16 |
-| pass | they rise | 46.0 |
-| pass | blocks float at critical8 | 33 |
-| pass | they rise | 88.3 |
-| pass | blocks float at final5 | 85 |
-| pass | they rise | 124.0 |
-| pass | frames per second with all of them | 51 |
+| pass | blocks float at critical3 | 21 |
+| pass | they rise | 39.9 |
+| pass | blocks float at critical8 | 43 |
+| pass | they rise | 90.5 |
+| pass | blocks float at final5 | 110 |
+| pass | they rise | 143.2 |
+| pass | frames per second with all of them | 59 |
 | pass | they fall back and are gone | 0 |
 | pass | still connected |  |
 | pass | still connected |  |
@@ -190,15 +246,15 @@ Tested jar: `StarkSolutions-1.21.1.jar`, 16.6 MB, SHA-256 `4725204a8ada28b55ad54
 |---|---|---|
 | pass | a new config says 5 % every 30 minutes | 5.0 % every 30.0 |
 | pass | so does the one in use | 5.0 |
-| pass | one check every 36000 ticks, none in between | true 30 checks in 15 hours of world time, first three after [36000, 72000, 108000] ticks, 0 hits |
-| pass | the share of hits is 5 % within four standard deviations | 1207 of 24000 checks = 5.0 % (allowed 5 +- 0.5) |
-| pass | the mean wait is about ten hours with the default interval | 9.9 h |
-| pass | a hit does not change the next throw | 49 of 1207 |
-| pass | nothing is guaranteed after many misses | longest row without one: 123 checks |
+| pass | one check every 36000 ticks, none in between | true 30 checks in 15 hours of world time, first three after [36000, 72000, 108000] ticks, 3 hits |
+| pass | the share of hits is 5 % within four standard deviations | 1200 of 24000 checks = 5.0 % (allowed 5 +- 0.5) |
+| pass | the mean wait is about ten hours with the default interval | 10.0 h |
+| pass | a hit does not change the next throw | 57 of 1200 |
+| pass | nothing is guaranteed after many misses | longest row without one: 132 checks |
 | pass | only one active incursion, no checks while it lasts | true |
 | pass | 0 % never, 100 % always | 0 / 400 |
-| pass | the time to the next check survives saving | 23649 → 23610 |
-| pass | turning the clock forward does not bring it closer | 23610 → 23603 |
+| pass | the time to the next check survives saving | 23646 → 23604 |
+| pass | turning the clock forward does not bring it closer | 23604 → 23597 |
 
 ### /incursion
 
@@ -209,21 +265,21 @@ Tested jar: `StarkSolutions-1.21.1.jar`, 16.6 MB, SHA-256 `4725204a8ada28b55ad54
 | pass | somebody without rights may not use it | ERROR Unknown or incomplete command, see below for error at position 0: <--[HERE] |
 | pass | status without an event | 0: --- E-001 "Home" ---
 No incursion. Reality is stable
-Next check in 29:59, chance 5 %, every 30 minutes /  |
+Next check in 30:00, chance 5 %, every 30 minutes /  |
 | pass | start | 1: E-088 "Viridia" is approaching. Phase 1: Anomalies /  |
 | pass | no second one | 0: There is an incursion already: E-088, Anomalies. Use /incursion stop first /  |
 | pass | advance to instability | 1: Phase 2: Reality Instability /  |
 | pass | advance to emergence | 1: Phase 3: Emergence /  |
 | pass | advance to critical | 1: Phase 4: Critical Incursion /  |
 | pass | advance to final | 1: Phase 5: Final Resolution /  |
-| pass | the last phase has no next one | 0: This is the final phase already. It resolves itself in 6:27 /  |
+| pass | the last phase has no next one | 0: This is the final phase already. It resolves itself in 5:17 /  |
 | pass | stop | 1: The incursion was stopped and the sky is clear again /  |
 | pass | stop without an event says so | 0: There is no incursion here /  |
 | pass | start anomalies reaches the client | 1: E-088 "Viridia" is approaching. Phase 1: Anomalies /  client: anomalies |
-| pass | start instability reaches the client | 1: E-1206 "Rime" is approaching. Phase 2: Reality Instability /  client: instability |
-| pass | start emergence reaches the client | 1: E-088 "Viridia" is approaching. Phase 3: Emergence /  client: emergence |
-| pass | start critical reaches the client | 1: E-1206 "Rime" is approaching. Phase 4: Critical Incursion /  client: critical |
-| pass | start final reaches the client | 1: E-417 "Cinder" is approaching. Phase 5: Final Resolution /  client: final |
+| pass | start instability reaches the client | 1: E-417 "Cinder" is approaching. Phase 2: Reality Instability /  client: instability |
+| pass | start emergence reaches the client | 1: E-1206 "Rime" is approaching. Phase 3: Emergence /  client: emergence |
+| pass | start critical reaches the client | 1: E-733 "Prisma" is approaching. Phase 4: Critical Incursion /  client: critical |
+| pass | start final reaches the client | 1: E-733 "Prisma" is approaching. Phase 5: Final Resolution /  client: final |
 | pass | a chosen Earth | 1: E-1206 "Rime" is approaching. Phase 4: Critical Incursion /  |
 | pass | resolve prevents it | 1: Reality holds: E-1206 moves away /  |
 | pass | force | 1: E-417 "Cinder" is approaching. Phase 1: Anomalies /  |
@@ -233,12 +289,12 @@ Next check in 29:59, chance 5 %, every 30 minutes /  |
 | pass | probability and interval are set | 1: Every check now has a chance of 12.5 % / 1: A check now happens every 45 minutes /  |
 | pass | nonsense is refused |  |
 | pass | probability and interval survive a restart | 12.5 %, 45.0 |
-| pass | the event goes on where it was | [39.0, 51121.0, 73.9, -3.3E18] [77.0, 51121.0, 73.9, -3.3E18] |
+| pass | the event goes on where it was | [40.0, 67142.0, 73.9, -3.0E18] [77.0, 67142.0, 73.9, -3.0E18] |
 | pass | status tells phase, target, time, stability and options | 3: --- E-001 "Home" ---
 Phase: Emergence (3/5)
-Progress: 49 %
+Progress: 47 %
 Approaching Earth: E-088 "Viridia"
-Time to the next phase: 42:32
+Time to the next phase: 55:53
 Reality stability: 74.0 %
 What can be done: close fractures, Spatial Anchors, Reality Stabilizer, Earthbreaker /  |
 
@@ -249,12 +305,12 @@ What can be done: close fractures, Spatial Anchors, Reality Stabilizer, Earthbre
 | pass | the whole way takes two to four hours | 2.9 |
 | pass | the phases follow each other by themselves, and nobody prevents it | [anomalies, instability, emergence, critical, final, collapse] |
 | pass | there are fractures | 1 |
-| pass | the weather gets worse with it | 0.9 |
+| pass | the weather gets worse with it | 0.7 |
 | pass | afterwards that Earth is gone, and there is something left in the sky | none |
 | pass | buildings and belongings are still there | 9 blocks, 7 diamonds |
 | pass | the player is alive |  |
 | pass | the world can be loaded again, and remembers |  |
-| pass | reset brings everything back | 1: All incursion data was reset. 539 exchanged blocks were put back. Players and worlds were not touched /  |
+| pass | reset brings everything back | 1: All incursion data was reset. 933 exchanged blocks were put back. Players and worlds were not touched /  |
 | pass | four anchors hold back a good part of the wear | 0.4 |
 | pass | with anchors and closed fractures it is prevented | [anomalies, instability, emergence, critical, prevented] stability 54.4 |
 | pass | and the other Earth lives on |  |
@@ -264,10 +320,10 @@ What can be done: close fractures, Spatial Anchors, Reality Stabilizer, Earthbre
 | Result | Check | Measured |
 |---|---|---|
 | pass | nothing is shortened | [40.0, 45.0, 50.0, 38.0, 6.0] |
-| pass | in the running game every tick of the world counts once, and there is a check every 36000 | 75002 ticks, 2 checks, 3002 since the last |
-| pass | one incursion at its real length goes through all five phases by itself | [anomalies at 0 min, instability at 47 min, emergence at 90 min, critical at 137 min, final at 170 min, collapse at 177 min] |
-| pass | which takes two to four hours | 2.9 h, planned 2.9 |
-| pass | with a storm at its height | 0.7 |
+| pass | in the running game every tick of the world counts once, and there is a check every 36000 | 75001 ticks, 2 checks, 3001 since the last |
+| pass | one incursion at its real length goes through all five phases by itself | [anomalies at 0 min, instability at 33 min, emergence at 78 min, critical at 120 min, final at 162 min, collapse at 168 min] |
+| pass | which takes two to four hours | 2.8 h, planned 2.8 |
+| pass | with a storm at its height | 0.9 |
 | pass | the player and the world are fine |  |
 
 ### Two players in the same incursion and storm
@@ -288,7 +344,7 @@ What can be done: close fractures, Spatial Anchors, Reality Stabilizer, Earthbre
 | Result | Check | Measured |
 |---|---|---|
 | pass | places omega_forge | class_2338{x=0, y=-60, z=-2} |
-| pass | the forge is offered 10 projects |  |
+| pass | the forge is offered 11 projects |  |
 | pass | opens OmegaForgeScreen |  |
 | pass | choosing a project in the list | MISSING |
 | pass | does not start without materials | MISSING |
@@ -362,7 +418,7 @@ What can be done: close fractures, Spatial Anchors, Reality Stabilizer, Earthbre
 | pass | the incursion is stabilized | STABILIZED |
 | pass | and ends |  |
 | pass | the Earth is still there |  |
-| pass | left alone it overheats and makes things worse | COOLING 43.9 -> 33.9 |
+| pass | left alone it overheats and makes things worse | COOLING 43.9 -> 33.8 |
 
 ### Earthbreaker
 
@@ -387,8 +443,8 @@ What can be done: close fractures, Spatial Anchors, Reality Stabilizer, Earthbre
 | pass | the others are not |  |
 | pass | the lens is used up, the energy too | 0 |
 | pass | that Earth cannot come any more |  |
-| pass | another one can | CINDER |
-| pass | it stays gone after loading the world | [{affected:"home",target:"prisma",time:1677L,what:"severed"}] |
+| pass | another one can | VIRIDIA |
+| pass | it stays gone after loading the world | [{affected:"home",target:"prisma",time:1662L,what:"severed"}] |
 | pass | until a reset brings it back |  |
 
 ### Weather, lightning and tornadoes
@@ -396,27 +452,27 @@ What can be done: close fractures, Spatial Anchors, Reality Stabilizer, Earthbre
 | Result | Check | Measured |
 |---|---|---|
 | pass | thunder follows after a second per 343 blocks | 61 |
-| pass | it lifts things | -38.7 |
-| pass | it lifts animals | -47.3 |
-| pass | it pulls the player | 1.0 (1.3, -60.0, 37.8) |
-| pass | loose things are torn away | 33 of 49 leaves left |
+| pass | it lifts things | -36.6 |
+| pass | it lifts animals | -48.2 |
+| pass | it pulls the player | 0.9 (31.3, -60.0, 11.1) |
+| pass | loose things are torn away | 28 of 49 leaves left |
 | pass | what people build stays, as the config says | 49 stone, 49 glass |
-| pass | it wanders | 46.6 |
+| pass | it wanders | 43.9 |
 | pass | it is still there after loading the world | 1 |
 | pass | clear weather dissolves it |  |
-| pass | it is seen | 159.3 |
+| pass | it is seen | 165.6 |
 | pass | lightning in the storm | 4 |
-| pass | the storm reaches the client | 0.7 |
+| pass | the storm reaches the client | 0.9 |
 | pass | nothing breaks without them |  |
 
 ### Ice on the suits
 
 | Result | Check | Measured |
 |---|---|---|
-| pass | it builds up slowly | 0.0 after ten seconds at -18.0 degrees |
+| pass | it builds up slowly | 0.0 after ten seconds at -18.5 degrees |
 | pass | it goes through all stages | [0, 44, 51, 48, 24] |
 | pass | frozen thrusters fail | 0.9 |
-| pass | ice makes it slower | 0.8 → 0.5 |
+| pass | ice makes it slower | 0.8 → 0.4 |
 | pass | it melts on warm ground | 0.7 → 0.0 |
 | pass | no flag is left |  |
 | pass | it is still there after loading the world | 0.5 |
@@ -434,18 +490,18 @@ What can be done: close fractures, Spatial Anchors, Reality Stabilizer, Earthbre
 | pass | preset 2 is recognised | 2 |
 | pass | preset 3 is recognised | 3 |
 | pass | an own choice is called one |  |
-| pass | clear, preset 0 | 542 fps |
-| pass | clear, preset 1 | 411 fps |
-| pass | clear, preset 2 | 328 fps |
-| pass | clear, preset 3 | 278 fps |
-| pass | storm, preset 0 | 393 fps |
-| pass | storm, preset 1 | 293 fps |
-| pass | storm, preset 2 | 236 fps |
-| pass | storm, preset 3 | 204 fps |
-| pass | incursion, preset 0 | 393 fps |
-| pass | incursion, preset 1 | 287 fps |
-| pass | incursion, preset 2 | 233 fps |
-| pass | incursion, preset 3 | 212 fps |
+| pass | clear, preset 0 | 534 fps |
+| pass | clear, preset 1 | 405 fps |
+| pass | clear, preset 2 | 320 fps |
+| pass | clear, preset 3 | 272 fps |
+| pass | storm, preset 0 | 385 fps |
+| pass | storm, preset 1 | 287 fps |
+| pass | storm, preset 2 | 240 fps |
+| pass | storm, preset 3 | 217 fps |
+| pass | incursion, preset 0 | 428 fps |
+| pass | incursion, preset 1 | 317 fps |
+| pass | incursion, preset 2 | 255 fps |
+| pass | incursion, preset 3 | 224 fps |
 
 ### Quest book
 
@@ -474,17 +530,17 @@ What can be done: close fractures, Spatial Anchors, Reality Stabilizer, Earthbre
 | pass | a finished quest is no longer tracked |  |
 | pass | death costs nothing | [welcome, gold, copper, iron, redstone, titanium] |
 | pass | and brings no second book | 0 |
-| pass | saved with the world | QuestLog[done=[welcome, gold, copper, iron, redstone, titanium], claimed=[copper, redstone, welcome, iron, gold], facts=[], best={iron#1=16, iron#0=1, titanium#0=4, copper#0=16, welcome#0=1, redstone#0=16, gold#0=4}, pinned=, book=true] |
+| pass | saved with the world | QuestLog[done=[welcome, gold, copper, iron, redstone, titanium], claimed=[gold, copper, redstone, welcome, iron], facts=[], best={iron#1=16, iron#0=1, titanium#0=4, copper#0=16, welcome#0=1, redstone#0=16, gold#0=4}, pinned=, book=true] |
 | pass | the book is given once | 0 |
 | pass | the key works without the book |  |
 | pass | with a full bag the reward lies on the ground | 4 |
-| pass | 102 quests in 9 chapters | 102 |
+| pass | 104 quests in 9 chapters | 104 |
 | pass | every quest has its texts |  |
 | pass | the book explains every item |  |
 | pass | a click on the map chooses a quest | cell |
 | pass | the map can be dragged | 29.9 10.0 |
-| pass | the wheel zooms in where it points | 0.6 -4.8E-4 |
-| pass | claim all works for all at once | 102 |
+| pass | the wheel zooms in where it points | 0.6 -5.1E-4 |
+| pass | claim all works for all at once | 104 |
 | pass | nothing has happened yet |  |
 | pass | notices: Run a generator |  |
 | pass | a machine without power does not count | [power_on] |
@@ -521,10 +577,10 @@ What can be done: close fractures, Spatial Anchors, Reality Stabilizer, Earthbre
 | pass | nothing else is ticked off | [moon, ship_fly, upgrade, ship_fire, site_landing, breathe, space] |
 | pass | closing a fracture by hand | [seal] |
 | pass | it leaves a shard | 1 |
-| pass | icing up and thawing | [thaw, ice, seal] |
-| pass | a tornado near by | [thaw, ice, tornado, seal] |
-| pass | being there when reality holds | [held, ice, thaw, tornado, seal] |
-| pass | another Earth | [tornado, held, other_earth, thaw, ice, seal] |
+| pass | icing up and thawing | [seal, ice, thaw] |
+| pass | a tornado near by | [ice, thaw, seal, tornado] |
+| pass | being there when reality holds | [thaw, ice, held, seal, tornado] |
+| pass | another Earth | [other_earth, held, tornado, seal, ice, thaw] |
 
 ### A suit that stands by itself
 
@@ -539,7 +595,7 @@ What can be done: close fractures, Spatial Anchors, Reality Stabilizer, Earthbre
 | pass | it still stands there after leaving the world | StandingSuitEntity['Standing Suit'/5, l='ServerLevel[stand]', x=0.5, y=-60.0, z=0.5] |
 | pass | using it opens it | STEP_IN |
 | pass | the whole suit is on | 6 |
-| pass | with the charge it had | 20936 |
+| pass | with the charge it had | 21128 |
 | pass | not in the air | null |
 | pass | with a wall behind it opens to another side | after 0 ticks |
 | pass | and the wearer ends up in the open | (22.0, -60.0, 0.5) |
@@ -559,7 +615,7 @@ What can be done: close fractures, Spatial Anchors, Reality Stabilizer, Earthbre
 | pass | it is on his list |  |
 | pass | it flies to the empty bay | MK_43 |
 | pass | and there it charges | 49 -> 85 |
-| pass | a suit that stands far away comes when it is called | PREHENSILE |
+| pass | a suit that stands far away comes when it is called | CANOPY |
 | pass | and is put on | 6 |
 | pass | sees the other player step out |  |
 | pass | the empty suit stands there for everybody |  |
@@ -587,14 +643,14 @@ What can be done: close fractures, Spatial Anchors, Reality Stabilizer, Earthbre
 | pass | closed all over at the end | 1.0 |
 | pass | everything but the housing is gone | 0.1 |
 | pass | it opens again | 1.0 |
-| pass | it opens in about two seconds | 36 ticks |
+| pass | it opens in about two seconds | 37 ticks |
 
 ### Sounds
 
 | Result | Check | Measured |
 |---|---|---|
 | pass | every sound exists |  |
-| pass | what is heard again and again has several recordings | {1=[alarm, storm_wind, ui_click, orbital_entry, forge_triumph, world_break, portal_hum, thruster_air, flame_loop, jim_chime, lock_on, earth_shatter, incursion_held, forge_run, reactor_hum, ship_warp, cosmos_drone, portal_open, anchor_hum, incursion_begin, incursion_phase, ship_engine, stabilizer_fail, stabilizer_run, breaker_charge, pod_impact, orbital_track, orbital_request, new_earth, incursion_drone, thruster_loop, incursion_collapse, trans_lunar, corebeam_loop, suit_boot_old, rift_hum, retro_burn, forge_done, laser_loop, hud_boot, pod_launch, recall, gantry_complete, portal_close, tornado_roar, breaker_fire], 3=[forge_ring, case_latch, dock_plug, gate_cross, ring_spin, rift_close, suit_boot, bot_spray, ship_boost, rig_wrench, scan_ping, pulsar_charge, ship_hatch, slam, rift_open, ship_ignite, corebeam_charge, forge_arm, ship_land, sonic_boom, rig_drill, quest_claim, power_down, missile_launch, shield, case_set, pod_open, floor_open, bot_proud, power_up, rig_steam, gantry_stage, frame_dock, nano_retract, incursion_whisper, forge_quench, incursion_tremor, nano_flow, rig_ratchet, quest_done, jim_talk, forge_stage, bot_sad], 5=[rig_unfold, heavy_step, plate_shut, forge_dull, bolt_gun, equip, moon_step, arm_swing, rift_hit, nano_shed, forge_strike, rig_clamp, nano_spray, rig_hydraulic, ground_lift, rig_hammer, suit_scratch, thruster_start, rig_whir, bot_move, nano_form, ice_grow, ship_cannon, thruster_stop, forge_bellows, forge_load, faceplate, rig_latch, gantry_servo, thunder_far, bot_weld, bot_chirp, arm_reach, pulsar_impact, incursion_crack, thunder_near, ice_break, portal_pulse, pulsar_fire, ice_drip, gantry_weld]} |
+| pass | what is heard again and again has several recordings | {1=[alarm, storm_wind, ui_click, orbital_entry, forge_triumph, world_break, portal_hum, thruster_air, flame_loop, jim_chime, lock_on, earth_shatter, incursion_held, forge_run, reactor_hum, ship_warp, cosmos_drone, portal_open, anchor_hum, incursion_begin, incursion_phase, ship_engine, stabilizer_fail, stabilizer_run, breaker_charge, pod_impact, orbital_track, orbital_request, new_earth, incursion_drone, thruster_loop, incursion_collapse, trans_lunar, corebeam_loop, suit_boot_old, rift_hum, retro_burn, forge_done, laser_loop, hud_boot, pod_launch, recall, gantry_complete, portal_close, tornado_roar, breaker_fire], 3=[forge_ring, case_latch, dock_plug, gate_cross, ring_spin, rift_close, liquid_flow, suit_boot, bot_spray, ship_boost, rig_wrench, scan_ping, pulsar_charge, ship_hatch, slam, rift_open, ship_ignite, corebeam_charge, forge_arm, ship_land, sonic_boom, rig_drill, quest_claim, power_down, missile_launch, liquid_retract, shield, case_set, pod_open, floor_open, bot_proud, power_up, liquid_open, rig_steam, gantry_stage, frame_dock, nano_retract, incursion_whisper, strands, liquid_close, forge_quench, incursion_tremor, nano_flow, rig_ratchet, quest_done, jim_talk, forge_stage, bot_sad], 5=[rig_unfold, heavy_step, plate_shut, forge_dull, bolt_gun, equip, moon_step, arm_swing, rift_hit, nano_shed, forge_strike, rig_clamp, nano_spray, rig_hydraulic, ground_lift, rig_hammer, suit_scratch, thruster_start, rig_whir, bot_move, nano_form, ice_grow, ship_cannon, liquid_hit, thruster_stop, forge_bellows, forge_load, faceplate, rig_latch, gantry_servo, thunder_far, bot_weld, bot_chirp, strands_grab, arm_reach, pulsar_impact, incursion_crack, thunder_near, ice_break, portal_pulse, pulsar_fire, ice_drip, gantry_weld]} |
 | pass | the same recording is never chosen twice running |  |
 | pass | what repeats moves into the background and comes back after a rest | 1.0 0.3 1.0 gun 0.7 |
 | pass | firing again and again | 14 shots, repeats [] |
@@ -626,15 +682,15 @@ What can be done: close fractures, Spatial Anchors, Reality Stabilizer, Earthbre
 | pass | a broken forge drops itself and the scrap | 17 of 17 |
 | pass | the hammer turns any anvil into a forge | Block{orbitwright:forge_anvil}[facing=north] |
 | pass | helmet is loaded |  |
-| pass | helmet is made with a dozen or so blows | 9 |
+| pass | helmet is made with a dozen or so blows | 10 |
 | pass | chestplate is loaded |  |
 | pass | chestplate is made with a dozen or so blows | 15 |
 | pass | left_arm is loaded |  |
-| pass | left_arm is made with a dozen or so blows | 11 |
+| pass | left_arm is made with a dozen or so blows | 10 |
 | pass | right_arm is loaded |  |
 | pass | right_arm is made with a dozen or so blows | 10 |
 | pass | left_leg is loaded |  |
-| pass | left_leg is made with a dozen or so blows | 10 |
+| pass | left_leg is made with a dozen or so blows | 11 |
 | pass | right_leg is loaded |  |
 | pass | right_leg is made with a dozen or so blows | 9 |
 | pass | the achievement is earned |  |
@@ -707,11 +763,17 @@ What can be done: close fractures, Spatial Anchors, Reality Stabilizer, Earthbre
 | pass | MK_85 1500: no arm jumps | 4.0 |
 | pass | MK_85 2600: every plate is brought, every arm reaches its place | misses by 0.0 px, fastest 3.0 px a tick, 0 plates without an arm |
 | pass | MK_85 2600: no arm jumps | 2.9 |
-| pass | pause holds everything | 0.4 |
+| pass | MK_100 900: every plate is brought, every arm reaches its place | misses by 0.0 px, fastest 6.9 px a tick, 0 plates without an arm |
+| pass | MK_100 900: no arm jumps | 6.8 |
+| pass | MK_100 1500: every plate is brought, every arm reaches its place | misses by 0.0 px, fastest 4.0 px a tick, 0 plates without an arm |
+| pass | MK_100 1500: no arm jumps | 4.0 |
+| pass | MK_100 2600: every plate is brought, every arm reaches its place | misses by 0.0 px, fastest 3.0 px a tick, 0 plates without an arm |
+| pass | MK_100 2600: no arm jumps | 2.9 |
+| pass | pause holds everything | 0.3 |
 | pass | the job ends | COMPLETE |
 | pass | pause holds everything | 0.4 |
 | pass | the job ends | COMPLETE |
-| pass | pause holds everything | 0.4 |
+| pass | pause holds everything | 0.3 |
 | pass | the job ends | COMPLETE |
 
 ### No armor through the arms while suiting up
@@ -762,7 +824,7 @@ What can be done: close fractures, Spatial Anchors, Reality Stabilizer, Earthbre
 
 | Result | Check | Measured |
 |---|---|---|
-| pass | the Earth stands still for somebody who stands still | 1.8E-4 |
+| pass | the Earth stands still for somebody who stands still | 3.0E-4 |
 | pass | it stays in its place while the eyes move a little | 0.0 |
 | pass | it stays in its place while looking around | 0.1 |
 | pass | it stays in its place while walking | 0.1 |
@@ -777,7 +839,7 @@ What can be done: close fractures, Spatial Anchors, Reality Stabilizer, Earthbre
 | pass | one click and the pilot sits in it |  |
 | pass | the first one aboard flies it |  |
 | pass | rises on its thrusters | 32.6 |
-| pass | hovers when nothing is pressed | 0.0 |
+| pass | hovers when nothing is pressed | 0.1 |
 | pass | the gear is folded in the air | 0.0 |
 | pass | sneaking in the air does not throw the pilot out |  |
 | pass | comes down on its gear | 0.5 -60.0 6.5 |
@@ -791,10 +853,10 @@ What can be done: close fractures, Spatial Anchors, Reality Stabilizer, Earthbre
 | pass | the pilot keeps the ship over new land | 0 ticks without it, 0 of 100 waiting for land |
 | pass | cruises and boosts | 32 and 64 m/s |
 | pass | stops by itself | 0.0 |
-| pass | a leap by the server reaches the pilot | -748.5 300.1 325.5 |
+| pass | a leap by the server reaches the pilot | -743.5 299.9 324.5 |
 | pass | brakes before a wall | 7.6 |
 | pass | the crew is unharmed |  |
-| pass | server and pilot agree | -748.5 300.2 377.4 / -748.5 300.2 377.4 |
+| pass | server and pilot agree | -743.5 300.1 376.4 / -743.5 300.0 376.4 |
 | pass | wings up on the ground | 1.0 |
 | pass | the trigger digs no holes |  |
 | pass | wings spread in the air | 0.0 |
@@ -804,47 +866,47 @@ What can be done: close fractures, Spatial Anchors, Reality Stabilizer, Earthbre
 | pass | letting go stops the guns | 0 in the air |
 | pass | nor the ship or its pilot |  |
 | pass | wings sweep back at full thrust | 1.0 |
-| pass | the bolts leave a ship at full speed behind | 61 blocks ahead at 64 m/s |
+| pass | the bolts leave a ship at full speed behind | 63 blocks ahead at 64 m/s |
 | pass | full thrust towards the Moon leaves orbit |  |
 | pass | the ship comes along |  |
 | pass | the course computer holds the way without a hand on the view | -0.0 |
-| pass | arrives above the Moon in the ship | -107.0 638.5 592.9 |
-| pass | lands on the Moon | 84.8 75.0 282.4 |
-| pass | ground to ground | 46 s: orbit after 13 s, between the worlds 19 s, top speed 200 m/s |
+| pass | arrives above the Moon in the ship | -106.6 636.0 592.4 |
+| pass | lands on the Moon | 85.2 74.0 281.8 |
+| pass | ground to ground | 47 s: orbit after 13 s, between the worlds 20 s, top speed 200 m/s |
 | pass | air and health untouched without a suit | 20.0, 300 |
 | pass | advancement granted |  |
 | pass | aboard above the Moon |  |
 | pass | climbing leads home |  |
-| pass | the computer flies the ship home | 17 s |
+| pass | the computer flies the ship home | 18 s |
 | pass | in orbit in the ship |  |
-| pass | back on Earth, unharmed | 206.9 62.8 -20.6 |
+| pass | back on Earth, unharmed | 209.7 62.8 -24.8 |
 | pass | needs room | 0 |
 | pass | set down | 1 |
 | pass | the Mammoth does not fit in |  |
 | pass | the MK 3 does |  |
 | pass | weapons stay silent aboard | 100000 |
-| pass | a game saved in flight goes on in flight | -1.6 -0.3 6.5 / 0.5 -1.5 6.5 |
+| pass | a game saved in flight goes on in flight | -1.6 -0.4 6.5 / 0.5 -1.6 6.5 |
 | pass | one ship, not two | 1 |
 | pass | the flight key bails out |  |
-| pass | a flying suit takes over | 0.5 -1.3 6.5 |
+| pass | a flying suit takes over | 0.5 -1.2 6.5 |
 | pass | the empty ship lands by itself |  |
 | pass | floats on water | -57.1 |
 | pass | nobody drowns in the cockpit | 300 |
 | pass | never out of the ship | 0 |
-| pass | flies on where the land is still being made | 0 of 700 ticks slow, 333 over land not there yet, 2380 blocks at up to 64 m/s |
+| pass | flies on where the land is still being made | 0 of 700 ticks slow, 117 over land not there yet, 2367 blocks at up to 64 m/s |
 | pass | the server kept up | 0.0 |
-| pass | comes down onto the new land | -2344.6 62.8 628.4 |
+| pass | comes down onto the new land | -2332.0 62.9 625.0 |
 | pass | the crew is unharmed |  |
-| pass | the crew stays aboard when the server stands still for 1 s | 0 ticks outside, 272 blocks further |
-| pass | the crew stays aboard when the server stands still for 3 s | 0 ticks outside, 432 blocks further |
-| pass | the crew stays aboard when the server stands still for 6 s | 0 ticks outside, 592 blocks further |
-| pass | the server kept up | 0.5 |
+| pass | the crew stays aboard when the server stands still for 1 s | 0 ticks outside, 256 blocks further |
+| pass | the crew stays aboard when the server stands still for 3 s | 0 ticks outside, 384 blocks further |
+| pass | the crew stays aboard when the server stands still for 6 s | 0 ticks outside, 576 blocks further |
+| pass | the server kept up | 0.6 |
 | pass | the crew is unharmed |  |
 | pass | never out of the ship | 0 |
-| pass | flies on where the land is still being made | 11 of 700 ticks slow, 2 over land not there yet, 2277 blocks at up to 64 m/s |
-| pass | pictures per second | 158 in the middle, 87 at worst, 1816 of 2147 MB |
+| pass | flies on where the land is still being made | 0 of 700 ticks slow, 0 over land not there yet, 2362 blocks at up to 64 m/s |
+| pass | pictures per second | 111 in the middle, 87 at worst, 1829 of 2147 MB |
 | pass | the server kept up | 0.0 |
-| pass | comes down onto the new land | -2248.8 62.8 602.7 |
+| pass | comes down onto the new land | -2330.9 62.8 624.7 |
 | pass | the crew is unharmed |  |
 
 ### Armor Bay and Jim
@@ -855,7 +917,7 @@ What can be done: close fractures, Spatial Anchors, Reality Stabilizer, Earthbre
 | pass | it belongs to whoever built it | TestPilot |
 | pass | using it with a suit on puts the suit away | MK_3 |
 | pass | the parts fly off the body | RETURN |
-| pass | it charges and repairs | 58% 100% |
+| pass | it charges and repairs | 57% 100% |
 | pass | sneaking opens the inside view |  |
 | pass | using it without a suit puts the suit on | PREHENSILE |
 | pass | complete after that | 6 |
@@ -894,9 +956,9 @@ What can be done: close fractures, Spatial Anchors, Reality Stabilizer, Earthbre
 | pass | "jim call mk 44" | The MK 44 has not been researched yet. |
 | pass | "jim status" | 1 of 2 bays holds a suit: |
 | pass | using the earpiece shows the stored suits |  |
-| pass | its button calls a suit | CANOPY |
+| pass | its button calls a suit | PREHENSILE |
 | pass | a suit that is called off goes back to its bay | Understood. The MK 2 is going back. |
-| pass | it is a coin toss which way it comes | 30 canopy, 30 in parts |
+| pass | it is a coin toss which way it comes | 31 canopy, 29 in parts |
 | pass | under a roof it comes in parts | No room to land here. I am sending the MK 3 in parts. Hold out your arms. |
 | pass | skipping puts it on at once | 6 |
 | pass | "jim call mk 42" | You are already wearing the MK 3. Tell me to send it back first. |
@@ -905,31 +967,31 @@ What can be done: close fractures, Spatial Anchors, Reality Stabilizer, Earthbre
 | pass | a suit comes from another world | Sending the MK 85 in parts. Hold out your arms. |
 | pass | and is complete | 6 |
 | pass | and goes back there |  |
-| pass | whoever falls is caught in mid-air | 6 worn at 142.1 |
-| pass | and lives | 20.0 at 139.9 |
+| pass | whoever falls is caught in mid-air | 6 worn at 135.7 |
+| pass | and lives | 20.0 at 135.6 |
 | pass | it goes back | RETURN |
 
 ### Distant land and curvature
 
 | Result | Check | Measured |
 |---|---|---|
-| pass | the land arrives | 100 % after 3.3 s |
+| pass | the land arrives | 100 % after 1.5 s |
 | pass | the programs of the mod work here | 2 |
 | pass | below 500 the edge of the world lies far behind the last land one sees (16 km) | 37510.4 |
 | pass | above, it is the face of a cube | 8192.0 |
-| pass | the land arrives | 100 % after 2.5 s |
+| pass | the land arrives | 100 % after 2.7 s |
 | pass | the programs of the mod work here | 0 |
 | pass | below 500 the edge of the world lies far behind the last land one sees (16 km) | 37510.4 |
 | pass | above, it is the face of a cube | 8192.0 |
 | pass | on the Moon |  |
-| pass | the land of the Moon arrives | 97 % after 18.8 s |
+| pass | the land of the Moon arrives | 99 % after 5.9 s |
 | pass | the programs of the mod work here |  |
-| pass | level 0 is quick | 14 ms per tile |
-| pass | level 1 is quick | 39 ms per tile |
-| pass | level 2 is quick | 28 ms per tile |
-| pass | level 3 is quick | 28 ms per tile |
-| pass | level 4 is quick | 31 ms per tile |
-| pass | level 5 is quick | 32 ms per tile |
+| pass | level 0 is quick | 15 ms per tile |
+| pass | level 1 is quick | 26 ms per tile |
+| pass | level 2 is quick | 27 ms per tile |
+| pass | level 3 is quick | 34 ms per tile |
+| pass | level 4 is quick | 25 ms per tile |
+| pass | level 5 is quick | 31 ms per tile |
 | pass | the ground is where the generator puts it | 126 of 144 within 3 blocks, mean error 2.4 |
 
 ### Light, shadows and clouds
@@ -950,14 +1012,14 @@ What can be done: close fractures, Spatial Anchors, Reality Stabilizer, Earthbre
 | pass | no picture went wrong |  |
 | pass | no picture went wrong |  |
 | pass | the light of the mod is on |  |
-| pass | fast enough at level 0, 12 chunks | 702 fps |
-| pass | fast enough at level 1, 12 chunks | 315 fps |
-| pass | fast enough at level 2, 12 chunks | 284 fps |
-| pass | fast enough at level 3, 12 chunks | 246 fps |
-| pass | fast enough at level 0, 24 chunks | 744 fps |
-| pass | fast enough at level 1, 24 chunks | 300 fps |
-| pass | fast enough at level 2, 24 chunks | 269 fps |
-| pass | fast enough at level 3, 24 chunks | 232 fps |
+| pass | fast enough at level 0, 12 chunks | 647 fps |
+| pass | fast enough at level 1, 12 chunks | 317 fps |
+| pass | fast enough at level 2, 12 chunks | 285 fps |
+| pass | fast enough at level 3, 12 chunks | 248 fps |
+| pass | fast enough at level 0, 24 chunks | 669 fps |
+| pass | fast enough at level 1, 24 chunks | 303 fps |
+| pass | fast enough at level 2, 24 chunks | 272 fps |
+| pass | fast enough at level 3, 24 chunks | 238 fps |
 
 ### Fit of the suits and suit-up
 
@@ -973,59 +1035,63 @@ What can be done: close fractures, Spatial Anchors, Reality Stabilizer, Earthbre
 | pass | MK 44 stands at ease | swing 0.0, using false, attack key false |
 | pass | MK 50 stands at ease | swing 0.0, using false, attack key false |
 | pass | MK 85 stands at ease | swing 0.0, using false, attack key false |
-| pass | mk_1: skin is gone once the under-layer has closed | bare 100351, closed after sample 1, skin pixels 185 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0  |
+| pass | MK 100 stands at ease | swing 0.0, using false, attack key false |
+| pass | mk_1: skin is gone once the under-layer has closed | bare 101566, closed after sample 1, skin pixels 467 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0  |
 | pass | mk_1: no skin or armour pokes through in any pose | most skin pixels 0, wide arms |
 | pass | mk_1: own arm is fully armoured |  |
-| pass | mk_2: skin is gone once the under-layer has closed | bare 90577, closed after sample 1, skin pixels 396 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0  |
+| pass | mk_2: skin is gone once the under-layer has closed | bare 92305, closed after sample 2, skin pixels 418 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0  |
 | pass | mk_2: no skin or armour pokes through in any pose | most skin pixels 0, slim arms |
 | pass | mk_2: own arm is fully armoured |  |
-| pass | mk_3: skin is gone once the under-layer has closed | bare 93150, closed after sample 1, skin pixels 411 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0  |
+| pass | mk_3: skin is gone once the under-layer has closed | bare 100620, closed after sample 1, skin pixels 343 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0  |
 | pass | mk_3: no skin or armour pokes through in any pose | most skin pixels 0, wide arms |
 | pass | mk_3: own arm is fully armoured |  |
-| pass | mk_4: skin is gone once the under-layer has closed | bare 91795, closed after sample 1, skin pixels 46760 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0  |
+| pass | mk_4: skin is gone once the under-layer has closed | bare 91077, closed after sample 1, skin pixels 602 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0  |
 | pass | mk_4: no skin or armour pokes through in any pose | most skin pixels 0, slim arms |
 | pass | mk_4: own arm is fully armoured |  |
-| pass | mk_5: skin is gone once the under-layer has closed | bare 98882, closed after sample 0, skin pixels 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0  |
+| pass | mk_5: skin is gone once the under-layer has closed | bare 101971, closed after sample 1, skin pixels 532 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0  |
 | pass | mk_5: no skin or armour pokes through in any pose | most skin pixels 0, wide arms |
 | pass | mk_5: own arm is fully armoured |  |
-| pass | mk_42: skin is gone once the under-layer has closed | bare 90640, closed after sample 1, skin pixels 323 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0  |
+| pass | mk_42: skin is gone once the under-layer has closed | bare 91304, closed after sample 1, skin pixels 383 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0  |
 | pass | mk_42: no skin or armour pokes through in any pose | most skin pixels 0, slim arms |
 | pass | mk_42: own arm is fully armoured |  |
-| pass | mk_43: skin is gone once the under-layer has closed | bare 100530, closed after sample 1, skin pixels 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0  |
+| pass | mk_43: skin is gone once the under-layer has closed | bare 92231, closed after sample 1, skin pixels 682 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0  |
 | pass | mk_43: no skin or armour pokes through in any pose | most skin pixels 0, wide arms |
 | pass | mk_43: own arm is fully armoured |  |
-| pass | mk_44: skin is gone once the under-layer has closed | bare 90800, closed after sample 0, skin pixels 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0  |
+| pass | mk_44: skin is gone once the under-layer has closed | bare 93091, closed after sample 0, skin pixels 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0  |
 | pass | mk_44: no skin or armour pokes through in any pose | most skin pixels 0, slim arms |
 | pass | mk_44: own arm is fully armoured |  |
-| pass | mk_50: skin is gone once the under-layer has closed | bare 88443, closed after sample 4, skin pixels 58766 56349 50057 1685 0 0 0 0 0 0 0 0 0 0 0 0  |
+| pass | mk_50: skin is gone once the under-layer has closed | bare 99182, closed after sample 7, skin pixels 80725 66357 52969 43566 13377 8622 44 0 0 0 0 0 0 0 0 0  |
 | pass | mk_50: no skin or armour pokes through in any pose | most skin pixels 0, wide arms |
 | pass | mk_50: own arm is fully armoured |  |
-| pass | mk_85: skin is gone once the under-layer has closed | bare 90605, closed after sample 6, skin pixels 61610 60492 40089 34318 1785 4 0 0 0 0 0 0 0 0 0 0  |
+| pass | mk_85: skin is gone once the under-layer has closed | bare 90634, closed after sample 7, skin pixels 62448 61365 51318 42914 11711 6492 13 0 0 0 0 0 0 0 0 0  |
 | pass | mk_85: no skin or armour pokes through in any pose | most skin pixels 0, slim arms |
 | pass | mk_85: own arm is fully armoured |  |
+| pass | mk_100: skin is gone once the under-layer has closed | bare 99810, closed after sample 8, skin pixels 65701 62212 48043 43273 16945 13667 430 0 0 0 0 0 0 0 0 0  |
+| pass | mk_100: no skin or armour pokes through in any pose | most skin pixels 0, wide arms |
+| pass | mk_100: own arm is fully armoured |  |
 
 ### Space
 
 | Result | Check | Measured |
 |---|---|---|
-| pass | the server charts the world quickly | 4753 ms |
-| pass | the server charts the world quickly | 6259 ms |
-| pass | in flight | 145.0 |
-| pass | an MK 3 reaches space on its own | 24 s, 99769 → 73483 SE |
-| pass | keeps drifting without thrust | 32.3 → 22.5 |
+| pass | the server charts the world quickly | 4354 ms |
+| pass | the server charts the world quickly | 3547 ms |
+| pass | in flight | 132.1 |
+| pass | an MK 3 reaches space on its own | 26 s, 99872 → 71354 SE |
+| pass | keeps drifting without thrust | 33.0 → 22.8 |
 | pass | hover holds position | 0.0 |
 | pass | air stays in the sealed suit |  |
 | pass | advancement granted |  |
-| pass | takes off again from free fall in space | 1075.5 |
+| pass | takes off again from free fall in space | 1058.4 |
 | pass | back on the ground unharmed | 69.0, 20.0 |
 | pass | almost weightless in space | 0.0 of 0.0 |
-| pass | without a suit the air runs out | -4 |
-| pass | sinks slowly | 4.9 m/s |
+| pass | without a suit the air runs out | 2 |
+| pass | sinks slowly | 4.7 m/s |
 | pass | and then the vacuum hurts | 12.8 |
 | pass | a sealed suit protects | 20.0 |
 | pass | an open faceplate or stored suit does not | -16 |
 | pass | the MK 1 is not space-worthy | 16 |
-| pass | still in space after reloading the world | 1194.6 |
+| pass | still in space after reloading the world | 1194.5 |
 | pass | the Nether has no space above it | 0.0 |
 | pass | normal weight below | 0.0 |
 | pass | normal weight after a respawn | 0.0 |
@@ -1039,23 +1105,23 @@ What can be done: close fractures, Spatial Anchors, Reality Stabilizer, Earthbre
 |---|---|---|
 | pass | the world is not called experimental | Stable |
 | pass | in deep space |  |
-| pass | in flight in orbit | 1248.0 |
+| pass | in flight in orbit | 1201.0 |
 | pass | the burn starts the journey |  |
 | pass | keeps its speed through the change of worlds | 74 m/s, 20 s to here, 199986 → 199986 SE |
-| pass | in flight | 1107.5 |
-| pass | arrives at the Moon | (-111.1, 636.3, 599.5) |
+| pass | in flight | 1172.1 |
+| pass | arrives at the Moon | (-110.5, 634.0, 598.6) |
 | pass | no loading screen | null |
-| pass | still flying | (-101.1, 629.0, 583.3) |
-| pass | hover holds above the Moon | 0.1 |
+| pass | still flying | (-103.0, 614.6, 586.5) |
+| pass | hover holds above the Moon | 0.0 |
 | pass | landed unharmed with air | 20.0, 300 |
 | pass | advancement granted |  |
-| pass | in flight | 503.2 |
+| pass | in flight | 476.3 |
 | pass | climbing away from the Moon starts the way home | 0.9 |
 | pass | flies on after the change of worlds | 92.7 |
-| pass | in flight in orbit | 1248.4 |
+| pass | in flight in orbit | 1248.3 |
 | pass | leaves from a place of the pilot's own |  |
 | pass | back in orbit |  |
-| pass | above the place of departure | (699.9, 1408.5, -417.0) |
+| pass | above the place of departure | (695.8, 1403.4, -410.3) |
 | pass | still flying |  |
 | pass | weight is normal again below | 0.0 |
 
@@ -1063,15 +1129,15 @@ What can be done: close fractures, Spatial Anchors, Reality Stabilizer, Earthbre
 
 | Result | Check | Measured |
 |---|---|---|
-| pass | the view of the land costs little | 128 frames per second |
+| pass | the view of the land costs little | 342 frames per second |
 | pass | lunar_landing_site stands where the scanner says | class_2338{x=94, y=73, z=20} |
 | pass | lunar_research_station stands where the scanner says | class_2338{x=234, y=97, z=-364} |
 | pass | lunar_foundry stands where the scanner says | class_2338{x=104, y=74, z=216} |
 | pass | helium-3 grows in the cave below the pit | 31 crystals |
 | pass | a sixth of the weight | 0.0 |
-| pass | jumps high and long | 4.3 blocks, 2.7 s |
-| pass | no air without a suit | 0 |
-| pass | 14 blocks of fall do no harm | 16.3 → 15.9 |
+| pass | jumps high and long | 3.4 blocks, 2.2 s |
+| pass | no air without a suit | -12 |
+| pass | 14 blocks of fall do no harm | 18.0 → 18.9 |
 | pass | a life support unit gives air to breathe | 300 |
 | pass | a bed with air around it becomes the place to come back to | class_2338{x=97, y=74, z=36} |
 | pass | back on the Moon after dying there | (96.5, 74.0, 34.5) |
@@ -1083,11 +1149,13 @@ What can be done: close fractures, Spatial Anchors, Reality Stabilizer, Earthbre
 | pass | /locate finds a lunar_foundry | class_2338{x=96, y=0, z=208}, scanner class_2338{x=104, y=74, z=216} |
 | pass | the facility has supplies and air | 8 containers, 2 with loot, 1 units |
 | pass | ores in the ground | 1576 titanium, 4459 ice, 138 diamond in 25 chunks |
-| pass | a sealed suit has air | 92 → 300 |
+| pass | a sealed suit has air | 0 → 248 |
 | pass | a respawn without a bed leads home with normal weight |  |
-| pass | coasts on without thrust and sinks slowly | 17.6 → 11.4 m/s, sinking 2.6 |
-| pass | hover stops | 0.1 |
+| pass | coasts on without thrust and sinks slowly | 17.6 → 11.3 m/s, sinking 2.5 |
+| pass | hover stops | 0.0 |
 | pass | the Mammoth is heavier here too | 0.0 and 0.0 |
+| pass | every jump on the Moon is taken | 12 of 12 |
+| pass | running out of air does not change the speed of a jump | 0 of 12 changed |
 
 ### Suit-up at the gantry, MK 1 to MK 4
 
@@ -1100,7 +1168,7 @@ What can be done: close fractures, Spatial Anchors, Reality Stabilizer, Earthbre
 | pass | the sequence ends | 999 |
 | pass | complete suit | 6 |
 | pass | gantry is free again | IDLE |
-| pass | the view points out of the gantry | -1.9E-12 |
+| pass | the view points out of the gantry | -4.0E-12 |
 | pass | the pilot can move again |  |
 | pass | gantry is ready | COMPLETE |
 | pass | the sequence starts |  |
@@ -1118,7 +1186,7 @@ What can be done: close fractures, Spatial Anchors, Reality Stabilizer, Earthbre
 | pass | the sequence ends | 999 |
 | pass | complete suit | 6 |
 | pass | gantry is free again | IDLE |
-| pass | the view points out of the gantry | 1.3E-7 |
+| pass | the view points out of the gantry | -2.7E-11 |
 | pass | the pilot can move again |  |
 | pass | gantry is ready | COMPLETE |
 | pass | the sequence starts |  |
@@ -1136,7 +1204,7 @@ What can be done: close fractures, Spatial Anchors, Reality Stabilizer, Earthbre
 | pass | the sequence ends | 999 |
 | pass | complete suit | 6 |
 | pass | gantry is free again | IDLE |
-| pass | the view points out of the gantry | -2.0E-9 |
+| pass | the view points out of the gantry | -5.3E-14 |
 | pass | the pilot can move again |  |
 | pass | gantry is ready | COMPLETE |
 | pass | the sequence starts |  |
@@ -1154,7 +1222,7 @@ What can be done: close fractures, Spatial Anchors, Reality Stabilizer, Earthbre
 | pass | the sequence ends | 999 |
 | pass | complete suit | 6 |
 | pass | gantry is free again | IDLE |
-| pass | the view points out of the gantry | 1.8E-6 |
+| pass | the view points out of the gantry | 2.3E-8 |
 | pass | the pilot can move again |  |
 | pass | gantry is ready | COMPLETE |
 | pass | the sequence starts |  |
@@ -1220,15 +1288,15 @@ What can be done: close fractures, Spatial Anchors, Reality Stabilizer, Earthbre
 | pass | the height falls steadily | 0.0 |
 | pass | it lands | OPENING |
 | pass | it waits open | READY |
-| pass | no block has changed at the landing site | class_2338{x=218, y=64, z=-179} |
+| pass | no block has changed at the landing site | class_2338{x=225, y=63, z=-193} |
 | pass | a pod is on its way | APPROACH |
 | pass | nothing is worn while it falls | 0 |
 | pass | it waits open | READY |
 | pass | walking into it starts the boarding |  |
 | pass | a complete Mammoth is worn at the end | 6 |
-| pass | the view points out of the capsule | -178.5 |
+| pass | the view points out of the capsule | -179.9 |
 | pass | the empty shell leaves | DEPARTING |
-| pass | it flies | -53.9 |
+| pass | it flies | -53.5 |
 | pass | a delivery goes on after leaving the world | APPROACH |
 | pass | and still lands | READY |
 | pass | a pod that is removed returns its suit to orbit |  |
@@ -1244,7 +1312,7 @@ What can be done: close fractures, Spatial Anchors, Reality Stabilizer, Earthbre
 | pass | gantry item consumed in survival |  |
 | pass | generator screen opens |  |
 | pass | flux core generates | 300 SE/t |
-| pass | power flows generator → cable → gantry | gantry 39000 |
+| pass | power flows generator → cable → gantry | gantry 39300 |
 | pass | gantry screen opens on click |  |
 | pass | suit row selects on the server | MK_3 |
 | pass | locked suit does not start | IDLE |
@@ -1258,22 +1326,22 @@ What can be done: close fractures, Spatial Anchors, Reality Stabilizer, Earthbre
 | pass | progress 2 | CHEST 0.3 |
 | pass | progress 3 | CHEST 0.4 |
 | pass | progress survives leaving the world | ARMS 0.5 → ARMS 0.6 |
-| pass | progress 4 | LEGS 0.7 |
-| pass | progress 5 | LEGS 0.8 |
+| pass | progress 4 | ARMS 0.6 |
+| pass | progress 5 | LEGS 0.7 |
 | pass | assembly completes | COMPLETE |
 | pass | six finished components on the platform | 6 |
 | pass | the arms put it on piece by piece | 0 so far |
 | pass | suit up puts the suit on | MK_2 |
 | pass | client sees the worn suit |  |
 | pass | gantry is free again | IDLE |
-| pass | energy was drawn | 71100 before (with storage), 98280 in the gantry now |
+| pass | energy was drawn | 71100 before (with storage), 97380 in the gantry now |
 | pass | gantry places all parts from one item | 48 of 48 |
 | pass | gantry item consumed in survival |  |
 | pass | generator screen opens |  |
 | pass | flux core generates | 300 SE/t |
-| pass | power flows generator → cable → gantry | gantry 39600 |
-| pass | storage collects the surplus | 18000 |
-| pass | storage feeds the gantry when the generator is gone | storage 18000 → 0, gantry 18000 |
+| pass | power flows generator → cable → gantry | gantry 39300 |
+| pass | storage collects the surplus | 18300 |
+| pass | storage feeds the gantry when the generator is gone | storage 18300 → 0, gantry 18300 |
 | pass | assembly waits when power runs out | NO_POWER at 0.0 |
 | pass | assembly continues when power returns | RUNNING |
 | pass | cancel returns every item | 57 of 57 |
@@ -1281,14 +1349,14 @@ What can be done: close fractures, Spatial Anchors, Reality Stabilizer, Earthbre
 | pass | game keeps running after removal |  |
 | pass | every suit after the MK 1 needs research first |  |
 | pass | nine accept exactly their recipe and refuse one item less, the MK 1 only its forged parts |  |
-| pass | all ten suits are built with six components each |  |
+| pass | all eleven suits are built with six components each |  |
 | pass | the pilot can wear each of them |  |
 
 ### Machines
 
 | Result | Check | Measured |
 |---|---|---|
-| pass | meshes loaded | 38 |
+| pass | meshes loaded | 39 |
 | pass | generator accepts a core |  |
 | pass | storage screen |  |
 | pass | fabricator screen |  |
@@ -1306,18 +1374,18 @@ What can be done: close fractures, Spatial Anchors, Reality Stabilizer, Earthbre
 
 | Result | Check | Measured |
 |---|---|---|
-| pass | all 96 recipe files load | 96 |
+| pass | all 98 recipe files load | 98 |
 | pass | crafting table opens |  |
 | pass | crafting recipes made in the crafting table: 40 |  |
 | pass | fabricator recipes fit the input slots |  |
 | pass | fabricator recipes manufactured: 22 |  |
 | pass | furnace recipes smelted: 14 |  |
-| pass | E-417 has its ore in new terrain, and the ore drops its crystal | [orbitwright:cinder_rock, orbitwright:ember_ore, orbitwright:ash, orbitwright:ember_crystal] |
-| pass | E-088 has its ore in new terrain, and the ore drops its crystal | [orbitwright:lumen_ore, orbitwright:lumen_cap, orbitwright:lumen_moss, orbitwright:lumen_stem, orbitwright:lumen_spore, orbitwright:viridian_rock] |
-| pass | E-1206 has its ore in new terrain, and the ore drops its crystal | [orbitwright:cryon_ore, orbitwright:rime_rock, orbitwright:cryon_crystal] |
-| pass | E-733 has its ore in new terrain, and the ore drops its crystal | [orbitwright:raw_titanium, orbitwright:prism_ore, orbitwright:prismite, orbitwright:prism_crystal, orbitwright:titanium_ore, orbitwright:prism_sand] |
-| pass | everything is obtainable in survival, all ten suits buildable |  |
-| pass | ores generate in new terrain (49 chunks) | {deepslate_palladium_ore=421, deepslate_titanium_ore=856, palladium_ore=24, titanium_ore=715} |
+| pass | E-417 has its ore in new terrain, and the ore drops its crystal | [orbitwright:ember_ore, orbitwright:cinder_rock, orbitwright:ash, orbitwright:ember_crystal] |
+| pass | E-088 has its ore in new terrain, and the ore drops its crystal | [orbitwright:lumen_ore, orbitwright:lumen_spore, orbitwright:lumen_cap, orbitwright:lumen_stem, orbitwright:lumen_moss, orbitwright:viridian_rock] |
+| pass | E-1206 has its ore in new terrain, and the ore drops its crystal | [orbitwright:cryon_crystal, orbitwright:rime_rock, orbitwright:cryon_ore] |
+| pass | E-733 has its ore in new terrain, and the ore drops its crystal | [orbitwright:titanium_ore, orbitwright:raw_titanium, orbitwright:prism_ore, orbitwright:prism_crystal, orbitwright:prismite, orbitwright:prism_sand] |
+| pass | everything is obtainable in survival, all eleven suits buildable |  |
+| pass | ores generate in new terrain (49 chunks) | {deepslate_palladium_ore=421, deepslate_titanium_ore=856, palladium_ore=24, titanium_ore=712} |
 | pass | ore drops raw metal, needs a proper pickaxe |  |
 | pass | blocks from the Moon drop what they should |  |
 
@@ -1331,19 +1399,19 @@ What can be done: close fractures, Spatial Anchors, Reality Stabilizer, Earthbre
 | pass | Space ascends | 13.0 |
 | pass | holds altitude without input | 0.0 |
 | pass | W accelerates smoothly to cruise speed | 3.8 → 18.3 m/s |
-| pass | sprint key boosts | 35.6 m/s |
-| pass | momentum fades gradually | 21.7 → 12.3 → 0.2 |
+| pass | sprint key boosts | 36.1 m/s |
+| pass | momentum fades gradually | 20.7 → 11.7 → 0.2 |
 | pass | looking up while flying forward climbs | 6.8 |
 | pass | hover mode toggles |  |
 | pass | strafing works in hover | 4.1 |
-| pass | flight uses energy | 99927 → 94924 |
+| pass | flight uses energy | 99927 → 95131 |
 | pass | Shift descends to a controlled landing | flying false, health 20.0 → 20.0 |
 | pass | normal walking after landing | 4.5 |
-| pass | emergency thrusters stop a fall | y -30.4 health 20.0 flying true |
+| pass | emergency thrusters stop a fall | y -43.1 health 20.0 flying true |
 | pass | Z takes over from them instead of switching off | true |
-| pass | empty reactor shuts the suit down | energy 61 |
-| pass | suit restarts after recharging | energy 4804 |
-| pass | every suit flies in creative, with its own speed | mk_1 11.8  mk_2 33.3  mk_3 32.2  mk_4 34.5  mk_5 21.0  mk_42 37.9  mk_43 41.5  mk_44 15.7  mk_50 47.4  mk_85 54.5   |
+| pass | empty reactor shuts the suit down | energy 64 |
+| pass | suit restarts after recharging | energy 4808 |
+| pass | every suit flies in creative, with its own speed | mk_1 10.3  mk_2 33.3  mk_3 32.2  mk_4 34.5  mk_5 21.0  mk_42 37.9  mk_43 41.5  mk_44 15.8  mk_50 47.4  mk_85 54.5  mk_100 58.6   |
 
 ### Weapons and abilities
 
@@ -1352,20 +1420,20 @@ What can be done: close fractures, Spatial Anchors, Reality Stabilizer, Earthbre
 | pass | no suit, no pulsar |  |
 | pass | helmet switches the HUD on |  |
 | pass | target lock |  |
-| pass | right pulsar: visible bolt, damage, energy | bolts 1, health 1000.0 → 991.4, energy 100000 → 99852 |
+| pass | right pulsar: visible bolt, damage, energy | bolts 1, health 1000.0 → 992.0, energy 100000 → 99880 |
 | pass | holding charges the left hand |  |
-| pass | charged shot hits harder | 8.5 vs 24.0 |
+| pass | charged shot hits harder | 8.0 vs 24.0 |
 | pass | corebeam fires after charging |  |
-| pass | corebeam damage and heavy energy use | 920.5 → 860.5, energy 96659 → 75014 |
+| pass | corebeam damage and heavy energy use | 921.6 → 861.6, energy 100000 → 76128 |
 | pass | pulsars break blocks in the world | 9 blocks |
-| pass | special mk_1 | FLAMETHROWER, dummy 1000.0 → 982.0, energy 12000 → 11199 |
-| pass | special mk_2 | AFTERBURNER moved 10.9, dummy 1000.0 → 1000.0, energy 60000 → 56330 |
+| pass | special mk_1 | FLAMETHROWER, dummy 1000.0 → 982.0, energy 12000 → 11393 |
+| pass | special mk_2 | AFTERBURNER moved 18.3, dummy 1000.0 → 1000.0, energy 60000 → 55115 |
 | pass | special mk_3 | MISSILES, dummy 1000.0 → 979.6, energy 100000 → 94336 |
-| pass | special mk_4 | WRIST_LASER, dummy 1000.0 → 976.0, energy 140000 → 138641 |
+| pass | special mk_4 | WRIST_LASER, dummy 1000.0 → 976.0, energy 140000 → 138822 |
 | pass | special mk_5 | SUITCASE folded true unfolded true, dummy 1000.0 → 1000.0, energy 50000 → 50000 |
 | pass | special mk_42 | DISPATCH worn 0 then 6, dummy 1000.0 → 995.0, energy 160000 → 160000 |
 | pass | special mk_43 | SENTRY, dummy 1000.0 → 988.0, energy 200000 → 200000 |
-| pass | special mk_44 | GROUND_SLAM, dummy 1000.0 → 990.5, energy 400000 → 394004 |
+| pass | special mk_44 | GROUND_SLAM, dummy 1000.0 → 990.5, energy 400000 → 394029 |
 | pass | special mk_50 | NANO_SHIELD health 20.0 → 20.0, dummy 1000.0 → 1000.0, energy 350000 → 348139 |
 | pass | special mk_85 | ENERGY_BLADE melee 11.0 → 20.0, dummy 1000.0 → 1000.0, energy 600000 → 600000 |
 | pass | open faceplate hides the HUD |  |
@@ -1386,14 +1454,14 @@ What can be done: close fractures, Spatial Anchors, Reality Stabilizer, Earthbre
 | pass | done closes and saves | null |
 | pass | settings survive on disk | 2.6 / 2.6 |
 | pass | setting: flight speed | 18.6 → 9.3 |
-| pass | setting: weapon damage | 9.0 → 18.1 |
+| pass | setting: weapon damage | 8.5 → 18.1 |
 | pass | setting: reactor capacity | 100000 → 200000 |
 | pass | setting: energy consumption | 1000 → 500 |
-| pass | setting: reactor recharge | 96807 → 96807 → 98847 |
-| pass | MK 85 absorbs lightning | 200420 → 600000, health 20.0 |
+| pass | setting: reactor recharge | 96861 → 96861 → 98901 |
+| pass | MK 85 absorbs lightning | 200350 → 600000, health 20.0 |
 | pass | gold-titanium suit does not freeze |  |
 | pass | MK 2 ices up and its thrusters fail | icing true, fell true |
-| pass | MK 2 restarts once it has thawed | y -33.6, health 20.0 |
+| pass | MK 2 restarts once it has thawed | y -34.7, health 20.0 |
 
 ### Damage, death, saving, nanotech
 
@@ -1402,7 +1470,7 @@ What can be done: close fractures, Spatial Anchors, Reality Stabilizer, Earthbre
 | pass | armor protects | 8.0 → 1.6 |
 | pass | components wear down |  |
 | pass | enhanced strength: melee, speed, mining | melee 1.0 → 7.5, stone 150 → 75 ticks |
-| pass | worn suit and reactor charge survive a reload | 140096 → 141636 |
+| pass | worn suit and reactor charge survive a reload | 140057 → 141856 |
 | pass | client knows the suit after a reload |  |
 | pass | nanotech retracts into the housing and returns | armor 30.0 → 0.0 |
 | pass | dispatched sections come back on recall | worn 0, then player item item item item / inventory 2, then worn 6 |
@@ -1415,7 +1483,7 @@ What can be done: close fractures, Spatial Anchors, Reality Stabilizer, Earthbre
 |---|---|---|
 | pass | second player joins |  |
 | pass | host sees the other player's suit |  |
-| pass | host sees the other player fly | -53.2 |
+| pass | host sees the other player fly | -52.8 |
 | pass | other player's pulsar hits | 1000.0 → 976.0 |
 | pass | host sees the assembly the other player started | 0.2 |
 | pass | host sees the suit the other player parked |  |
@@ -1424,11 +1492,11 @@ What can be done: close fractures, Spatial Anchors, Reality Stabilizer, Earthbre
 | pass | connected to a remote server |  |
 | pass | guest sees the host's suit |  |
 | pass | own suit and energy arrive | 100000 |
-| pass | guest takes off with double jump | -52.9 |
+| pass | guest takes off with double jump | -52.0 |
 | pass | guest lands | -60.0 |
 | pass | guest runs the gantry through its GUI |  |
 | pass | guest parks the suit in the station |  |
-| pass | the other player sees the gantry at work, piece by piece | began true, 0 → 6 in 6 steps |
+| pass | the other player sees the gantry at work, piece by piece | began true, 0 → 6 in 5 steps |
 | pass | the guest really wears it |  |
 | pass | the other player sees the suitcase at work, piece by piece | began true, 0 → 6 in 6 steps |
 | pass | the other player's Mammoth comes down here too | true |
@@ -1442,31 +1510,31 @@ What can be done: close fractures, Spatial Anchors, Reality Stabilizer, Earthbre
 | pass | the Moon arrives on a remote client |  |
 | pass | sees the other player's suit arrive | true |
 | pass | the second seat |  |
-| pass | the passenger rides along at full speed | 1.4 blocks from the middle, up to 85 m/s |
-| pass | the server follows a remote pilot | (-4.5E-14, 185.1, 387.7) |
+| pass | the passenger rides along at full speed | 1.4 blocks from the middle, up to 79 m/s |
+| pass | the server follows a remote pilot | (-4.5E-14, 183.5, 385.0) |
 | pass | the whole crew leaves for the Moon |  |
 | pass | in the same seats |  |
 | pass | with the pilot gone the passenger takes over |  |
 | pass | a call on a remote server puts the suit on | MK_42 |
 | pass | boards |  |
-| pass | the server never pulls the ship back | 0 times, height 156 |
+| pass | the server never pulls the ship back | 0 times, height 155 |
 | pass | flies out of orbit from a remote client |  |
-| pass | and keeps flying there | 9.8 |
+| pass | and keeps flying there | 7.9 |
 
 ### Leaving in the middle of fast travel
 
 | Result | Check | Measured |
 |---|---|---|
-| pass | leaving in the middle of fast travel, seven times | [3, 2, 5, 2, 7, 5, 4] s |
-| pass | leaving in the middle of fast travel, seven times | [8, 4, 5, 3, 4, 4, 3] s |
-| pass | leaving in the middle of fast travel, seven times | [5, 3, 5, 5, 2, 2, 5] s |
-| pass | leaving in the middle of fast travel, seven times | [5, 7, 4, 5, 3, 3, 6] s |
+| pass | leaving in the middle of fast travel, seven times | [3, 5, 5, 2, 5, 5, 1] s |
+| pass | leaving in the middle of fast travel, seven times | [8, 4, 2, 3, 3, 3, 6] s |
+| pass | leaving in the middle of fast travel, seven times | [9, 6, 5, 4, 3, 4, 4] s |
+| pass | leaving in the middle of fast travel, seven times | [7, 5, 4, 4, 3, 3, 5] s |
 
 ### A world from 2.0.0
 
 | Result | Check | Measured |
 |---|---|---|
-| pass | the schedule of incursions begins in the old world | 35885 |
+| pass | the schedule of incursions begins in the old world | 35914 |
 | pass | the other Earths have been added to it |  |
 | pass | an incursion can begin there |  |
 | pass | and a storm | 0.1 |
@@ -1493,6 +1561,17 @@ What can be done: close fractures, Spatial Anchors, Reality Stabilizer, Earthbre
 | pass | the old gantry starts the new sequence |  |
 | pass | and puts the suit on | 6 |
 
+### A world from 4.0.0
+
+| Result | Check | Measured |
+|---|---|---|
+| pass | a world from 1.4.0 opens and the suit is still on | 350000 SE |
+| pass | the suit in the bay is still there | 35 % |
+| pass | the finished suit still hangs in the gantry |  |
+| pass | one can step out of a suit from the older version |  |
+| pass | the old gantry starts the new sequence |  |
+| pass | and puts the suit on | 6 |
+
 ### Installed copy
 
 | Result | Check | Measured |
@@ -1506,15 +1585,15 @@ What can be done: close fractures, Spatial Anchors, Reality Stabilizer, Earthbre
 | Result | Check |
 |---|---|
 | pass | Breaking one gantry block removes all 48 and drops the contents |
-| pass | The charging station stores, charges and returns a suit |
-| pass | The Moon exists on the server: ground at the right height, weightless on the way, a sixth of the weight there, no air |
 | pass | The server starts and holds no client code; every suit has its gantry recipe |
-| pass | All four alternate Earths exist and have ground, the forge knows its ten projects, an incursion is saved and loaded as it was, there is never a second one, and /incursion is there |
+| pass | The charging station stores, charges and returns a suit |
+| pass | All four alternate Earths exist and have ground, the forge knows its eleven projects, an incursion is saved and loaded as it was, there is never a second one, and /incursion is there |
+| pass | The Moon exists on the server: ground at the right height, weightless on the way, a sixth of the weight there, no air |
 | pass | Space above the Overworld: almost weightless, air runs out without a suit, a sealed suit keeps it, both players get the map of the planet |
-| pass | Leaving the server in the middle of a suit-up: the whole suit is there after coming back |
 | pass | Pulsar hits and uses energy; flight switches on and off |
-| pass | Being hit closes the suit at once; dying in the middle of a suit-up loses no piece |
+| pass | Leaving the server in the middle of a suit-up: the whole suit is there after coming back |
 | pass | The shuttle lands without a pilot, protects its crew and takes all of it from world to world |
+| pass | Being hit closes the suit at once; dying in the middle of a suit-up loses no piece |
 | pass | A stored suit is saved with its bay, comes to its owner on a word and to nobody else |
 | pass | A suit one has stepped out of keeps its charge without gaining any, is saved with six components, stays shut for a stranger; breaking the connection halfway through climbing in loses nothing |
 | pass | A powered gantry builds an MK 1 from materials; progress survives saving; the arms put it on the player piece by piece |

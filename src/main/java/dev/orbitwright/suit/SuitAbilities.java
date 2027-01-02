@@ -76,6 +76,7 @@ public final class SuitAbilities {
 		if (r.special) tickHeldSpecial(p, r, l);
 		if (SuitFlag.SENTRY.on(p) && p.age % 16 == 0) tickSentry(p, l);
 		if (r.slamming) tickSlamDive(p, r);
+		if (!r.strands.isEmpty()) tickStrands(p, r, l);
 		SuitType chest = l.type(SuitSlot.CHEST);
 		if (SuitFlag.SPECIAL.on(p) && chest != null && (chest.has(Ability.ENERGY_BLADE) || chest.has(Ability.NANO_SHIELD)) && !SuitManager.consume(p, 14)) {
 			SuitFlag.SPECIAL.set(p, false);
@@ -331,9 +332,91 @@ public final class SuitAbilities {
 				SuitManager.refresh(p);
 				r.specialCooldown = 10;
 			}
+			case STRANDS -> strands(p, r);
 			default -> { }
 		}
 		if (r.specialCooldown > 0 || a == Ability.SUITCASE && Deployments.busy(p) || a == Ability.DISPATCH) dev.orbitwright.quest.QuestEngine.happened(p, "special");
+	}
+
+	/** MK 100: how many it can hold at once, how far it reaches, when the strands have arrived, when they throw, when they are back. */
+	public static final int STRANDS_MOST = 5, STRANDS_RANGE = 18, STRANDS_GRAB = 6, STRANDS_THROW = 36, STRANDS_BACK = 42;
+
+	/** Wires of liquid metal shoot out of the back, seize whatever is in front, drag it close and throw it to the ground. */
+	private static void strands(ServerPlayerEntity p, SuitRuntime r) {
+		List<Integer> found = new ArrayList<>();
+		Integer lock = p.getAttached(ModAttachments.TARGET);
+		if (lock != null && p.getServerWorld().getEntityById(lock) instanceof LivingEntity e && grabs(p, e) && e.distanceTo(p) < STRANDS_RANGE) found.add(lock);
+		if (firstEntity(p, p.getEyePos(), p.getEyePos().add(p.getRotationVector().multiply(STRANDS_RANGE)), .3) instanceof LivingEntity e && grabs(p, e) && p.canSee(e) && !found.contains(e.getId())) found.add(e.getId());
+		for (LivingEntity e : hostiles(p, STRANDS_RANGE, .15)) if (found.size() < STRANDS_MOST && !found.contains(e.getId())) found.add(e.getId());
+		if (found.isEmpty()) {
+			OwNetworking.notice(p, "notice.orbitwright.strands_none", true);
+			r.specialCooldown = 8;
+			return;
+		}
+		if (!pay(p, 36_000)) return;
+		r.strands = List.copyOf(found);
+		r.strandTicks = 0;
+		r.specialCooldown = cooldown(STRANDS_BACK + 50);
+		p.setAttached(ModAttachments.STRANDS, r.strands);
+		SuitFlag.SPECIAL.set(p, true);
+		SuitManager.sound(p, ModSounds.STRANDS, 1f, 1f);
+	}
+
+	/** Nobody is dragged about who could not be hurt as well: no friends, no pets, no players where players cannot fight. */
+	private static boolean grabs(ServerPlayerEntity p, LivingEntity e) {
+		if (!e.isAlive() || e.isTeammate(p) || e instanceof net.minecraft.entity.Tameable pet && p.getUuid().equals(pet.getOwnerUuid())) return false;
+		return !(e instanceof PlayerEntity other) || p.shouldDamagePlayer(other) && !other.getAbilities().invulnerable;
+	}
+
+	private static void tickStrands(ServerPlayerEntity p, SuitRuntime r, SuitLoadout l) {
+		int t = ++r.strandTicks;
+		if (t > STRANDS_BACK || !l.works(SuitSlot.CHEST) || !SuitManager.online(p)) {
+			letGo(p, r);
+			return;
+		}
+		List<Integer> left = new ArrayList<>();
+		Vec3d look = p.getRotationVector(), side = new Vec3d(-look.z, 0, look.x).normalize();
+		float strong = (float) OwConfig.get().pulsarDamage * boost(p);
+		for (int i = 0; i < r.strands.size(); i++) {
+			if (!(p.getServerWorld().getEntityById(r.strands.get(i)) instanceof LivingEntity e) || !e.isAlive() || e.distanceTo(p) > STRANDS_RANGE * 1.6 || t > STRANDS_THROW) continue;
+			left.add(e.getId());
+			if (t < STRANDS_GRAB) continue;
+			boolean light = e.getWidth() < 3 && !(e instanceof net.minecraft.entity.boss.WitherEntity);
+			if (t == STRANDS_GRAB) SuitManager.sound(p, ModSounds.STRANDS_GRAB, .8f, .95f + p.getRandom().nextFloat() * .1f);
+			if (t == STRANDS_THROW) {
+				if (light) e.setVelocity(look.x * .8, -1.5, look.z * .8);
+				hurt(p, e, 12 * strong);
+			} else {
+				if (light) {
+					Vec3d to = p.getEyePos().add(look.multiply(3.4 + .25 * r.strands.size())).add(side.multiply((i - (r.strands.size() - 1) / 2.) * 1.5)).subtract(0, e.getHeight() * .55, 0), v = to.subtract(e.getPos()).multiply(.30);
+					e.setVelocity(v.length() > 1.3 ? v.normalize().multiply(1.3) : v);
+					e.fallDistance = 0;
+				}
+				if ((t - STRANDS_GRAB) % 10 == 0) hurt(p, e, 4 * strong);
+			}
+			e.velocityModified = true;
+		}
+		if (!left.equals(r.strands)) {
+			r.strands = List.copyOf(left);
+			p.setAttached(ModAttachments.STRANDS, r.strands);
+			if (left.isEmpty()) letGo(p, r);
+		}
+	}
+
+	private static void hurt(ServerPlayerEntity p, LivingEntity e, float amount) {
+		Vec3d v = e.getVelocity();
+		e.timeUntilRegen = 0;
+		e.damage(source(p, IMPACT), amount);
+		e.setVelocity(v);
+	}
+
+	/** The strands come back. */
+	static void letGo(ServerPlayerEntity p, SuitRuntime r) {
+		if (r.strandTicks == 0 && r.strands.isEmpty()) return;
+		r.strands = List.of();
+		r.strandTicks = 0;
+		p.removeAttached(ModAttachments.STRANDS);
+		SuitFlag.SPECIAL.set(p, false);
 	}
 
 	private static boolean pay(ServerPlayerEntity p, double cost) {

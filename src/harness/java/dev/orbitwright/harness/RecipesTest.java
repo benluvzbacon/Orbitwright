@@ -38,7 +38,7 @@ final class RecipesTest extends Script {
 			l.sort(Comparator.comparing(r -> r.id().getPath()));
 			return l;
 		});
-		check("all 96 recipe files load", ours.size() == 96, ours.size());
+		check("all 98 recipe files load", ours.size() == 98, ours.size());
 
 		// ---- crafting table, through the real screen
 		cmd("gamemode spectator");                                         // does not fall while the floor is missing
@@ -193,7 +193,7 @@ final class RecipesTest extends Script {
 			for (Item i : Registries.ITEM) if (Registries.ITEM.getId(i).getNamespace().equals(Orbitwright.ID) && !(i instanceof dev.orbitwright.item.SuitPieceItem) && i != ModItems.SUITCASE && !have.contains(i)) l.add("unobtainable " + i);
 			return l;
 		});
-		check("everything is obtainable in survival, all ten suits buildable", missing.isEmpty(), missing);
+		check("everything is obtainable in survival, all eleven suits buildable", missing.isEmpty(), missing);
 
 		// ---- ores generate and drop
 		Map<String, Integer> ores = world(w -> {

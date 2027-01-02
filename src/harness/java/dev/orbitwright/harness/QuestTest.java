@@ -259,7 +259,7 @@ final class QuestTest extends Script {
 		create("quest_pages", true, GameMode.SURVIVAL);
 		cmd("gamerule doMobSpawning false");
 		cmd("tp @s 0.5 -60 0.5 0 0");
-		check("102 quests in 9 chapters", Quests.ALL.size() == 102 && Quests.CHAPTERS.size() == 9, Quests.ALL.size());
+		check("104 quests in 9 chapters", Quests.ALL.size() == 104 && Quests.CHAPTERS.size() == 9, Quests.ALL.size());
 		List<String> bad = new ArrayList<>();
 		Language lang = Language.getInstance();
 		for (Quests.Quest q : Quests.ALL.values()) {

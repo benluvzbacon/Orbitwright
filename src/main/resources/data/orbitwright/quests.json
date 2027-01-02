@@ -2620,6 +2620,64 @@
    ]
   },
   {
+   "id": "living_metal",
+   "chapter": "suits",
+   "icon": "orbitwright:living_metal",
+   "x": 9.2,
+   "y": 2.2,
+   "big": false,
+   "xp": 300,
+   "needs": [
+    "mk_85",
+    "lens"
+   ],
+   "tasks": [
+    {
+     "item": "orbitwright:living_metal",
+     "count": 8
+    }
+   ],
+   "rewards": [
+    {
+     "item": "orbitwright:rift_shard",
+     "count": 2
+    },
+    {
+     "item": "orbitwright:nanites",
+     "count": 24
+    }
+   ]
+  },
+  {
+   "id": "mk_100",
+   "chapter": "suits",
+   "icon": "orbitwright:mk_100_chestplate",
+   "x": 10.9,
+   "y": 0.8,
+   "big": true,
+   "xp": 2000,
+   "needs": [
+    "living_metal"
+   ],
+   "tasks": [
+    {
+     "item": "orbitwright:mk_100_chestplate",
+     "count": 1,
+     "done": "mk_100"
+    }
+   ],
+   "rewards": [
+    {
+     "item": "minecraft:netherite_ingot",
+     "count": 4
+    },
+    {
+     "item": "minecraft:enchanted_golden_apple",
+     "count": 2
+    }
+   ]
+  },
+  {
    "id": "breaker",
    "chapter": "earths",
    "icon": "orbitwright:earthbreaker",

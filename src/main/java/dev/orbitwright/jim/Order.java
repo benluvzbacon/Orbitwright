@@ -34,7 +34,7 @@ public record Order(What what, @Nullable SuitType suit, @Nullable String name, @
 	 */
 	private static final List<Map.Entry<String, SuitType>> NAMES = List.of(Map.entry("mammoth", SuitType.MK_44), Map.entry("heavy( frame)?", SuitType.MK_44), Map.entry("big one", SuitType.MK_44),
 			Map.entry("autonomous", SuitType.MK_42), Map.entry("modular", SuitType.MK_42), Map.entry("suitcase", SuitType.MK_5), Map.entry("briefcase", SuitType.MK_5), Map.entry("case", SuitType.MK_5),
-			Map.entry("ultimate", SuitType.MK_85), Map.entry("flagship", SuitType.MK_85), Map.entry("nanotech", SuitType.MK_50), Map.entry("nano", SuitType.MK_50),
+			Map.entry("ultimate", SuitType.MK_85), Map.entry("flagship", SuitType.MK_85), Map.entry("liquid", SuitType.MK_100), Map.entry("hundred", SuitType.MK_100), Map.entry("nanotech", SuitType.MK_50), Map.entry("nano", SuitType.MK_50),
 			Map.entry("prototype", SuitType.MK_1), Map.entry("scrap", SuitType.MK_1));
 
 	private static final List<Map.Entry<String, String>> WORDS = List.of(Map.entry("forty[ -]two", "42"), Map.entry("forty[ -]three", "43"), Map.entry("forty[ -]four", "44"), Map.entry("fifty", "50"), Map.entry("eighty[ -]five", "85"),

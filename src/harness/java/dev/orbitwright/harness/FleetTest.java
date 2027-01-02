@@ -13,12 +13,12 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
 import net.minecraft.world.GameMode;
 
-/** Ten gantries build all ten suits from exactly their recipe's materials, for a survival player. */
+/** Gantries build all eleven suits from exactly their recipe's materials, for a survival player. */
 final class FleetTest extends Script {
 	private static final SuitType[] SUITS = SuitType.values();
 
 	private static BlockPos at(int i) {
-		return new BlockPos((i % 5 - 2) * 7, -60, i < 5 ? 9 : 20);
+		return new BlockPos((i % 5 - 2) * 7, -60, i < 5 ? 9 : i < 10 ? 20 : 31);
 	}
 
 	@Override
@@ -109,7 +109,7 @@ final class FleetTest extends Script {
 			return b.toString();
 		});
 		shot("complete");
-		check("all ten suits are built with six components each", bad.isEmpty(), bad);
+		check("all eleven suits are built with six components each", bad.isEmpty(), bad);
 		view(Perspective.THIRD_PERSON_FRONT);
 		cmd("tp @s 0.5 -60 0.5 0 0");
 		String worn = "";

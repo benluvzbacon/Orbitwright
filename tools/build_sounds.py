@@ -7,7 +7,7 @@ import json, os
 import numpy as np
 import soundfile as sf
 from scipy.signal import butter, sosfilt
-import multiverse_sounds, workshop_sounds
+import multiverse_sounds, workshop_sounds, liquid_sounds
 
 SR = 44100
 ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'src/main/resources/assets/orbitwright')
@@ -232,6 +232,7 @@ def build():
     S['quest_claim'] = room(add(*[(i * .042 + R.uniform(0, .012), (.42 - .03 * i) * bell(f * off(.05), .5, .075)) for i, f in enumerate((1760, 2093, 1975, 2637, 2349, 3136))], (0, .22 * E(sweep(.22, 380, 760, 'tri'), .01, .07))), .2, .3)
     multiverse_sounds.extra(S, globals())
     workshop_sounds.extra(S, globals())
+    liquid_sounds.extra(S, globals())
     return S
 
 
@@ -244,7 +245,7 @@ OFTEN = {'pulsar_fire', 'ship_cannon', 'pulsar_impact', 'heavy_step', 'moon_step
          'thruster_start', 'thruster_stop', 'nano_form', 'nano_spray', 'arm_swing', 'arm_reach', 'plate_shut', 'bolt_gun'}
 
 
-ONCE |= multiverse_sounds.ONCE | workshop_sounds.ONCE; OFTEN |= multiverse_sounds.OFTEN | workshop_sounds.OFTEN; LOUD = {**LOUD, **multiverse_sounds.LOUD, **workshop_sounds.LOUD}
+ONCE |= multiverse_sounds.ONCE | workshop_sounds.ONCE; OFTEN |= multiverse_sounds.OFTEN | workshop_sounds.OFTEN | liquid_sounds.OFTEN; LOUD = {**LOUD, **multiverse_sounds.LOUD, **workshop_sounds.LOUD, **liquid_sounds.LOUD}
 
 
 def takes(k): return 1 if k in ONCE else 5 if k in OFTEN else 3

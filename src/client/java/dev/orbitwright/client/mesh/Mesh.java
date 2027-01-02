@@ -125,6 +125,8 @@ public final class Mesh {
 	final float rawU, rawV;
 	private final Map<String, Bone> byName = new HashMap<>();
 	private final MeshPose scratch;
+	/** It has faces that are mirrors: this is not made of plates but of a liquid, see {@link Liquid}. */
+	public final boolean liquid;
 
 	private Mesh(Identifier texture, Bone[] bones, float[] data) {
 		this.texture = texture;
@@ -151,6 +153,9 @@ public final class Mesh {
 		}
 		this.rawU = u;
 		this.rawV = v;
+		boolean mirrors = false;
+		for (int i = GLOSS; i < data.length && !mirrors; i += STRIDE) mirrors = data[i] > .97f;
+		this.liquid = mirrors;
 		this.scratch = new MeshPose(this);
 	}
 

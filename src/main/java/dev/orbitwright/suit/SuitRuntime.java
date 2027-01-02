@@ -15,6 +15,8 @@ final class SuitRuntime {
 	boolean wet;
 	boolean special;                        // special key held (flamethrower, laser)
 	boolean slamming;
+	java.util.List<Integer> strands = java.util.List.of();   // whom they hold
+	int strandTicks;
 	float regen;                            // fractional recharge
 	Vec3d lastPos;
 	double speed;

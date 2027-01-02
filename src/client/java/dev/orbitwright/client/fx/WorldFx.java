@@ -30,6 +30,8 @@ public final class WorldFx {
 		float delta = ctx.tickCounter().getTickDelta(true);
 		for (PlayerEntity p : ctx.world().getPlayers()) {
 			if (p != mc.cameraEntity || ctx.camera().isThirdPerson()) plasma(buffers, p, cam, delta);
+			if (p instanceof net.minecraft.client.network.AbstractClientPlayerEntity a && !p.isInvisible() && (p != mc.cameraEntity || ctx.camera().isThirdPerson())) dev.orbitwright.client.suit.SuitAnim.of(a).drawWake(buffers, a, cam, delta);
+			Strands.render(buffers, p, cam, delta, p == mc.cameraEntity && !ctx.camera().isThirdPerson());
 			boolean corebeam = SuitFlag.COREBEAM_FIRE.on(p), laser = SuitFlag.SPECIAL.on(p);
 			if (!corebeam && !laser) continue;
 			SuitType chest = SuitLoadout.of(p).suit();

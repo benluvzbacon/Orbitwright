@@ -136,11 +136,11 @@ final class MachineTest extends Script {
 		shot("made");
 		fill(p);
 		OmegaForgeBlockEntity be = at(p);
-		check("the forge is offered " + OmegaForgeBlockEntity.recipes(mc.world).size() + " projects", OmegaForgeBlockEntity.recipes(mc.world).size() == 10, "");
+		check("the forge is offered " + OmegaForgeBlockEntity.recipes(mc.world).size() + " projects", OmegaForgeBlockEntity.recipes(mc.world).size() == 11, "");
 		cmd("tp @s .5 -60 3.5 180 0");
 		open(p, OmegaForgeScreen.class);
 		clickIn(330, 236, 60, 40);
-		until(40, () -> be.recipe() != null);
+		until(100, () -> be.recipe() != null && be.status() == OmegaForgeBlockEntity.Status.MISSING);
 		ticks(6);
 		shot("empty");
 		var r = be.recipe();

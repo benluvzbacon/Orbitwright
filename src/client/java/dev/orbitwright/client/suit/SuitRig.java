@@ -60,6 +60,8 @@ public final class SuitRig {
 	/** Where the armour stands if that is not simply on the wearer: its model space seen from that of the wearer. */
 	@Nullable public Matrix4f base;
 	public float flaps, calves, faceplate;
+	/** liquid armour: how much strands of it play around its wearer */
+	public float playing;
 	/** brightness of glowing parts */
 	public float power = 1;
 	public int tint = 0xFFFFFF;
@@ -237,7 +239,7 @@ public final class SuitRig {
 				p.spreadZ[i] = spreadZ[s];
 				p.flip[i] = flip[s];
 				p.way[i] = way[s];
-				if (!bone.equals("faceplate")) p.open[i] = open[s];
+				if (mesh.liquid || !bone.equals("faceplate")) p.open[i] = open[s];
 				if (back[s] != null) p.clamp[i] = true;
 				if (s == 1 && clamp) {
 					p.clamp[i] = true;
@@ -271,6 +273,11 @@ public final class SuitRig {
 		turn(p, "calf_left", .5f * calves, 0);
 		turn(p, "calf_right", .5f * calves, 0);
 		// the mask swings around the middle of the head and comes to rest flat on top of the helmet
+		if (mesh.liquid) {                                       // it runs back into the band around the forehead
+			p.mask = type[0] == suit ? MathHelper.clamp(faceplate, 0, 1) : 0;
+			p.playing = playing;
+			return p;
+		}
 		turn(p, "faceplate", -MathHelper.HALF_PI * faceplate, 0);
 		if (mesh.has("faceplate")) p.offset("faceplate", 0, -.8f * faceplate - 1.1f * MathHelper.sin(faceplate * MathHelper.PI), -1.1f * MathHelper.sin(faceplate * MathHelper.PI));
 		return p;
@@ -361,6 +368,7 @@ public final class SuitRig {
 		return switch (t) {
 			case MK_2, MK_3 -> 4.1f;
 			case MK_5, MK_50, MK_85 -> 3.1f;
+			case MK_100 -> 2.5f;
 			case MK_44 -> 2.8f;
 			default -> 3.6f;
 		};

@@ -53,7 +53,7 @@ public final class Icing {
 			case MK_4, MK_42 -> .86f;
 			case MK_44 -> .88f;
 			case MK_43 -> .92f;
-			case MK_50, MK_85 -> 1;
+			case MK_50, MK_85, MK_100 -> 1;
 		};
 	}
 

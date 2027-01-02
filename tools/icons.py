@@ -12,7 +12,7 @@ M = dict(
     gold=Mat((232, 190, 88), gloss=.9), black=Mat((22, 24, 29), gloss=.5), rock=Mat((112, 116, 122), gloss=.15, noise=.12), rock2=Mat((84, 86, 92), gloss=.1, noise=.12), rubber=Mat((30, 30, 34), gloss=.1),
     blue=Mat((40, 86, 150), gloss=.6), glass=Mat((120, 210, 240), gloss=1.), white=Mat((226, 230, 235), gloss=.6),
     void=Mat((38, 30, 66), gloss=1.), riftglow=Mat((196, 120, 255), glow=True), omega=Mat((96, 100, 132), gloss=1., brush=.06), lumen=Mat((70, 226, 168), glow=True), mint=Mat((176, 255, 222), glow=True), moss=Mat((34, 96, 84), gloss=.2, noise=.1),
-    cryo=Mat((84, 168, 246), glow=True), cinder=Mat((62, 42, 38), gloss=.1, noise=.1), pink=Mat((232, 110, 226), glow=True), rose=Mat((255, 214, 250), glow=True), plum=Mat((84, 56, 124), gloss=.2, noise=.1))
+    liquid=Mat((196, 200, 224), gloss=1.), cryo=Mat((84, 168, 246), glow=True), cinder=Mat((62, 42, 38), gloss=.1, noise=.1), pink=Mat((232, 110, 226), glow=True), rose=Mat((255, 214, 250), glow=True), plum=Mat((84, 56, 124), gloss=.2, noise=.1))
 
 
 def new(n):
@@ -277,6 +277,17 @@ def lens(n):
     return m, 24, 12
 
 
+def living(n):
+    """liquid metal climbing out of its dish, with a drop that has let go"""
+    m = new(n); m.cyl('y', (8, 1.5, 8), 6.6, 7.4, 3, 20, 'black', cap0='dark'); m.ring('y', (8, 3.1, 8), 6.3, 7.5, .7, 24, 'omega', chamfer=.2); m.ring('y', (8, 2.1, 8), 7.1, 7.7, .5, 24, 'glow')
+    m.ell((8, 3.2, 8), (6.2, 1.5, 6.2), 'liquid', nlat=6, nlon=18)
+    for i in range(9): t = i / 8; r = 3.3 * (1 - t) ** 1.5 + .75 + .5 * math.sin(t * 7) * t; m.ell((8 + 1.7 * math.sin(t * 3.4), 3.6 + 7.2 * t, 8 - .6 * math.sin(t * 4)), (r, r * .95 + .25, r), 'liquid', nlat=6, nlon=12)
+    m.ell((7.2, 12.3, 7.6), (1.7, 1.9, 1.7), 'liquid', nlat=7, nlon=12); m.ell((8.6, 15.4, 8), (.95, 1.1, .95), 'liquid', nlat=6, nlon=10)
+    for a in (.4, 2.3, 4.4):                                   # strands that arch back into the dish
+        for i in range(8): t = i / 7; r = .62 - .25 * math.sin(math.pi * t); d = 1.6 + 3.6 * t; m.ell((8 + d * math.cos(a), 4.2 + 3.4 * math.sin(math.pi * (.18 + .82 * t)), 8 + d * math.sin(a)), (r, r, r), 'liquid', nlat=4, nlon=8)
+    return m, 24, 20
+
+
 GEMS = dict(       # four tones from light to dark, the rock below, shards: foot x and y, lean, length, width (all of 32)
     ember_crystal=(((255, 236, 150), (255, 168, 52), (232, 92, 22), (140, 38, 14)), (74, 50, 44), ((15.5, 27, 3, 25, 8.5), (10, 27.5, -27, 16, 6.5), (21.5, 27.5, 30, 18, 6.5), (17.5, 28.5, 12, 9, 5.5))),
     cryon_crystal=(((240, 254, 255), (150, 226, 250), (72, 158, 224), (34, 78, 150)), (98, 110, 128), ((14.5, 27, -5, 26, 7.5), (20.5, 27.5, 16, 20, 6.5), (9, 27.5, -36, 13, 5.5), (24, 28, 44, 11, 5), (15, 28.5, -12, 9, 5))),
@@ -286,7 +297,7 @@ GEMS = dict(       # four tones from light to dark, the rock below, shards: foot
 
 ICONS = dict(
     **{n: None for n in GEMS}, lumen_spore=spore,
-    omega_alloy=alloy, entangled_core=entangled, quantum_cell=qcell, field_coil=coil, singularity_lens=lens,
+    omega_alloy=alloy, entangled_core=entangled, quantum_cell=qcell, field_coil=coil, singularity_lens=lens, living_metal=living,
     quest_book=book,
     scrap_metal=scrap,
     helium_3=helium, fusion_core=fusion,

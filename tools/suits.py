@@ -1,4 +1,4 @@
-"""The ten suits as blocky armour that follows the player's own boxes.
+"""The suits as blocky armour that follows the player's own boxes.
 
 Every limb is built from the skin outwards: a fitted under-layer .3 units off the skin (just clear of the second skin layer),
 armour bands around the whole limb, then raised plates. Nothing ever sits inside the player.
@@ -312,4 +312,10 @@ def finished(make):
     return build
 
 
+def mk_100():
+    import liquid_suit
+    return liquid_suit.mk_100(Mesh, Part, HEAD, BODY, ARM, LEG, palm, sole)
+
+
 SUITS = {k: finished(v) for k, v in dict(mk_1=mk_1, mk_2=mk_2, mk_3=mk_3, mk_4=mk_4, mk_5=mk_5, mk_42=mk_42, mk_43=mk_43, mk_44=mk_44, mk_50=mk_50, mk_85=mk_85).items()}
+SUITS['mk_100'] = mk_100                                       # liquid: it has no shells that open like doors

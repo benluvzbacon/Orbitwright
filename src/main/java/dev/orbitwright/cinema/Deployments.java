@@ -325,9 +325,20 @@ public final class Deployments {
 		return true;
 	}
 
+	/** A suit without plates has nothing that could clank. */
+	@org.jetbrains.annotations.Nullable
+	private static net.minecraft.sound.SoundEvent liquid(net.minecraft.sound.SoundEvent usual) {
+		if (usual == ModSounds.RIG_UNFOLD) return ModSounds.LIQUID_OPEN;
+		if (usual == ModSounds.PLATE_SHUT || usual == ModSounds.EQUIP) return ModSounds.LIQUID_CLOSE;
+		if (usual == ModSounds.FACEPLATE) return ModSounds.LIQUID_CLOSE;
+		return usual == ModSounds.RIG_HYDRAULIC || usual == ModSounds.RIG_LATCH ? null : usual;
+	}
+
 	private static void play(ServerPlayerEntity p, Deployment d, Sequence.Cue c) {
 		Vec3d at = c.slot() == null ? d.anchor().add(0, d.kind() == Deployment.Kind.GANTRY ? 2 : .6, 0) : SuitAbilities.slotPos(p, c.slot());
-		p.getWorld().playSound(null, at.x, at.y, at.z, c.sound(), SoundCategory.PLAYERS, c.volume(), c.pitch() * (.98f + p.getRandom().nextFloat() * .04f));
+		net.minecraft.sound.SoundEvent sound = d.suit().has(dev.orbitwright.suit.Ability.LIQUID_METAL) ? liquid(c.sound()) : c.sound();
+		if (sound == null) return;
+		p.getWorld().playSound(null, at.x, at.y, at.z, sound, SoundCategory.PLAYERS, c.volume(), c.pitch() * (.98f + p.getRandom().nextFloat() * .04f));
 	}
 
 	private static void sparks(ServerPlayerEntity p, Sequence s, Sequence.Step step, int t) {

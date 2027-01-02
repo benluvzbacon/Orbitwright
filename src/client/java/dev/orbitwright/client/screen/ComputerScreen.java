@@ -46,13 +46,13 @@ public final class ComputerScreen extends OwScreen<MachineScreenHandlers.Compute
 		box(ctx, 5, 19, 136, 124, tr("research"));
 		for (SuitType t : SuitType.values()) {
 			int i = t.ordinal();
-			float bx = 9 + i % 2 * 65, by = 31 + i / 2 * 22;
-			boolean un = ClientState.unlocked(t), can = available(t), in = mx >= bx && my >= by && mx < bx + 62 && my < by + 20;
+			float bx = 9 + i % 2 * 65, by = 31 + i / 2 * 18.8f;
+			boolean un = ClientState.unlocked(t), can = available(t), in = mx >= bx && my >= by && mx < bx + 62 && my < by + 18;
 			int c = un ? Ui.GREEN : t == be.researching() ? Ui.GOLD : can ? Ui.CYAN : 0xFF56707E;
-			Ui.panel(ctx, bx, by, 62, 20, 4, t == selected ? 0xB01C5A7C : in ? 0x80184258 : 0x50123040, Ui.fade(c, t == selected ? 1 : .6f));
-			Ui.text(ctx, "MK " + t.number, bx + 5, by + 3, un || can ? Ui.PALE : 0xFF7F94A0, .9f);
-			Ui.text(ctx, un ? tr("researched") : t == be.researching() ? tr("researching") : tr("chips", t.researchChips), bx + 5, by + 12, c, .6f);
-			if (t == be.researching()) Ui.rect(ctx, bx + 1, by + 18.4f, 60 * be.progress(), 1.2f, Ui.GOLD);
+			Ui.panel(ctx, bx, by, 62, 18, 4, t == selected ? 0xB01C5A7C : in ? 0x80184258 : 0x50123040, Ui.fade(c, t == selected ? 1 : .6f));
+			Ui.text(ctx, "MK " + t.number, bx + 5, by + 2, un || can ? Ui.PALE : 0xFF7F94A0, .9f);
+			Ui.text(ctx, un ? tr("researched") : t == be.researching() ? tr("researching") : tr("chips", t.researchChips), bx + 5, by + 11, c, .6f);
+			if (t == be.researching()) Ui.rect(ctx, bx + 1, by + 16.4f, 60 * be.progress(), 1.2f, Ui.GOLD);
 		}
 		box(ctx, 5, 146, 136, 71, tr("network"));
 		if (be.generators + be.storages + be.consumers <= 1) Ui.text(ctx, tr("network_hint"), 11, 208, Ui.GOLD, .7f);
@@ -93,7 +93,7 @@ public final class ComputerScreen extends OwScreen<MachineScreenHandlers.Compute
 
 	@Override
 	public boolean mouseClicked(double mx, double my, int button) {
-		if (button == 0) for (SuitType t : SuitType.values()) if (over(mx, my, 9 + t.ordinal() % 2 * 65, 31 + t.ordinal() / 2 * 22, 62, 20)) {
+		if (button == 0) for (SuitType t : SuitType.values()) if (over(mx, my, 9 + t.ordinal() % 2 * 65, 31 + t.ordinal() / 2 * 18.8f, 62, 18)) {
 			selected = t;
 			click();
 			return true;

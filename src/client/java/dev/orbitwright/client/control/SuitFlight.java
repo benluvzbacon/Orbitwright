@@ -20,7 +20,7 @@ import net.minecraft.world.RaycastContext;
 /** Flight model of the local pilot: thrust towards where the pilot looks, momentum, hover assist, soft landings. */
 public final class SuitFlight {
 	private static int ticks;
-	private static boolean landing;
+	private static boolean landing, lifts;
 
 	/** Ticks since take-off, 0 on foot. */
 	public static int ticks() {
@@ -62,6 +62,8 @@ public final class SuitFlight {
 		Vec3d goal = wish.multiply(max);
 		double climb = f.climb() * (1 - .45 * ice) * speedK * (hover ? .5 : boost ? 1.4 : 1);
 		if (up) goal = goal.add(0, climb, 0);
+		if (ticks == 1) lifts = p.isOnGround();
+		if (lifts && canHover && !up && !down && ticks <= 12) goal = goal.add(0, climb * .5, 0);       // off the ground by itself, and waiting there
 		if (down) goal = goal.add(0, -climb * .85, 0);
 		Vec3d v = p.getVelocity();
 		double rate = 1 - f.drag();

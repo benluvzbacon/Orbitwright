@@ -64,9 +64,9 @@ public final class SuitManager {
 		SuitRuntime r = runtime(player);
 		long now = player.getWorld().getTime();
 		// one stream of nanites forms everything that is put on together
-		boolean nano = stack.getItem() instanceof SuitPieceItem k && k.suit.has(Ability.NANOTECH), same = nano && Math.abs(now - r.flowed) < 8;
+		boolean nano = stack.getItem() instanceof SuitPieceItem k && k.suit.has(Ability.NANOTECH), liquid = stack.getItem() instanceof SuitPieceItem j && j.suit.has(Ability.LIQUID_METAL), same = nano && Math.abs(now - r.flowed) < 8;
 		if (nano) r.flowed = now;
-		if (!same && stack.getItem() instanceof SuitPieceItem i) sound(player, i.suit.has(Ability.NANOTECH) ? ModSounds.NANO_FLOW : ModSounds.EQUIP, .8f, i.suit == SuitType.MK_44 ? .7f : 1f);
+		if (!same && stack.getItem() instanceof SuitPieceItem i) sound(player, liquid ? ModSounds.LIQUID_FLOW : i.suit.has(Ability.NANOTECH) ? ModSounds.NANO_FLOW : ModSounds.EQUIP, .8f, i.suit == SuitType.MK_44 ? .7f : 1f);
 		return old;
 	}
 
@@ -322,11 +322,13 @@ public final class SuitManager {
 	}
 
 	private static void selfRepair(ServerPlayerEntity p, SuitLoadout l) {
+		boolean living = l.type(SuitSlot.CHEST).has(Ability.LIQUID_METAL);
+		if (living && p.getHealth() < p.getMaxHealth() && consume(p, 900)) p.heal(1);          // it closes over other wounds as well
 		for (SuitSlot s : SuitSlot.VALUES) {
 			ItemStack stack = l.get(s);
 			if (stack.isEmpty() || !stack.isDamaged() || !l.type(s).has(Ability.SELF_REPAIR)) continue;
 			if (!consume(p, 500)) return;
-			mend(p, s, 12);
+			mend(p, s, living ? 90 : 12);
 		}
 	}
 
@@ -428,15 +430,21 @@ public final class SuitManager {
 	/** Nanotech suits flow back into the housing; the others flip the faceplate. */
 	private static void faceplate(ServerPlayerEntity p, SuitLoadout l) {
 		SuitType chest = l.type(SuitSlot.CHEST);
-		if (chest != null && chest.has(Ability.NANOTECH)) {
+		boolean liquid = chest != null && chest.has(Ability.LIQUID_METAL);
+		if (liquid && !SuitFlag.RETRACTED.on(p) && !p.isSneaking() && l.type(SuitSlot.HELMET) == chest) {        // only the hood
+			boolean open = !SuitFlag.FACEPLATE_OPEN.on(p);
+			SuitFlag.FACEPLATE_OPEN.set(p, open);
+			sound(p, open ? ModSounds.LIQUID_OPEN : ModSounds.LIQUID_CLOSE, .8f, 1f);
+		} else if (chest != null && chest.has(Ability.NANOTECH)) {
 			boolean retract = !SuitFlag.RETRACTED.on(p);
+			if (liquid) SuitFlag.FACEPLATE_OPEN.set(p, false);
 			if (retract) {
 				stopFlight(p);
 				stopWeapons(p);
 				SuitFlag.SPECIAL.set(p, false);
 			}
 			SuitFlag.RETRACTED.set(p, retract);
-			sound(p, retract ? ModSounds.NANO_RETRACT : ModSounds.NANO_FLOW, 1f, 1f);
+			sound(p, liquid ? retract ? ModSounds.LIQUID_RETRACT : ModSounds.LIQUID_FLOW : retract ? ModSounds.NANO_RETRACT : ModSounds.NANO_FLOW, 1f, 1f);
 			refresh(p);
 		} else if (!l.get(SuitSlot.HELMET).isEmpty()) {
 			SuitFlag.FACEPLATE_OPEN.set(p, !SuitFlag.FACEPLATE_OPEN.on(p));
@@ -446,6 +454,7 @@ public final class SuitManager {
 
 	static void stopWeapons(ServerPlayerEntity p) {
 		SuitRuntime r = runtime(p);
+		SuitAbilities.letGo(p, r);
 		r.charge[0] = r.charge[1] = -1;
 		r.held[0] = r.held[1] = false;
 		r.corebeam = -1;
@@ -455,7 +464,7 @@ public final class SuitManager {
 		SuitFlag.COREBEAM_CHARGE.set(p, false);
 		SuitFlag.COREBEAM_FIRE.set(p, false);
 		SuitType t = SuitLoadout.of(p).suit();
-		if (t != null && (t.has(Ability.FLAMETHROWER) || t.has(Ability.WRIST_LASER))) SuitFlag.SPECIAL.set(p, false);
+		if (t != null && (t.has(Ability.FLAMETHROWER) || t.has(Ability.WRIST_LASER) || t.has(Ability.STRANDS))) SuitFlag.SPECIAL.set(p, false);
 	}
 
 	/** Death: components drop like the rest of the inventory unless keepInventory is on. */

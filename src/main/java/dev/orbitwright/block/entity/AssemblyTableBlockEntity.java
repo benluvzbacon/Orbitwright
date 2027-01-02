@@ -40,6 +40,7 @@ public class AssemblyTableBlockEntity extends MachineBlockEntity {
 			case MK_1 -> ModItems.IRON_PLATE;
 			case MK_2, MK_5 -> ModItems.TITANIUM_PLATE;
 			case MK_50, MK_85 -> ModItems.NANITES;
+			case MK_100 -> ModItems.LIVING_METAL;
 			default -> ModItems.GOLD_TITANIUM_PLATE;
 		};
 	}

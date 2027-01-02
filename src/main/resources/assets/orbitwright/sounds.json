@@ -1858,5 +1858,115 @@
    }
   ],
   "subtitle": "subtitles.orbitwright.new_earth"
+ },
+ "liquid_flow": {
+  "sounds": [
+   {
+    "name": "orbitwright:liquid_flow1"
+   },
+   {
+    "name": "orbitwright:liquid_flow2"
+   },
+   {
+    "name": "orbitwright:liquid_flow3"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.liquid_flow"
+ },
+ "liquid_retract": {
+  "sounds": [
+   {
+    "name": "orbitwright:liquid_retract1"
+   },
+   {
+    "name": "orbitwright:liquid_retract2"
+   },
+   {
+    "name": "orbitwright:liquid_retract3"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.liquid_retract"
+ },
+ "liquid_open": {
+  "sounds": [
+   {
+    "name": "orbitwright:liquid_open1"
+   },
+   {
+    "name": "orbitwright:liquid_open2"
+   },
+   {
+    "name": "orbitwright:liquid_open3"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.liquid_open"
+ },
+ "liquid_close": {
+  "sounds": [
+   {
+    "name": "orbitwright:liquid_close1"
+   },
+   {
+    "name": "orbitwright:liquid_close2"
+   },
+   {
+    "name": "orbitwright:liquid_close3"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.liquid_close"
+ },
+ "liquid_hit": {
+  "sounds": [
+   {
+    "name": "orbitwright:liquid_hit1"
+   },
+   {
+    "name": "orbitwright:liquid_hit2"
+   },
+   {
+    "name": "orbitwright:liquid_hit3"
+   },
+   {
+    "name": "orbitwright:liquid_hit4"
+   },
+   {
+    "name": "orbitwright:liquid_hit5"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.liquid_hit"
+ },
+ "strands": {
+  "sounds": [
+   {
+    "name": "orbitwright:strands1"
+   },
+   {
+    "name": "orbitwright:strands2"
+   },
+   {
+    "name": "orbitwright:strands3"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.strands"
+ },
+ "strands_grab": {
+  "sounds": [
+   {
+    "name": "orbitwright:strands_grab1"
+   },
+   {
+    "name": "orbitwright:strands_grab2"
+   },
+   {
+    "name": "orbitwright:strands_grab3"
+   },
+   {
+    "name": "orbitwright:strands_grab4"
+   },
+   {
+    "name": "orbitwright:strands_grab5"
+   }
+  ],
+  "subtitle": "subtitles.orbitwright.strands_grab"
  }
 }

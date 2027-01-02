@@ -1,5 +1,6 @@
 package dev.orbitwright.client.render;
 
+import dev.orbitwright.client.suit.SuitAnim.Blend;
 import dev.orbitwright.block.GantryBlock;
 import dev.orbitwright.block.entity.GantryBlockEntity;
 import dev.orbitwright.block.entity.GantryBlockEntity.Stage;
@@ -17,6 +18,7 @@ import dev.orbitwright.client.suit.SuitRig;
 import dev.orbitwright.item.SuitPieceItem;
 import dev.orbitwright.registry.ModParticles;
 import dev.orbitwright.registry.ModSounds;
+import dev.orbitwright.suit.Ability;
 import dev.orbitwright.suit.SuitSlot;
 import dev.orbitwright.suit.SuitType;
 import net.minecraft.client.MinecraftClient;
@@ -53,9 +55,29 @@ public final class GantryRenderer implements BlockEntityRenderer<GantryBlockEnti
 	static final float[][] SUPPLY = {{21, 31, -18}, {-21, 31, -18}, {24, 31, -17}, {-31, 21, 16}, {0, 52, -17}};
 
 	private static final class Arm {
-		final Vector3f now = new Vector3f(), last = new Vector3f(), goal = new Vector3f();
+		final Vector3f now = new Vector3f(), last = new Vector3f(), goal = new Vector3f(), speed = new Vector3f(), before = new Vector3f();
 		boolean carrying, working;
 		float grip, lastGrip, heat, lastHeat;
+
+		/** Swings over to its goal: starts gently, arrives gently. */
+		void swing(float rate) {
+			float w = -2 * (float) Math.log(1 - rate), e = (float) Math.exp(-w);
+			for (int i = 0; i < 3; i++) {
+				float x = last.get(i) - goal.get(i), k = before.get(i) + w * x;
+				now.setComponent(i, goal.get(i) + (x + k) * e);
+				speed.setComponent(i, (before.get(i) - w * k) * e);
+			}
+		}
+
+		/** Held to a path: it has the speed of the path. */
+		void held(float how) {
+			now.lerp(goal, how);
+			speed.set(now).sub(last);
+		}
+
+		Vector3f at(float delta) {
+			return new Vector3f(Blend.between(last.x, before.x, now.x, speed.x, delta), Blend.between(last.y, before.y, now.y, speed.y, delta), Blend.between(last.z, before.z, now.z, speed.z, delta));
+		}
 	}
 
 	/** Per-machine animation state, advanced once per game tick. */
@@ -132,25 +154,26 @@ public final class GantryRenderer implements BlockEntityRenderer<GantryBlockEnti
 		for (int i = 0; i < ARMS; i++) {
 			Arm m = a.arms[i];
 			m.last.set(m.now);
+			m.before.set(m.speed);
 			m.lastGrip = m.grip;
 			m.lastHeat = m.heat;
 			m.carrying = m.working = false;
 			float grip = 0, heat = 0;
 			if (i >= FLOOR) {                                                  // those are only there to dress somebody
 				m.goal.set(PARKED[i]).add(0, run ? MathHelper.sin(be.age * .05f + i * 2) * 1.5f : 0, 0);
-				m.now.lerp(m.goal, .12f);
+				m.swing(.12f);
 				m.grip *= .7f;
 				m.heat = 0;
 				continue;
 			}
 			if (plan != null) {
 				m.goal.set(plan.tip(i, t, null));
-				m.now.lerp(m.goal, a.follow);
+				m.held(Track.Ease.SMOOTH.at(a.follow));
 				grip = plan.grip(i, t);
 				heat = run ? plan.torch(i, t) : 0;
 			} else if (!active) {
 				m.goal.set(PARKED[i]);
-				m.now.lerp(m.goal, .10f);
+				m.swing(.10f);
 			} else if (run) {
 				float side = Math.signum(MOUNTS[i][0]), high = i < 2 ? 0 : 1;
 				float[] home = GantryPlan.HOME[i];
@@ -164,7 +187,7 @@ public final class GantryRenderer implements BlockEntityRenderer<GantryBlockEnti
 					m.goal.set(PARKED[i]).add(-side * 7 * u, 8 * u * (high == 0 ? -1 : -.6f), 4 * u);
 					grip = MathHelper.clamp(MathHelper.sin(Track.ramp(.08f + i * .09f, .30f + i * .09f, p) * MathHelper.TAU * 2), 0, 1);
 				} else m.goal.set(home[0], home[1], home[2]);
-				m.now.lerp(m.goal, .24f);
+				m.swing(.24f);
 			}
 			m.grip += (grip - m.grip) * .6f;
 			m.heat += (heat - m.heat) * .5f;
@@ -193,6 +216,10 @@ public final class GantryRenderer implements BlockEntityRenderer<GantryBlockEnti
 		}
 		float t = be.built(be.focus(), 0) * plan.ticks, step = plan.ticks / (float) be.ticksFor(plan.slot);
 		if (plan.nano) {
+			if (plan.suit.has(Ability.LIQUID_METAL)) {
+				if (be.age % 19 == 0 && plan.torch(0, t) > 0) sound(be, plan.middle, ModSounds.LIQUID_OPEN, .35f, .7f + rnd.nextFloat() * .25f);
+				return;
+			}
 			if (be.age % 13 == 0 && plan.torch(0, t) > 0) sound(be, plan.middle, ModSounds.NANO_SPRAY, .4f, .9f + rnd.nextFloat() * .25f);
 			if (be.age % 2 == 0) {
 				int i = be.age / 2 % 4;
@@ -338,6 +365,7 @@ public final class GantryRenderer implements BlockEntityRenderer<GantryBlockEnti
 		for (int i = 0; i < ARMS; i++) {
 			Arm m = a.arms[i];
 			m.last.set(m.now);
+			m.before.set(m.speed);
 			m.lastGrip = m.grip;
 			m.lastHeat = m.heat;
 			Sequence.Step p = job(c.seq, i, t);
@@ -369,7 +397,7 @@ public final class GantryRenderer implements BlockEntityRenderer<GantryBlockEnti
 				m.working = true;
 			} else m.goal.set(PARKED[i]);
 			boolean stuck = crude && (int) (t + i * 3) % 11 < 3 && !m.carrying;    // old bearings
-			m.now.lerp(m.goal, stuck ? .02f : m.carrying ? .6f : m.working ? .5f : crude ? .20f : .27f);
+			m.swing(stuck ? .02f : m.carrying ? .6f : m.working ? .5f : crude ? .20f : .27f);
 			m.grip += ((m.carrying ? 1 : 0) - m.grip) * .5f;
 			float heat = m.working ? c.seq.style == Sequence.Style.SLEEK ? .25f : crude ? rnd.nextInt(3) == 0 ? .3f : 1 : .55f : 0;
 			m.heat += (heat - m.heat) * .55f;
@@ -379,10 +407,10 @@ public final class GantryRenderer implements BlockEntityRenderer<GantryBlockEnti
 	/** Tip of an arm. While it carries something, exactly where that is; otherwise eased from tick to tick. */
 	private static Vector3f tip(GantryBlockEntity be, Anim a, int i, float delta, @Nullable Vector3f dir) {
 		Arm arm = a.arms[i];
-		Vector3f tip = new Vector3f(arm.last).lerp(arm.now, delta);
+		Vector3f tip = arm.at(delta);
 		if (a.cinema == null) {
 			GantryPlan plan = plan(be, delta);
-			float on = MathHelper.lerp(delta, a.lastFollow, a.follow);
+			float on = Track.Ease.SMOOTH.at(MathHelper.lerp(delta, a.lastFollow, a.follow));
 			if (dir != null) dir.zero();
 			if (plan == null || on <= 0 || i >= FLOOR) return tip;
 			float t = be.built(be.focus(delta), delta) * plan.ticks;
@@ -452,7 +480,7 @@ public final class GantryRenderer implements BlockEntityRenderer<GantryBlockEnti
 		} else {
 			suit(be, type, status, delta, time, power, matrices, buffers, light, overlay);
 			GantryPlan plan = plan(be, delta);
-			if (plan != null) light(be, a, plan, delta, time, matrices, buffers);
+			if (plan != null) light(be, a, plan, delta, time, matrices, buffers, light);
 		}
 		panel(be, type, status, delta, power, matrices, buffers);
 		if (power > .5f) {
@@ -592,14 +620,15 @@ public final class GantryRenderer implements BlockEntityRenderer<GantryBlockEnti
 	// ------------------------------------------------------------------ suit
 
 	/** The laser with the seam it leaves behind, or the streams that feed a swarm. */
-	private static void light(GantryBlockEntity be, Anim a, GantryPlan plan, float delta, float time, MatrixStack matrices, VertexConsumerProvider buffers) {
+	private static void light(GantryBlockEntity be, Anim a, GantryPlan plan, float delta, float time, MatrixStack matrices, VertexConsumerProvider buffers, int light) {
 		float t = be.built(plan.slot, delta) * plan.ticks, on = MathHelper.lerp(delta, a.lastFollow, a.follow) * (be.status() == Status.RUNNING ? 1 : 0);
 		if (on < .9f) return;
 		org.joml.Matrix4f m = matrices.peek().getPositionMatrix();
 		if (plan.nano) {
 			for (int i = 0; i < 4; i++) {
 				float k = plan.torch(i, t);
-				if (k > 0) ray(buffers, m, plan.tip(i, t, null), plan.stream(i, t), .012f, plan.suit.thrusterColor, k * .7f, time + i * 5);
+				if (k > 0 && plan.suit.has(Ability.LIQUID_METAL)) pour(buffers, m, plan.tip(i, t, null), plan.stream(i, t), k * 2, time + i * 5, light);
+				else if (k > 0) ray(buffers, m, plan.tip(i, t, null), plan.stream(i, t), .012f, plan.suit.thrusterColor, k * .7f, time + i * 5);
 			}
 			return;
 		}
@@ -612,6 +641,24 @@ public final class GantryRenderer implements BlockEntityRenderer<GantryBlockEnti
 			if (p == null) break;
 			Fx.halo(buffers, m, p.x / 16, p.y / 16, p.z / 16, .055f, drawing ? 0x5FC8FF : 0xFF8A30, .8f * (1 - i / 8f));
 		}
+	}
+
+	private static final float[] JET = new float[10 * 3];
+
+	/** A jet of liquid metal: thick where it leaves the nozzle, sagging a little, with swellings that run along it. */
+	private static void pour(VertexConsumerProvider buffers, org.joml.Matrix4f m, Vector3f from, Vector3f to, float strength, float time, int light) {
+		dev.orbitwright.client.mesh.Mesh mesh = dev.orbitwright.client.mesh.Meshes.get(SuitType.MK_100);
+		if (mesh == null) return;
+		for (int i = 0; i < 10; i++) {
+			float s = i / 9f, sag = MathHelper.sin(MathHelper.PI * s);
+			JET[i * 3] = MathHelper.lerp(s, from.x, to.x) + sag * .5f * MathHelper.sin(time * .5f + s * 6);
+			JET[i * 3 + 1] = MathHelper.lerp(s, from.y, to.y) - sag * .9f;
+			JET[i * 3 + 2] = MathHelper.lerp(s, from.z, to.z) + sag * .5f * MathHelper.cos(time * .43f + s * 5);
+		}
+		org.joml.Matrix4f small = new org.joml.Matrix4f(m).scale(1 / 16f);
+		boolean metal = dev.orbitwright.client.gfx.Pipeline.metal();
+		var liquid = dev.orbitwright.client.mesh.Liquid.of(mesh);
+		dev.orbitwright.client.mesh.Liquid.tube(dev.orbitwright.client.mesh.Liquid.layer(buffers, mesh, metal), small, small.normal(new org.joml.Matrix3f()), JET, 10, .55f * strength, .9f * strength, 0, 1, 0, dev.orbitwright.client.mesh.Liquid.mirror(metal), liquid.u, liquid.v, light, net.minecraft.client.render.OverlayTexture.DEFAULT_UV);
 	}
 
 	private static void ray(VertexConsumerProvider buffers, org.joml.Matrix4f m, Vector3f from, Vector3f to, float radius, int rgb, float strength, float time) {

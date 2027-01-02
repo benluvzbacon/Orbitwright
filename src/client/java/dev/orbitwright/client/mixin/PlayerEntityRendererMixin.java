@@ -3,7 +3,9 @@ package dev.orbitwright.client.mixin;
 import dev.orbitwright.client.cinema.Director;
 import dev.orbitwright.client.suit.FirstPerson;
 import dev.orbitwright.client.suit.SuitAnim;
+import dev.orbitwright.suit.Ability;
 import dev.orbitwright.suit.SuitSlot;
+import dev.orbitwright.suit.SuitType;
 import net.minecraft.client.model.ModelPart;
 import net.minecraft.client.network.AbstractClientPlayerEntity;
 import net.minecraft.client.render.VertexConsumerProvider;
@@ -25,7 +27,10 @@ abstract class PlayerEntityRendererMixin {
 		if (player.isSpectator() || player.isInvisible()) return;
 		SuitAnim a = SuitAnim.of(player);
 		PlayerEntityModel<?> m = ((PlayerEntityRenderer) (Object) this).getModel();
-		if (a.touches(SuitSlot.HELMET)) m.hat.visible = false;
+		// liquid metal runs over the hair as well, and comes off it again when the hood opens
+		SuitType hood = a.type(SuitSlot.HELMET);
+		boolean liquid = hood != null && hood.has(Ability.LIQUID_METAL);
+		if (a.touches(SuitSlot.HELMET) && (!liquid || a.covers(SuitSlot.HELMET) && a.mask() < .02f)) m.hat.visible = false;
 		if (a.covers(SuitSlot.HELMET) && a.mask() < .02f) m.head.visible = false;
 		if (Director.headless(player)) m.head.visible = m.hat.visible = false;
 		if (a.touches(SuitSlot.CHEST)) m.jacket.visible = false;
@@ -38,6 +43,13 @@ abstract class PlayerEntityRendererMixin {
 		if (a.covers(SuitSlot.RIGHT_ARM)) m.rightArm.visible = false;
 		if (a.covers(SuitSlot.LEFT_LEG)) m.leftLeg.visible = false;
 		if (a.covers(SuitSlot.RIGHT_LEG)) m.rightLeg.visible = false;
+	}
+
+	/** The whole body sinks along with the bow, not in one step. */
+	@Inject(method = "getPositionOffset(Lnet/minecraft/client/network/AbstractClientPlayerEntity;F)Lnet/minecraft/util/math/Vec3d;", at = @At("HEAD"), cancellable = true)
+	private void orbitwright$duck(AbstractClientPlayerEntity player, float delta, org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<net.minecraft.util.math.Vec3d> ci) {
+		float k = SuitAnim.of(player).ducked(delta);
+		if (k >= 0) ci.setReturnValue(new net.minecraft.util.math.Vec3d(0, player.getScale() * -2 / 16 * k, 0));
 	}
 
 	@Inject(method = "renderArm", at = @At("HEAD"))

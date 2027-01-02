@@ -6,7 +6,7 @@ EARTHS = dict(cinder=('E-417', 'Cinder'), viridia=('E-088', 'Viridia'), rime=('E
 BLOCKS = dict(ash='Ash', cinder_rock='Cinder Rock', ember_ore='Ember Ore', lumen_moss='Lumen Moss', viridian_rock='Viridian Rock', lumen_ore='Lumen Ore', lumen_stem='Lumen Stem', lumen_cap='Lumen Cap',
               rime_rock='Rime Rock', cryon_ore='Cryon Ore', prism_sand='Prism Sand', prismite='Prismite', prism_ore='Prism Ore')
 ITEMS = dict(rift_shard='Rift Shard', ember_crystal='Ember Crystal', lumen_spore='Lumen Spore', cryon_crystal='Cryon Crystal', prism_crystal='Prism Crystal',
-             omega_alloy='Omega Alloy', entangled_core='Entangled Core', quantum_cell='Quantum Energy Cell', field_coil='Field Coil', singularity_lens='Singularity Lens')
+             omega_alloy='Omega Alloy', entangled_core='Entangled Core', quantum_cell='Quantum Energy Cell', field_coil='Field Coil', singularity_lens='Singularity Lens', living_metal='Living Metal')
 MACHINES = dict(multiverse_monitor='Multiverse Monitor', omega_forge='Omega Forge', dimensional_scanner='Dimensional Scanner', spatial_anchor='Spatial Anchor', reality_stabilizer='Reality Stabilizer', earthbreaker='Earthbreaker')
 BIG = ('omega_forge', 'reality_stabilizer', 'earthbreaker')
 ORES = dict(ember_ore=('ember_crystal', 'cinder', 'cinder_rock', (-60, 90)), lumen_ore=('lumen_spore', 'viridia', 'viridian_rock', (-60, 170)), cryon_ore=('cryon_crystal', 'rime', 'rime_rock', (-60, 80)), prism_ore=('prism_crystal', 'prisma', 'prismite', (-60, 180)))
@@ -18,6 +18,7 @@ FORGE = dict(
     quantum_cell=(dict(omega_alloy=1, cryon_crystal=4, power_cell=6, helium_3=2), 2, 240_000, 500),
     entangled_core=(dict(quantum_processor=2, prism_crystal=6, exotic_core=1, omega_alloy=2), 1, 300_000, 600),
     singularity_lens=(dict(prism_crystal=8, rift_shard=4, omega_alloy=4, nether_star=1), 1, 500_000, 800),
+    living_metal=(dict(nanites=24, omega_alloy=4, ember_crystal=4, lumen_spore=4, cryon_crystal=4, prism_crystal=4, rift_shard=1, helium_3=4), 8, 1_000_000, 1200),
     rift_shard=(dict(ember_crystal=1, lumen_spore=1, cryon_crystal=1, prism_crystal=1), 2, 80_000, 300),
     dimensional_scanner=(dict(gold_titanium_plate=12, quantum_processor=4, precision_circuit=12, pulsar_emitter=4, ender_eye=8, exotic_core=1), 1, 400_000, 1000),
     spatial_anchor=(dict(omega_alloy=4, field_coil=2, quantum_cell=1, heavy_servo=2, gold_titanium_plate=8), 1, 400_000, 900),

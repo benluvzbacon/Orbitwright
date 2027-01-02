@@ -48,7 +48,7 @@ public final class Wear extends RenderPhase {
 	private static final RenderLayer LAYER = RenderLayer.of("ow_wear", VertexFormats.POSITION_COLOR_TEXTURE_OVERLAY_LIGHT_NORMAL, VertexFormat.DrawMode.QUADS, 1 << 15, true, false,
 			RenderLayer.MultiPhaseParameters.builder().program(ENTITY_TRANSLUCENT_PROGRAM).texture(new Texture(MARKS, false, false)).transparency(TRANSLUCENT_TRANSPARENCY).lightmap(ENABLE_LIGHTMAP).overlay(ENABLE_OVERLAY_COLOR).layering(POLYGON_OFFSET_LAYERING).writeMaskState(COLOR_MASK).build(true));
 	/** From this much damage on the holes in nanotech go through to whoever is inside. */
-	private static final float THROUGH = .5f;
+	private static final float THROUGH = .5f, THROUGH_LIQUID = .18f;
 	private static final int COLD = 0x8FDFFF, RAW = 0xFFC9D2DE;
 	private static final long OPENS = 260, CLOSES = 1100;
 
@@ -57,12 +57,15 @@ public final class Wear extends RenderPhase {
 		/** milliseconds; 0: long ago, or not yet */
 		long born, gone;
 		@Nullable Mesh.Bone bone;
-		float x, y, z, size;
+		float x, y, z, size, nx, ny, nz;
 		/** eight floats per corner, four corners per quad */
 		float[] decal;
 		/** where it was drawn last, in the world */
 		double wx, wy, wz;
 		long seen;
+		/** liquid metal, for this picture: how wide it is in the armour and in the lining, whether it goes through that, and where its waves begin */
+		float radius, lining, phase;
+		boolean open;
 
 		Mark(int code, long born) {
 			this.code = code;
@@ -81,9 +84,15 @@ public final class Wear extends RenderPhase {
 	private List<Integer> from = List.of();
 	private final List<Mark> marks = new ArrayList<>();
 	private float level;
+	/** liquid metal: the level as it is shown, which follows the real one slowly */
+	private float shown = -1;
+	private long shownAt;
 	@Nullable private Mesh mesh;
 	/** nanotech: holes near each quad of the model, null where there are none */
 	private Mark[][] near;
+	private int picture;
+	private int[] known;
+	private float[] middles;
 	private boolean waiting;
 	/** Is somebody inside, whose skin may be seen? */
 	public boolean inhabited;
@@ -146,15 +155,25 @@ public final class Wear extends RenderPhase {
 		return type != null && type.has(Ability.NANOTECH);
 	}
 
+	/** Made of liquid metal: it draws back from a wound with a thick rim and closes over it again. */
+	public boolean liquid() {
+		return type != null && type.has(Ability.LIQUID_METAL);
+	}
+
 	/** Can the one inside be seen through it? */
 	public boolean through() {
-		if (!nano() || level < THROUGH) return false;
+		if (!nano() || (liquid() ? depth() <= 0 : level < THROUGH)) return false;
 		for (Mark m : marks) if (deep(m)) return true;
 		return false;
 	}
 
 	private boolean deep(Mark m) {
-		return inhabited && level >= THROUGH && SuitWear.size(m.code) + (SuitWear.seed(m.code) & 1) > 1;
+		return inhabited && (liquid() ? depth() > 0 : level >= THROUGH) && SuitWear.size(m.code) + (SuitWear.seed(m.code) & 1) > 1;
+	}
+
+	/** Liquid metal: how far holes in the lining have opened, 0..1. */
+	private float depth() {
+		return MathHelper.clamp(((shown < 0 ? level : shown) - THROUGH_LIQUID) / .25f, 0, 1);
 	}
 
 	public boolean holes() {
@@ -170,6 +189,8 @@ public final class Wear extends RenderPhase {
 	public boolean ready(Mesh now) {
 		if (marks.isEmpty()) return false;
 		long time = clock();
+		shown = shown < 0 ? level : shown + (level - shown) * (1 - (float) Math.exp(-Math.min(500, time - shownAt) / 350f));
+		shownAt = time;
 		if (waiting) {
 			waiting = false;
 			for (Mark m : marks) m.born = time + (SuitWear.seed(m.code) & 15) * 30L;
@@ -183,6 +204,7 @@ public final class Wear extends RenderPhase {
 			}
 		}
 		if (mesh != now || left) bake(now);
+		if (liquid()) measure(time);
 		return !marks.isEmpty();
 	}
 
@@ -201,13 +223,15 @@ public final class Wear extends RenderPhase {
 		near = null;
 		if (!nano()) return;
 		near = new Mark[now.quads][];
+		known = new int[now.quads];
+		middles = new float[now.quads];
 		float[] d = now.data;
 		List<Mark> here = new ArrayList<>();
 		for (Mesh.Bone b : bones) for (Mesh.Group g : b.groups) for (int n = g.first(); n < g.first() + g.count(); n++) {
 			int q = n * Mesh.STRIDE;
 			float x = (d[q] + d[q + 16]) / 2, y = (d[q + 1] + d[q + 17]) / 2, z = (d[q + 2] + d[q + 18]) / 2, ex = d[q] - x, ey = d[q + 1] - y, ez = d[q + 2] - z, wide = MathHelper.sqrt(ex * ex + ey * ey + ez * ez);
 			here.clear();
-			for (Mark m : marks) if (m.bone == b && (!g.base() || deep(m)) && MathHelper.sqrt((m.x - x) * (m.x - x) + (m.y - y) * (m.y - y) + (m.z - z) * (m.z - z)) < m.size * 1.75f + wide) here.add(m);
+			for (Mark m : marks) if (m.bone == b && (!g.base() || deep(m) || liquid()) && MathHelper.sqrt((m.x - x) * (m.x - x) + (m.y - y) * (m.y - y) + (m.z - z) * (m.z - z)) < m.size * (liquid() ? 1.5f : 1.75f) + wide * (liquid() ? 1.2f : 1) + (liquid() ? 2 : 0)) here.add(m);
 			if (!here.isEmpty()) near[n] = here.toArray(new Mark[0]);
 		}
 	}
@@ -245,6 +269,9 @@ public final class Wear extends RenderPhase {
 		m.x = at(d, chosen, s, t);
 		m.y = at(d, chosen + 1, s, t);
 		m.z = at(d, chosen + 2, s, t);
+		m.nx = d[chosen + 5];
+		m.ny = d[chosen + 6];
+		m.nz = d[chosen + 7];
 		int big = SuitWear.size(m.code);
 		float own = .85f + .35f * r.nextFloat();
 		m.size = own * (nano() ? 1.05f + .50f * big : switch (SuitWear.kind(m.code)) {
@@ -331,7 +358,9 @@ public final class Wear extends RenderPhase {
 	public void draw(MeshPose pose, VertexConsumerProvider buffers, int light, boolean world) {
 		if (Pipeline.casting() || mesh != pose.mesh) return;
 		long now = clock();
-		VertexConsumer out = nano() ? null : buffers.getBuffer(LAYER);
+		int stitches = 0;
+		boolean liquid = liquid(), metal = liquid && world && Pipeline.metal();
+		VertexConsumer out = liquid ? buffers.getBuffer(metal ? Metal.of(pose.mesh.texture) : RenderLayer.getEntitySolid(pose.mesh.texture)) : nano() ? null : buffers.getBuffer(LAYER);
 		Vec3d cam = world ? MinecraftClient.getInstance().gameRenderer.getCamera().getPos() : null;
 		for (Mark k : marks) {
 			if (k.bone == null) continue;
@@ -343,6 +372,11 @@ public final class Wear extends RenderPhase {
 				k.wy = cam.y + m.m01() * k.x + m.m11() * k.y + m.m21() * k.z + m.m31();
 				k.wz = cam.z + m.m02() * k.x + m.m12() * k.y + m.m22() * k.z + m.m32();
 				k.seen = now;
+			}
+			if (liquid) {
+				float open = k.grown(now);
+				if (open > .04f && ++stitches <= 2) Liquid.of(pose.mesh).stitch(out, m, MeshRenderer.NOR[i], k.x, k.y, k.z, k.nx, k.ny, k.nz, k.size, open, SuitWear.seed(k.code), metal, light);
+				continue;
 			}
 			if (out == null || k.decal == null) continue;
 			Matrix3f n = MeshRenderer.NOR[i];
@@ -362,6 +396,67 @@ public final class Wear extends RenderPhase {
 	/** Is this quad close to a hole, so that it has to be drawn cell by cell? */
 	boolean torn(int q) {
 		return near != null && near[q / Mesh.STRIDE] != null;
+	}
+
+	/** Liquid metal: do holes near this quad go through the lining as well? */
+	boolean deep(int q) {
+		Mark[] holes = near[q / Mesh.STRIDE];
+		if (holes != null) for (Mark m : holes) if (m.open) return true;
+		return false;
+	}
+
+	/** Everything about the wounds that is the same for a whole picture. */
+	private void measure(long now) {
+		picture++;
+		float wide = .66f + .50f * Math.max(0, shown), lining = MathHelper.sqrt(depth());
+		for (Mark m : marks) {
+			float k = m.grown(now);
+			m.radius = k < .02f ? 0 : m.size * wide * k;
+			m.lining = m.radius * lining;
+			m.open = deep(m);
+			m.phase = SuitWear.seed(m.code) * .37f;
+		}
+	}
+
+	/** The same as {@link #safe} for the middle of a quad, worked out once per picture however often the model is drawn. */
+	float middle(int q, float time) {
+		int n = q / Mesh.STRIDE;
+		if (known[n] != picture) {
+			known[n] = picture;
+			float[] d = mesh.data;
+			middles[n] = safe(q, (d[q] + d[q + 16]) / 2, (d[q + 1] + d[q + 17]) / 2, (d[q + 2] + d[q + 18]) / 2, time, 99, ((int) d[q + Mesh.FLAGS] & Mesh.BASE) != 0 && deep(q), null);
+		}
+		return middles[n];
+	}
+
+	/**
+	 * Liquid metal: how far a place is from the rim of the nearest wound, negative inside. Rims are wavy and never quite still.
+	 *
+	 * @param most  farther away than this is all the same
+	 * @param deep  only wounds that go through the lining
+	 * @param slope if given: which way, and how fast, that grows
+	 */
+	float safe(int q, float x, float y, float z, float time, float most, boolean deep, @Nullable float[] slope) {
+		Mark[] holes = near[q / Mesh.STRIDE];
+		if (holes == null) return most;
+		float least = most;
+		for (Mark m : holes) {
+			if (deep && !m.open) continue;
+			float r = deep ? m.lining : m.radius;
+			if (r <= 0) continue;
+			float dx = x - m.x, dy = y - m.y, dz = z - m.z, far = MathHelper.sqrt(dx * dx + dy * dy + dz * dz);
+			if (far - r * 1.35f >= least) continue;                              // no wave is high enough
+			float s = m.phase, a = x * 1.5f + y * .9f + s, b = y * 1.9f - z * 1.6f + s * 1.7f, c = (x + z) * 2.6f - y * 2.1f + time * 1.5f + s;
+			float here = far - r * (1 + .17f * MathHelper.sin(a) + .13f * MathHelper.sin(b) + .05f * MathHelper.sin(c));
+			if (here >= least) continue;
+			least = here;
+			if (slope == null) continue;
+			float l = 1 / Math.max(.05f, far), ca = .17f * r * MathHelper.cos(a), cb = .13f * r * MathHelper.cos(b), cc = .05f * r * MathHelper.cos(c);
+			slope[0] = dx * l - ca * 1.5f - cc * 2.6f;
+			slope[1] = dy * l - ca * .9f - cb * 1.9f + cc * 2.1f;
+			slope[2] = dz * l + cb * 1.6f - cc * 2.6f;
+		}
+		return least;
 	}
 
 	/** How much light falls from the rims of the holes on the under-layer here. */
@@ -438,9 +533,9 @@ public final class Wear extends RenderPhase {
 			boolean fresh = m.born != 0 && m.gone == 0 && now - m.born < 50 && now >= m.born;
 			if (!fresh) continue;
 			if (nano()) {
-				for (int i = 0; i < 9 + 5 * SuitWear.size(m.code); i++) flake(w, r, m, .16);
-				if (r.nextInt(3) == 0) w.addParticle(ModParticles.ARC, m.wx, m.wy, m.wz, 0, 0, 0);
-				if (loud) w.playSound(m.wx, m.wy, m.wz, ModSounds.NANO_SHED, SoundCategory.PLAYERS, .8f, .9f + r.nextFloat() * .25f, false);
+				for (int i = 0; i < (liquid() ? 4 + 2 * SuitWear.size(m.code) : 9 + 5 * SuitWear.size(m.code)); i++) flake(w, r, m, .16);
+				if (!liquid() && r.nextInt(3) == 0) w.addParticle(ModParticles.ARC, m.wx, m.wy, m.wz, 0, 0, 0);
+				if (loud) w.playSound(m.wx, m.wy, m.wz, liquid() ? ModSounds.LIQUID_HIT : ModSounds.NANO_SHED, SoundCategory.PLAYERS, .8f, .9f + r.nextFloat() * .25f, false);
 			} else {
 				boolean soot = SuitWear.kind(m.code) == SuitWear.Kind.SCORCH;
 				for (int i = 0; i < (soot ? 3 : 7); i++) w.addParticle(ModParticles.SPARK, m.wx, m.wy, m.wz, r.nextGaussian() * .09, .06 + r.nextFloat() * .12, r.nextGaussian() * .09);
@@ -453,7 +548,7 @@ public final class Wear extends RenderPhase {
 		Mark m = marks.get(r.nextInt(marks.size()));
 		if (m.seen == 0 || now - m.seen > 400) return;
 		if (nano()) {
-			if (r.nextFloat() < .04f + .05f * shown * m.grown(now)) flake(w, r, m, .03);
+			if (r.nextFloat() < (liquid() ? .012f : .04f) + (liquid() ? .008f : .05f) * shown * m.grown(now)) flake(w, r, m, .03);
 		} else if (level > .55f && r.nextInt(level > .97f ? 14 : 50) == 0) {
 			w.addParticle(level > .8f && r.nextBoolean() ? ModParticles.ARC : ModParticles.SPARK, m.wx, m.wy, m.wz, r.nextGaussian() * .04, .05, r.nextGaussian() * .04);
 			if (level > .8f) w.addParticle(ParticleTypes.SMOKE, m.wx, m.wy, m.wz, 0, .02, 0);
@@ -462,7 +557,7 @@ public final class Wear extends RenderPhase {
 
 	private void flake(World w, Random r, Mark m, double fast) {
 		double a = m.size / 16 * .8;
-		Flake.add(w, m.wx + (r.nextFloat() - .5) * a * 2, m.wy + (r.nextFloat() - .5) * a * 2, m.wz + (r.nextFloat() - .5) * a * 2, r.nextGaussian() * fast, r.nextFloat() * fast, r.nextGaussian() * fast, color(r), nano());
+		Flake.add(w, m.wx + (r.nextFloat() - .5) * a * 2, m.wy + (r.nextFloat() - .5) * a * 2, m.wz + (r.nextFloat() - .5) * a * 2, r.nextGaussian() * fast, r.nextFloat() * fast, r.nextGaussian() * fast, color(r), liquid() ? Flake.DROP : nano() ? Flake.NANITE : Flake.CHIP);
 	}
 
 	/** One of the colours of its paint. */
@@ -470,6 +565,7 @@ public final class Wear extends RenderPhase {
 		return switch (type) {
 			case MK_1 -> 0x6A6660;
 			case MK_2 -> 0xB9C0C8;
+			case MK_100 -> r.nextInt(4) == 0 ? 0xFFFFFF : 0xC9CFE2;
 			case MK_5 -> r.nextInt(3) == 0 ? 0xB01C22 : 0xC4CAD0;
 			case MK_42 -> r.nextInt(3) == 0 ? 0xA8141C : 0xD8A23E;
 			default -> r.nextInt(3) == 0 ? 0xD8A23E : 0xA8141C;

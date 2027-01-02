@@ -17,7 +17,7 @@ A = f'assets/{NS}'; DT = f'data/{NS}'
 S = lambda n: f'{NS}:{n}'
 ID = lambda n: n if ':' in n else (S(n) if n in OWN else 'minecraft:' + n)
 
-SUITS = ['mk_1', 'mk_2', 'mk_3', 'mk_4', 'mk_5', 'mk_42', 'mk_43', 'mk_44', 'mk_50', 'mk_85']
+SUITS = ['mk_1', 'mk_2', 'mk_3', 'mk_4', 'mk_5', 'mk_42', 'mk_43', 'mk_44', 'mk_50', 'mk_85', 'mk_100']
 SLOTS = ['helmet', 'chestplate', 'left_arm', 'right_arm', 'left_leg', 'right_leg']
 MACHINES = {'flux_core_generator': 'Flux Core Generator', 'energy_storage': 'Energy Storage Unit', 'component_fabricator': 'Suit Component Fabricator', 'assembly_table': 'Advanced Assembly Table',
             'research_computer': 'Research Computer', 'holo_display': 'Holographic Suit Display', 'charging_station': 'Suit Charging Station', 'armor_bay': 'Armor Bay', 'robot_dock': 'Robot Charging Station', 'forge_anvil': 'Forge Anvil'}
@@ -137,7 +137,7 @@ FAB = dict(     # ingredients, result count, energy, ticks
     reactor_upgrade=(dict(flux_core=1, power_cell=4, quantum_processor=1, gold_titanium_plate=2), 1, 40000, 240), thruster_upgrade=(dict(flight_thruster=2, quantum_processor=1, gold_titanium_plate=2), 1, 40000, 240),
     pulsar_upgrade=(dict(pulsar_emitter=2, quantum_processor=1, gold_titanium_plate=2), 1, 40000, 240), plating_upgrade=(dict(gold_titanium_plate=8, hydraulic_piston=2, netherite_scrap=1, precision_circuit=2), 1, 40000, 240))
 G = lambda h, c, a, l, e, t: dict(helmet=h, chest=c, arms=a, legs=l, energy=e, time=t)
-IP, TP, GT, SV, HY, CI, VI, EM, TH, QP, NA = 'iron_plate', 'titanium_plate', 'gold_titanium_plate', 'servo_motor', 'hydraulic_piston', 'precision_circuit', 'hud_visor', 'pulsar_emitter', 'flight_thruster', 'quantum_processor', 'nanites'
+IP, TP, GT, SV, HY, CI, VI, EM, TH, QP, NA, LM = 'iron_plate', 'titanium_plate', 'gold_titanium_plate', 'servo_motor', 'hydraulic_piston', 'precision_circuit', 'hud_visor', 'pulsar_emitter', 'flight_thruster', 'quantum_processor', 'nanites', 'living_metal'
 FAB.update(multiverse.FAB)
 
 GANTRY = dict(
@@ -151,7 +151,9 @@ GANTRY = dict(
     mk_43=G({GT: 8, VI: 1, QP: 2}, {GT: 18, 'flux_core': 2, QP: 3, 'power_cell': 6, SV: 6}, {GT: 14, EM: 4, TH: 2, QP: 2, SV: 8}, {GT: 16, TH: 4, QP: 2, SV: 8, HY: 4}, 1_200_000, 1600),
     mk_44=G({GT: 16, VI: 1, QP: 2, 'heavy_servo': 2}, {GT: 42, 'flux_core': 3, QP: 4, 'heavy_servo': 6, 'netherite_ingot': 2}, {GT: 32, EM: 4, 'heavy_servo': 8, 'netherite_ingot': 1, HY: 8}, {GT: 38, TH: 6, 'heavy_servo': 8, 'netherite_ingot': 1, HY: 8}, 2_500_000, 2400),
     mk_50=G({NA: 16, VI: 1, QP: 2}, {NA: 44, 'exotic_core': 1, QP: 4}, {NA: 28, EM: 3, QP: 2}, {NA: 32, TH: 4, QP: 2}, 3_500_000, 2000),
-    mk_85=G({NA: 28, VI: 1, QP: 4, 'gold_titanium_ingot': 4}, {NA: 72, 'exotic_core': 2, QP: 6, 'netherite_ingot': 2, 'gold_titanium_ingot': 8}, {NA: 44, EM: 4, QP: 4, 'netherite_ingot': 1}, {NA: 52, TH: 6, QP: 4, 'netherite_ingot': 1}, 6_000_000, 2600))
+    mk_85=G({NA: 28, VI: 1, QP: 4, 'gold_titanium_ingot': 4}, {NA: 72, 'exotic_core': 2, QP: 6, 'netherite_ingot': 2, 'gold_titanium_ingot': 8}, {NA: 44, EM: 4, QP: 4, 'netherite_ingot': 1}, {NA: 52, TH: 6, QP: 4, 'netherite_ingot': 1}, 6_000_000, 2600),
+    # needs all four other Earths, the Moon and a dozen nether stars
+    mk_100=G({LM: 16, 'entangled_core': 1, 'singularity_lens': 1}, {LM: 48, 'fusion_core': 4, 'entangled_core': 2, 'netherite_block': 2}, {LM: 28, 'field_coil': 4, 'entangled_core': 2, 'singularity_lens': 1}, {LM: 36, 'quantum_cell': 6, 'entangled_core': 1, 'netherite_block': 1}, 24_000_000, 3600))
 
 
 def recipes():
@@ -205,6 +207,7 @@ def world():
     for n, k in dict(pulsar='pulsar', corebeam='corebeam', flamethrower='flamethrower', impact='impact').items(): w(f'{DT}/damage_type/{n}.json', {'message_id': f'{NS}.{k}', 'exhaustion': .1, 'scaling': 'when_caused_by_living_non_player', **({'effects': 'burning'} if n == 'flamethrower' else {})})
     w(f'{DT}/damage_type/vacuum.json', {'message_id': f'{NS}.vacuum', 'exhaustion': 0, 'scaling': 'never', 'effects': 'drowning'})
     for t in ('bypasses_armor', 'bypasses_shield'): tag(f'minecraft/tags/damage_type/{t}', [S('vacuum')])
+    tag('minecraft/tags/damage_type/no_impact', [S('vacuum')])                 # no air is no blow: it must not stop a jump
     tag('minecraft/tags/damage_type/is_projectile', [S('pulsar')]); tag('minecraft/tags/damage_type/is_fire', [S('flamethrower')]); tag('minecraft/tags/damage_type/no_knockback', [S('corebeam'), S('flamethrower'), S('vacuum')])
     tag('minecraft/tags/damage_type/is_player_attack', [S(x) for x in ('pulsar', 'corebeam', 'flamethrower', 'impact')])
     for m, size, count, lo, hi, air in (('titanium', 7, 9, -48, 56, 0.), ('palladium', 4, 6, -64, 20, .4)):
@@ -270,6 +273,7 @@ ADV = [  # id, parent, icon, title, text, frame, item that completes it
     ('exotic', 'computer', 'exotic_core', 'Exotic Matter', 'Create a reactor core that never burns out', 'goal', 'exotic_core'),
     ('nanotech', 'exotic', 'mk_50_helmet', 'Liquid Metal', 'Assemble the nanotech MK 50', 'challenge', 'mk_50_chestplate'),
     ('mk_85', 'nanotech', 'mk_85_helmet', 'The Last Word', 'Assemble the MK 85', 'challenge', 'mk_85_chestplate'),
+    ('mk_100', 'mk_85', 'mk_100_helmet', 'Second Skin', 'Assemble the MK 100, a suit of liquid metal', 'challenge', 'mk_100_chestplate'),
     ('space', 'mk_3', 'mk_3_chestplate', 'The Whole World', 'Fly so high that you can see the entire planet', 'challenge', None),
     ('starship', 'mk_3', 'starship', 'Wheels Up', 'Craft the Peregrine Starfighter', 'goal', 'starship'),
     ('moon', 'space', 'moon_dust', 'One Small Step', 'Fly to the Moon', 'challenge', None),
@@ -290,15 +294,15 @@ def language():
     L[f'item.{NS}.starship'] = 'Peregrine Starfighter'; B('assembly_gantry', 'Assembly Gantry'); B('power_cable', 'Industrial Power Cable'); B('titanium_block', 'Block of Titanium')
     L[f'item.{NS}.workshop_bot'] = 'DUM-E'
     L[f'itemGroup.{NS}.main'] = 'Stark Solutions'; L[f'item.{NS}.suit_piece'] = '%s %s'; L[f'item.{NS}.mk_5_case'] = 'MK 5 Case'; B('mk_5_case', 'MK 5 Case')
-    num = dict(mk_1='MK 1', mk_2='MK 2', mk_3='MK 3', mk_4='MK 4', mk_5='MK 5', mk_42='MK 42', mk_43='MK 43', mk_44='MK 44', mk_50='MK 50', mk_85='MK 85')
-    role = dict(mk_1='Prototype', mk_2='Test Flight', mk_3='Combat', mk_4='Refined', mk_5='Portable', mk_42='Modular', mk_43='Advanced', mk_44='Mammoth', mk_50='Nanotech', mk_85='Flagship')
+    num = dict(mk_1='MK 1', mk_2='MK 2', mk_3='MK 3', mk_4='MK 4', mk_5='MK 5', mk_42='MK 42', mk_43='MK 43', mk_44='MK 44', mk_50='MK 50', mk_85='MK 85', mk_100='MK 100')
+    role = dict(mk_1='Prototype', mk_2='Test Flight', mk_3='Combat', mk_4='Refined', mk_5='Portable', mk_42='Modular', mk_43='Advanced', mk_44='Mammoth', mk_50='Nanotech', mk_85='Flagship', mk_100='Living Metal')
     info = dict(mk_1='Hand-hammered iron and a flamethrower. Slow, heavy, unforgettable.', mk_2='Bare titanium with real thrusters. Fast, but it ices up at altitude.', mk_3='The first real fighter: corebeam and shoulder missiles.',
                 mk_4='Lighter servos, faster reactor and a cutting laser.', mk_5='Folds into a case you can carry. Light armor, small reactor.', mk_42='Every section flies on its own. Recall it, or blast it off.',
-                mk_43='Sentry shoulder guns and heavier plating.', mk_44='Enormous. Heavy fists, heavy pulsars, heavy energy bill.', mk_50='Nanites flow from the housing. Shield and self-repair.', mk_85='The flagship: energy blade and lightning absorption.')
+                mk_43='Sentry shoulder guns and heavier plating.', mk_44='Enormous. Heavy fists, heavy pulsars, heavy energy bill.', mk_50='Nanites flow from the housing. Shield and self-repair.', mk_85='The flagship: energy blade and lightning absorption.', mk_100='Liquid metal. It flows, heals and reaches out on its own.')
     for s in SUITS: L[f'suit.{NS}.{s}'] = num[s]; L[f'suit.{NS}.{s}.role'] = role[s]; L[f'suit.{NS}.{s}.info'] = info[s]
     for k, v in zip(SLOTS, ('Helmet', 'Chestplate', 'Left Arm', 'Right Arm', 'Left Leg', 'Right Leg')): L[f'suit_slot.{NS}.{k}'] = v
     for k, v in dict(flight='Flight', hover='Hover', pulsars='Pulsars', corebeam='Corebeam', emergency_flight='Emergency Flight', targeting='Target Tracking', hud='Helmet HUD', recall='Suit Recall', nanotech='Nanotech', flamethrower='Flamethrower',
-                     afterburner='Afterburner', missiles='Micro Missiles', wrist_laser='Wrist Laser', suitcase='Case Mode', dispatch='Section Dispatch', sentry='Sentry Guns', ground_slam='Ground Slam', nano_shield='Nano Shield', energy_blade='Energy Blade',
+                     afterburner='Afterburner', missiles='Micro Missiles', wrist_laser='Wrist Laser', suitcase='Case Mode', dispatch='Section Dispatch', sentry='Sentry Guns', ground_slam='Ground Slam', nano_shield='Nano Shield', energy_blade='Energy Blade', strands='Strands', liquid_metal='Liquid Metal',
                      icing='Ices Above Y 230', lightning_absorption='Lightning Absorption', self_repair='Self-Repair').items(): L[f'ability.{NS}.{k}'] = v
     T = lambda k, v: L.__setitem__(f'tooltip.{NS}.{k}', v)
     T('armor', '+%s Armor'); T('energy', '%s / %s SE'); T('special', 'Special: %s'); T('broken', 'Broken - repair at an Assembly Table'); T('equip', 'Use to equip'); T('suitcase', 'Put it on the ground, then use it to suit up'); T('suitcase_air', 'Use it in the air to suit up from the hand'); T('uplink', 'Calls a Mammoth down from orbit'); T('uplink_2', 'Needs the MK 44 blueprint and open sky'); T('upgrade_hint', 'Install in a chestplate at an Assembly Table')
@@ -318,7 +322,7 @@ def language():
     N = lambda k, v: L.__setitem__(f'notice.{NS}.{k}', v)
     for k, v in dict(online='SYSTEMS ONLINE', offline='POWER FAILURE - SYSTEMS OFFLINE', low_power='LOW POWER', no_power='INSUFFICIENT POWER', emergency='EMERGENCY THRUSTERS', icing='WARNING: ICE BUILD-UP', frozen='SYSTEMS FROZEN', component_lost='COMPONENT FAILURE',
                      no_hover='HOVER NOT AVAILABLE ON THIS SUIT', no_pulsar='NO PULSAR IN THIS ARM', no_corebeam='COREBEAM NOT AVAILABLE', cooldown='SYSTEM RECHARGING', no_chest='CHESTPLATE REQUIRED', incomplete='COMPLETE MK 5 REQUIRED', sentry_on='SENTRY GUNS ACTIVE',
-                     sentry_off='SENTRY GUNS STANDBY', supercharged='SUPERCHARGED: 150%', space='YOU ARE IN SPACE', reentry='RE-ENTERING THE ATMOSPHERE', back_in_orbit='BACK IN EARTH ORBIT', injection='COURSE LOCKED: HOLD FULL THRUST', outbound='LEAVING EARTH ORBIT', homeward='LEAVING LUNAR ORBIT', moon='LUNAR SURFACE AHEAD', course='OFF COURSE: GUIDANCE CORRECTING', drift='NO THRUST: DRIFTING TO THE NEAREST WORLD', vacuum='VACUUM: CLOSE YOUR SUIT', nothing_to_recall='NO SUIT IN RANGE', suit_ready='SUIT ONLINE', orbital_inbound='CRADLE: PACKAGE INBOUND', orbital_return='CRADLE: PACKAGE RETURNING TO ORBIT', orbital_landed='CRADLE: PACKAGE HAS LANDED', no_sky='NO LINE OF SIGHT TO ORBIT').items(): N(k, v)
+                     sentry_off='SENTRY GUNS STANDBY', supercharged='SUPERCHARGED: 150%', space='YOU ARE IN SPACE', reentry='RE-ENTERING THE ATMOSPHERE', back_in_orbit='BACK IN EARTH ORBIT', injection='COURSE LOCKED: HOLD FULL THRUST', outbound='LEAVING EARTH ORBIT', homeward='LEAVING LUNAR ORBIT', moon='LUNAR SURFACE AHEAD', course='OFF COURSE: GUIDANCE CORRECTING', drift='NO THRUST: DRIFTING TO THE NEAREST WORLD', vacuum='VACUUM: CLOSE YOUR SUIT', nothing_to_recall='NO SUIT IN RANGE', suit_ready='SUIT ONLINE', orbital_inbound='CRADLE: PACKAGE INBOUND', orbital_return='CRADLE: PACKAGE RETURNING TO ORBIT', orbital_landed='CRADLE: PACKAGE HAS LANDED', no_sky='NO LINE OF SIGHT TO ORBIT', strands_none='NOTHING IN REACH').items(): N(k, v)
     H = lambda k, v: L.__setitem__(f'hud.{NS}.{k}', v)
     for k, v in dict(energy='REACTOR', integrity='INTEGRITY', vitals='VITALS', speed='M/S', altitude='ALT', grounded='GROUNDED', flight='FLIGHT', hover='HOVER', boost='SUPERSONIC', emergency='EMERGENCY', offline='OFFLINE', armor='ARMOR', target='TARGET', locked='LOCKED', distance='%s m',
                      heavy='MAMMOTH', load='SERVO LOAD', impact='IMPACT FORCE', charge='CHARGE', corebeam='COREBEAM', left='L', right='R', ready='READY', special='SPECIAL', retracted='NANOTECH HOUSED', upper='UPPER ATMOSPHERE', space='SPACE', space_in='SPACE IN %s M', sealed='SUIT SEALED', leaking='AIR LEAKING', power='POWER', moon_course='MOON', moon_hint='AIM HERE, HOLD FULL THRUST', injection='TRANS-LUNAR BURN  T-%s S', voyage='TRANSFER ORBIT', to_earth='EARTH  %s KM', to_moon='MOON  %s KM', homeward='EARTH', lunar='LUNAR SURFACE', gravity='GRAVITY 0.17 G', leave='EARTH TRANSFER ABOVE %s M', breathable='AIR SUPPLY IN RANGE', site_0='LANDING SITE', site_1='RESEARCH STATION', site_2='FOUNDRY', site_3='CAVE').items(): H(k, v)
@@ -352,7 +356,7 @@ def language():
     for k, a, b in (('pulsar', '%1$s was blasted by a pulsar', '%1$s was blasted by %2$s'), ('corebeam', '%1$s was vaporized', '%1$s was vaporized by %2$s\'s corebeam'), ('flamethrower', '%1$s was roasted', '%1$s was roasted by %2$s'), ('impact', '%1$s was flattened', '%1$s was flattened by %2$s'), ('vacuum', '%1$s ran out of air in space', '%1$s ran out of air in space while fighting %2$s')):
         for suffix, v in (('', a), ('.player', b), ('.item', b)): L[f'death.attack.{NS}.{k}{suffix}'] = v
     for k, v in dict(pulsar_charge='Pulsar charges', pulsar_fire='Pulsar fires', pulsar_impact='Pulsar hits', thruster_start='Thrusters ignite', thruster_loop='Thrusters roar', thruster_stop='Thrusters shut down', sonic_boom='Sonic boom', corebeam_charge='Corebeam charges', corebeam_loop='Corebeam fires',
-                     suit_scratch='Armor is scratched', nano_shed='Nanites crumble', bot_move='Robot drives', bot_chirp='Robot chirps', bot_proud='Robot is proud', bot_sad='Robot is sad', bot_weld='Robot welds', bot_spray='Extinguisher hisses', dock_plug='Robot docks', portal_open='Portal tears open', portal_close='Portal collapses', portal_hum='Portal hums', portal_pulse='Portal pulses', ground_lift='The ground comes loose', world_break='A world breaks apart', new_earth='A new world',
+                     suit_scratch='Armor is scratched', nano_shed='Nanites crumble', liquid_flow='Liquid metal flows over the body', liquid_retract='Liquid metal flows back', liquid_open='Hood flows open', liquid_close='Hood flows shut', liquid_hit='Liquid metal splashes', strands='Strands shoot out', strands_grab='Strands grab hold', bot_move='Robot drives', bot_chirp='Robot chirps', bot_proud='Robot is proud', bot_sad='Robot is sad', bot_weld='Robot welds', bot_spray='Extinguisher hisses', dock_plug='Robot docks', portal_open='Portal tears open', portal_close='Portal collapses', portal_hum='Portal hums', portal_pulse='Portal pulses', ground_lift='The ground comes loose', world_break='A world breaks apart', new_earth='A new world',
                      laser_loop='Laser cuts', flame_loop='Flamethrower burns', missile_launch='Missiles launch', faceplate='Faceplate moves', equip='Armor locks in place', nano_flow='Nanites flow over the body', nano_retract='Nanites flow back', nano_form='Nanites take shape', nano_spray='Nanites pour out', arm_swing='Robot arm swings', arm_reach='Robot arm reaches', ring_spin='Assembly rings turn', bolt_gun='Bolts are driven in', plate_shut='Armor plates close', frame_dock='Back frame locks on', floor_open='Floor hatches open', recall='Suit answers', power_up='Systems power up', power_down='Systems power down', alarm='Suit alarm', heavy_step='Mammoth stomps',
                      slam='Ground shakes', forge_load='Scrap clatters', forge_bellows='Bellows blow', forge_strike='Hammer strikes', forge_ring='Anvil rings', forge_dull='Cold iron clanks', forge_quench='Hot metal hisses', forge_triumph='Something heavy begins', shield='Shield hums', gantry_servo='Gantry arm moves', gantry_weld='Gantry welds', gantry_stage='Assembly stage completes', gantry_complete='Assembly completes', reactor_hum='Flux core hums',
                      rig_hydraulic='Hydraulics hiss', rig_ratchet='Ratchet clicks', rig_clamp='Clamp closes', rig_hammer='Hammer strikes armor', rig_wrench='Bolts are tightened', rig_steam='Steam escapes', rig_drill='Screws are driven', rig_latch='Latch snaps shut', rig_whir='Servos whir', rig_unfold='Armor unfolds', suit_boot_old='Reactor coughs to life', suit_boot='Suit comes online',

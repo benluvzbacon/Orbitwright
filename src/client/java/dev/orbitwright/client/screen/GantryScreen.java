@@ -26,6 +26,8 @@ import java.util.Locale;
 public final class GantryScreen extends OwScreen<MachineScreenHandlers.Gantry> {
 	private final GantryBlockEntity be;
 	private float yaw = 205, spin = .5f;
+	/** the list of suits: height of a line, and from one to the next, so that all of them fit */
+	public static final float STEP = Math.min(19, 191f / SuitType.values().length), LINE = STEP - 1;
 	private final float[] hover = new float[SuitType.values().length];
 
 	public GantryScreen(MachineScreenHandlers.Gantry handler, PlayerInventory inv, Text title) {
@@ -90,13 +92,13 @@ public final class GantryScreen extends OwScreen<MachineScreenHandlers.Gantry> {
 		box(ctx, 5, 19, 90, 204, tr("suits"));
 		for (int i = 0; i < suits.length; i++) {
 			SuitType s = suits[i];
-			float ry = 31 + i * 19;
-			boolean sel = shown() == s, un = ClientState.unlocked(s), in = mx >= 8 && mx < 92 && my >= ry && my < ry + 18;
+			float ry = 31 + i * STEP;
+			boolean sel = shown() == s, un = ClientState.unlocked(s), in = mx >= 8 && mx < 92 && my >= ry && my < ry + LINE;
 			hover[i] += ((in ? 1 : 0) - hover[i]) * .3f;
-			Ui.panel(ctx, 8, ry, 84, 18, 3, sel ? 0xB01C5A7C : Ui.alpha(0x123040, .5f + .3f * hover[i]), sel ? Ui.CYAN : Ui.alpha(0x3A8AB0, .35f + .5f * hover[i]));
-			if (sel) Ui.rect(ctx, 8.5f, ry + 4, 1.6f, 10, Ui.PALE);
-			Ui.text(ctx, "MK " + s.number, 13, ry + 2.5f, un ? sel ? 0xFFFFFFFF : Ui.PALE : 0xFF6F8592, .9f);
-			Ui.fit(ctx, un ? Text.translatable("suit.orbitwright." + s.key + ".role") : tr("locked"), 13, ry + 10.8f, 70, un ? Ui.DIM : 0xFF8A5A50, .62f);
+			Ui.panel(ctx, 8, ry, 84, LINE, 3, sel ? 0xB01C5A7C : Ui.alpha(0x123040, .5f + .3f * hover[i]), sel ? Ui.CYAN : Ui.alpha(0x3A8AB0, .35f + .5f * hover[i]));
+			if (sel) Ui.rect(ctx, 8.5f, ry + 4, 1.6f, LINE - 8, Ui.PALE);
+			Ui.text(ctx, "MK " + s.number, 13, ry + LINE * .5f - 6.7f, un ? sel ? 0xFFFFFFFF : Ui.PALE : 0xFF6F8592, .9f);
+			Ui.fit(ctx, un ? Text.translatable("suit.orbitwright." + s.key + ".role") : tr("locked"), 13, ry + LINE * .5f + 1.5f, 70, un ? Ui.DIM : 0xFF8A5A50, .62f);
 			if (in) {
 				List<Text> l = new ArrayList<>();
 				l.add(s.title());
@@ -221,7 +223,7 @@ public final class GantryScreen extends OwScreen<MachineScreenHandlers.Gantry> {
 
 	@Override
 	public boolean mouseClicked(double mx, double my, int button) {
-		if (button == 0) for (int i = 0; i < SuitType.values().length; i++) if (over(mx, my, 8, 31 + i * 19, 84, 18)) {
+		if (button == 0) for (int i = 0; i < SuitType.values().length; i++) if (over(mx, my, 8, 31 + i * STEP, 84, LINE)) {
 			press(i);
 			click();
 			return true;

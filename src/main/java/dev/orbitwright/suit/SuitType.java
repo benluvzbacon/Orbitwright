@@ -54,7 +54,12 @@ public enum SuitType implements StringIdentifiable {
 	MK_85("mk_85", MK_50, 48, 2_000_000,
 			new Reactor(600_000, 200), new Flight(1.50f, 2.90f, .125f, .915f, .90f, 8, 16, 44),
 			new Frame(new int[]{5, 10, 4, 6}, 5f, .11f, 3200, 10f, 2.8f, .28f, .16f, 1f), new Weapons(16f, 12f), 0xB8F2FF, 0xFFD890,
-			EnumSet.of(FLIGHT, HOVER, PULSARS, COREBEAM, EMERGENCY_FLIGHT, TARGETING, HUD, RECALL, NANOTECH, ENERGY_BLADE, SELF_REPAIR, LIGHTNING_ABSORPTION));
+			EnumSet.of(FLIGHT, HOVER, PULSARS, COREBEAM, EMERGENCY_FLIGHT, TARGETING, HUD, RECALL, NANOTECH, ENERGY_BLADE, SELF_REPAIR, LIGHTNING_ABSORPTION)),
+	/** no plates and no nanites: a liquid metal that listens to its wearer */
+	MK_100("mk_100", MK_85, 64, 8_000_000,
+			new Reactor(1_200_000, 360), new Flight(1.62f, 3.15f, .14f, .918f, .98f, 8, 16, 46),
+			new Frame(new int[]{6, 12, 5, 7}, 6f, .14f, 4800, 13f, 3.2f, .32f, .18f, 1f), new Weapons(20f, 15f), 0x9CF1FF, 0xC4F2FF,
+			EnumSet.of(FLIGHT, HOVER, PULSARS, COREBEAM, EMERGENCY_FLIGHT, TARGETING, HUD, RECALL, NANOTECH, STRANDS, SELF_REPAIR, LIGHTNING_ABSORPTION, LIQUID_METAL));
 
 	public record Reactor(int capacity, int recharge) { }
 
@@ -114,7 +119,7 @@ public enum SuitType implements StringIdentifiable {
 
 	/** The suit-specific ability on the special key. */
 	public Ability special() {
-		for (Ability a : abilities) if (a.ordinal() >= FLAMETHROWER.ordinal() && a.ordinal() <= ENERGY_BLADE.ordinal()) return a;
+		for (Ability a : abilities) if (a.ordinal() >= FLAMETHROWER.ordinal() && a.ordinal() <= STRANDS.ordinal()) return a;
 		throw new IllegalStateException(key);
 	}
 

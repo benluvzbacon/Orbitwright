@@ -1,5 +1,6 @@
 package dev.orbitwright.client.render;
 
+import dev.orbitwright.client.suit.SuitAnim.Blend;
 import dev.orbitwright.cinema.Deployment;
 import dev.orbitwright.cinema.Track;
 import dev.orbitwright.client.cinema.Cinema;
@@ -35,7 +36,7 @@ public final class StandingSuitRenderer extends EntityRenderer<StandingSuitEntit
 	/** What one of them is doing on this client. */
 	private static final class State {
 		final SuitRig rig = SuitRig.stand(null);
-		float awake, yaw, pitch, open, lastAwake, lastYaw, lastPitch, lastOpen;
+		final Blend awake = new Blend(), yaw = new Blend(), pitch = new Blend(), open = new Blend();
 		int age = -1;
 		/** How it leaves: up into the open sky, or level towards wherever there is most room. */
 		boolean chosen, up;
@@ -68,15 +69,11 @@ public final class StandingSuitRenderer extends EntityRenderer<StandingSuitEntit
 	private static void tick(StandingSuitEntity e, State s, boolean busy) {
 		if (s.age == e.age) return;
 		s.age = e.age;
-		s.lastAwake = s.awake;
-		s.lastYaw = s.yaw;
-		s.lastPitch = s.pitch;
-		s.lastOpen = s.open;
 		PlayerEntity owner = null;
 		for (PlayerEntity p : e.getWorld().getPlayers()) if (e.belongsTo(p) && !p.isSpectator()) owner = p;
 		double d = owner == null ? 999 : owner.distanceTo(e);
 		boolean near = d < (e.heavy() ? NEAR + 2 : NEAR) && !busy;
-		s.awake += ((near ? 1 : 0) - s.awake) * .12f;
+		s.awake.to(near ? 1 : 0, .14f);
 		float yaw = 0, pitch = 0;
 		if (near) {
 			Vec3d to = owner.getEyePos().subtract(e.getX(), e.getY() + (e.heavy() ? 3.2 : 1.6), e.getZ());
@@ -85,10 +82,10 @@ public final class StandingSuitRenderer extends EntityRenderer<StandingSuitEntit
 			if (Math.abs(yaw) > 110) yaw = pitch = 0;                            // whoever stands behind it is not stared at with a broken neck
 			yaw = MathHelper.clamp(yaw, -62, 62);
 		}
-		s.yaw += (yaw - s.yaw) * .14f;
-		s.pitch += (pitch - s.pitch) * .14f;
+		s.yaw.to(yaw, .17f);
+		s.pitch.to(pitch, .17f);
 		// the Mammoth opens for its pilot
-		s.open += MathHelper.clamp((e.heavy() && (busy || d < 6) && e.phase() == StandingSuitEntity.Phase.STANDING ? 1 : 0) - s.open, -.055f, .055f);
+		s.open.to(e.heavy() && (busy || d < 6) && e.phase() == StandingSuitEntity.Phase.STANDING ? 1 : 0, .13f);
 	}
 
 	@Override
@@ -99,17 +96,17 @@ public final class StandingSuitRenderer extends EntityRenderer<StandingSuitEntit
 		if (out != null && out.kind() == Deployment.Kind.STEP_OUT) return;       // drawn around whoever is climbing out
 		SuitType suit = e.suit();
 		boolean heavy = e.heavy(), leaving = e.phase() == StandingSuitEntity.Phase.LEAVING;
-		float t = e.clock(delta), time = e.age + delta, awake = MathHelper.lerp(delta, s.lastAwake, s.awake), breathe = MathHelper.sin(time * .07f);
+		float t = e.clock(delta), time = e.age + delta, awake = s.awake.get(delta), breathe = MathHelper.sin(time * .07f);
 		SuitRig rig = s.rig;
 		for (SuitSlot slot : SuitSlot.VALUES) {
 			rig.type[slot.ordinal()] = e.type(slot);
 			dev.orbitwright.client.mesh.Wear.put(rig.wear, slot, e.type(slot), e.worn(slot), e.worn(slot) > 0 ? e.marks(slot) : java.util.List.of());
 		}
-		float look = MathHelper.lerp(delta, s.lastYaw, s.yaw) * MathHelper.RADIANS_PER_DEGREE, tilt = MathHelper.lerp(delta, s.lastPitch, s.pitch) * MathHelper.RADIANS_PER_DEGREE;
+		float look = s.yaw.get(delta) * MathHelper.RADIANS_PER_DEGREE, tilt = s.pitch.get(delta) * MathHelper.RADIANS_PER_DEGREE;
 		if (heavy) {
-			float open = MathHelper.lerp(delta, s.lastOpen, s.open);
+			float open = MathHelper.clamp(s.open.get(delta), 0, 1);
 			if (out != null) open = 1;
-			Cinema.parked(rig, Track.Ease.SMOOTH.at(open), out != null ? out.start() == 0 ? -1 : e.getWorld().getTime() - out.start() + delta : -1, tilt, look);
+			Cinema.parked(rig, open, out != null ? out.start() == 0 ? -1 : e.getWorld().getTime() - out.start() + delta : -1, tilt, look);
 		} else Cinema.standing(rig, suit, tilt + .06f * (1 - awake), look, breathe * (1 - awake * .4f));
 		float dead = e.charge() < 2 ? .12f : 1;
 		rig.power = dead * (leaving ? 1 : MathHelper.lerp(Track.smooth(40, 110, t), 1, .42f + .08f * breathe + .5f * awake));

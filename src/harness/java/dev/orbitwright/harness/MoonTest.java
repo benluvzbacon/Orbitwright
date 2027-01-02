@@ -45,6 +45,10 @@ final class MoonTest extends Script {
 			case 3 -> trip();
 			case 4 -> home();
 			case 5 -> rules();
+			case 9 -> jumps("moon_jump_a");
+			case 10 -> jumps("moon_jump_b");
+			case 11 -> jumps("moon_jump_c");
+			case 12 -> jumps("moon_jump_d");
 			default -> moves();
 		}
 	}
@@ -376,13 +380,68 @@ final class MoonTest extends Script {
 		return pilot(p -> p.getHealth());
 	}
 
+	/** Many jumps, each right after arriving, with what the game was busy with when the key went down. */
+	private static volatile boolean AIRLESS;
+	private static volatile double SPEED;
+
+	private void jumps(String name) {
+		net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.START_SERVER_TICK.register(server -> {
+			if (AIRLESS) for (var p : server.getPlayerManager().getPlayerList()) {      // the vacuum hurts in every tick: one of them meets the jump
+				p.setAir(-19);
+				p.timeUntilRegen = 0;
+			}
+		});
+		net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(server -> {
+			for (var p : server.getPlayerManager().getPlayerList()) {
+				if (p.hurtTime == p.maxHurtTime && p.hurtTime > 0) System.out.println("[jump] hurt by " + (p.getRecentDamageSource() == null ? "?" : p.getRecentDamageSource().getName()) + " air " + p.getAir() + " fall " + p.fallDistance + " vy " + p.getVelocity().y + " tick " + server.getTicks());
+				p.setHealth(20);
+			}
+		});
+		create(name, true, GameMode.SURVIVAL, true);
+		cmd("effect give @s minecraft:water_breathing infinite 0 true");
+		BlockPos site = moon(w -> LunarScanner.sites(w, LunarSite.LANDING, 0, 0).getFirst());
+		int x = site.getX() + 3, z = site.getZ() + 14, y = site.getY() + 1, good = 0, moved = 0;
+		for (int n = 0; n < 12; n++) {
+			if (n % 3 == 0) {
+				cmd("execute in minecraft:overworld run tp @s 0 120 0");
+				ticks(30);
+			}
+			at(x, y + 1, z, 0, 20);
+			until(400, () -> mc.currentScreen == null && me().isOnGround());
+			double from = call(() -> me().getY()), top = from;
+			String busy = call(() -> mc.currentScreen + " world " + me().getWorld().getRegistryKey().getValue().getPath() + " y " + me().getY() + " fps " + mc.getCurrentFps());
+			AIRLESS = n % 2 == 1;
+			ticks(3);
+			System.out.println("[jump] press");
+			key(GLFW.GLFW_KEY_SPACE, true);
+			String then = "";
+			for (int i = 0; i < 2; i++) {
+				ticks(1);
+				then += call(() -> " key " + mc.options.jumpKey.isPressed() + " input " + me().input.jumping + " ground " + me().isOnGround() + " vy " + (SPEED = me().getVelocity().y));
+			}
+			AIRLESS = false;
+			key(GLFW.GLFW_KEY_SPACE, false);
+			for (int i = 0; i < 20; i++) {
+				ticks(1);
+				top = Math.max(top, call(() -> me().getY()));
+			}
+			boolean up = top - from > 1;
+			if (Math.abs(call(() -> SPEED) - .297) > .002) moved++;
+			if (up) good++;
+			System.out.println("[jump] " + n + (n % 2 == 1 ? " airless" : "") + (up ? " ok " : " MISSED ") + busy + " |" + then + " | rose " + (top - from));
+			until(200, () -> me().isOnGround());
+		}
+		check("every jump on the Moon is taken", good == 12, good + " of 12");
+		check("running out of air does not change the speed of a jump", moved == 0, moved + " of 12 changed");
+	}
+
 	/** Weight, air, falls, saving, commands. */
 	private void rules() {
 		create("moon_rules", true, GameMode.SURVIVAL, true);
 		BlockPos site = moon(w -> LunarScanner.sites(w, LunarSite.LANDING, 0, 0).getFirst());
 		int x = site.getX() + 3, z = site.getZ() + 14, y = site.getY() + 1;
 		at(x, y + 1, z, 0, 20);
-		until(400, () -> me().isOnGround());
+		until(400, () -> mc.currentScreen == null && me().isOnGround());          // keys do nothing while the loading screen is up
 		double g = pilot(p -> p.getAttributeValue(EntityAttributes.GENERIC_GRAVITY));
 		check("a sixth of the weight", Math.abs(g / .08 - .1655) < .005, g);
 		double[] top = {me().getY()};

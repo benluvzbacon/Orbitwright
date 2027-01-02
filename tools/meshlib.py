@@ -23,6 +23,20 @@ class Mat:
         self.glow, self.glass, self.grad = glow, glass, grad
 
 
+def slopes(H, left, top, cell, UX, VX):
+    """How steep a relief is at any place, smoothed over its steps."""
+    P = np.pad(H, 2, 'edge'); k = np.array([1, 2, 1]) / 4.
+    for ax in (0, 1): P = np.apply_along_axis(lambda r: np.convolve(np.pad(r, 1, 'edge'), k, 'valid'), ax, P)
+    gy, gx = np.gradient(P, cell)
+    def at(g): return lambda r, c: float(_bilinear(g, r + 1.5, c + 1.5))
+    return dict(left=left, top=top, cell=cell, UX=UX, VX=VX, gx=at(gx), gy=at(gy))
+
+
+def _bilinear(g, r, c):
+    r, c = np.clip(r, 0, g.shape[0] - 1.001), np.clip(c, 0, g.shape[1] - 1.001); i, j = int(r), int(c); y, x = r - i, c - j
+    return (g[i, j] * (1 - x) + g[i, j + 1] * x) * (1 - y) + (g[i + 1, j] * (1 - x) + g[i + 1, j + 1] * x) * y
+
+
 class Mesh:
     def __init__(self, name, mats, density=3, space='suit', seed=1):
         self.name, self.mats, self.density, self.space = name, mats, density, space
@@ -32,6 +46,8 @@ class Mesh:
         self.groups = []         # (bone, order)
         self.patches, self.small = [], {}
         self._bone, self._group, self.mirroring = None, None, False
+        self.least = .01         # steps of a relief lower than this get no wall
+        self.fields = []         # heights of the reliefs
         self.nano = False        # nanotech: every cell knows its distance from the reactor instead
 
     # ---- structure
@@ -362,6 +378,8 @@ class Mesh:
             if np.dot(np.cross(P[2] - P[0], P[3] - P[1]), n) < 0: P, uv = P[::-1], uv[::-1]
             self.quads.append(dict(bone=self._bone, group=groups[k], v=P, n=np.repeat(n[None], 4, 0), patch=pid, uv=uv, gloss=k[2], flags=F_EMISSIVE if k[1] else 0))
         o = np.array(at(0, 0, 0)); N, UX, VX = np.array(at(0, 0, 1)) - o, np.array(at(1, 0, 0)) - o, np.array(at(0, 1, 0)) - o
+        fine = lambda r, c: (lambda k: k[2] if k and len(k) > 2 else H(r, c))(get(r, c))      # a third value: the height its normals pretend to have
+        self.fields.append(slopes(np.array([[fine(r, c) for c in range(C)] for r in range(R)], float), left, top, cell, UX, VX)); fid = len(self.fields) - 1
         used = np.zeros((R, C), bool)
         for r in range(R):
             for c in range(C):
@@ -372,13 +390,13 @@ class Mesh:
                 r1 = r + 1
                 while r1 < R and all(not used[r1, x] and kind(r1, x) == k for x in range(c, c1)): r1 += 1
                 used[r:r1, c:c1] = True
-                add([at(U(c), V(r1), k[0]), at(U(c1), V(r1), k[0]), at(U(c1), V(r), k[0]), at(U(c), V(r), k[0])], N, [(c * s, r1 * s), (c1 * s, r1 * s), (c1 * s, r * s), (c * s, r * s)], k)
+                add([at(U(c), V(r1), k[0]), at(U(c1), V(r1), k[0]), at(U(c1), V(r), k[0]), at(U(c), V(r), k[0])], N, [(c * s, r1 * s), (c1 * s, r1 * s), (c1 * s, r * s), (c * s, r * s)], k); self.quads[-1]['field'] = fid
         for dr, dc in ((-1, 0), (1, 0), (0, -1), (0, 1)):         # step walls, merged along the edge
             for a in range(R if dr else C):
                 b = 0; n = C if dr else R
                 while b < n:
                     r, c = (a, b) if dr else (b, a); k = kind(r, c); low = H(r + dr, c + dc)
-                    if k is None or low >= k[0] - .01: b += 1; continue
+                    if k is None or low >= k[0] - self.least: b += 1; continue
                     e = b + 1
                     while e < n and kind(*((a, e) if dr else (e, a))) == k and abs(H(*((a + dr, e) if dr else (e + dr, a + dc))) - low) < .01: e += 1
                     if dr:
@@ -581,6 +599,9 @@ def render(mesh, size=(360, 560), yaw=25, pitch=8, center=(0, 16.5, 0), scale=15
                 ry = 2 * nn[:, 2] * nn[:, 1]; rx = 2 * nn[:, 2] * nn[:, 0]
                 sh = np.clip((ry - .15) * 1.6, 0, 1) ** 2 * .8 + np.exp(-((ry + rx * .5 - .55) ** 2) * 60) * .5
                 out = t * np.clip(d, 0, 1.0)[:, None] + (t * .55 + 60) * (sh * q['gloss'])[:, None]
+                if q['gloss'] > .97:                            # a mirror: sky, horizon and ground
+                    u = np.clip(ry, -1, 1)[:, None]; sky = np.array([250, 252, 255.]) * (1 - np.clip(u, 0, 1)) + np.array([92, 140, 215.]) * np.clip(u, 0, 1); env = np.where(u > .0, sky, np.array([60, 66, 60.]) * (1 + u * .5)); e = np.clip((u + .06) / .12, 0, 1); env = np.where(abs(u) < .06, sky * e + np.array([40, 44, 46.]) * (1 - e), env)
+                    out = t * np.clip(d, 0, 1.0)[:, None] * .35 + env * (t / 255.) * .75 + 255 * (np.clip(nn @ L1, 0, 1) ** 60)[:, None] * .6
                 glow[y0:y1 + 1, x0:x1 + 1][vis] = 0
             sub[vis] = Z[vis]; col[y0:y1 + 1, x0:x1 + 1][vis] = out
     from PIL import ImageFilter

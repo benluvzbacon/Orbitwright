@@ -128,6 +128,7 @@ public final class MeshRenderer {
 		prepare(mesh, pose, matrices.peek());
 		boolean metal = view == View.WORLD && Pipeline.metal();
 		pass(mesh, pose, buffers.getBuffer(metal ? Metal.of(mesh.texture) : RenderLayer.getEntitySolid(mesh.texture)), metal ? 4 : 0, light, overlay, view, glow);
+		if (mesh.liquid && !Pipeline.casting()) Liquid.of(mesh).strands(buffers.getBuffer(metal ? Metal.of(mesh.texture) : RenderLayer.getEntitySolid(mesh.texture)), pose, metal, light, overlay);
 		if (glow > .02f || pose.wave >= 0) pass(mesh, pose, buffers.getBuffer(RenderLayer.getBeaconBeam(mesh.texture, false)), 1, FULL_BRIGHT, overlay, view, glow);
 		if (OwConfig.get().hud.metallicSheen && !metal && near(view)) pass(mesh, pose, buffers.getBuffer(RenderLayer.getEyes(SHEEN)), 3, light, overlay, view, shade(light, view));
 		if (!Pipeline.casting() && busy(mesh, pose)) pass(mesh, pose, buffers.getBuffer(RenderLayer.getEyes(mesh.texture)), 5, FULL_BRIGHT, OverlayTexture.DEFAULT_UV, view, 1);
@@ -136,6 +137,7 @@ public final class MeshRenderer {
 
 	/** Are nanites at work here, or has their armour closed this very moment? */
 	private static boolean forming(Mesh mesh, MeshPose pose) {
+		if (mesh.liquid) return false;
 		for (int i = 0; i < mesh.bones.length; i++) if (pose.visible[i] && pose.nano[i] && pose.reveal[i] > 0 && (pose.wear[i] != null || pose.reveal[i] < 1 && pose.still < .99f || pose.pulse >= 0)) return true;
 		return false;
 	}
@@ -217,12 +219,12 @@ public final class MeshRenderer {
 
 	/** Reveal value from which nothing of the player shows through these bones any more. */
 	public static float closedAt(Mesh mesh, boolean nano, String... bones) {
-		return nano ? Math.min(.98f, (mesh.baseReach(bones) + Nanites.RAGGED) / (mesh.nanoMax + NANO_TAIL) + .005f) : BASE_PHASE + .01f;
+		return mesh.liquid ? Liquid.closedAt(mesh, bones) : nano ? Math.min(.98f, (mesh.baseReach(bones) + Nanites.RAGGED) / (mesh.nanoMax + NANO_TAIL) + .005f) : BASE_PHASE + .01f;
 	}
 
 	/** Reveal value at which the first nanites get to these bones. */
 	public static float begin(Mesh mesh, String... bones) {
-		return Math.max(0, mesh.nearest(bones) / (mesh.nanoMax + NANO_TAIL) - .01f);
+		return mesh.liquid ? Liquid.begin(mesh, bones) : Math.max(0, mesh.nearest(bones) / (mesh.nanoMax + NANO_TAIL) - .01f);
 	}
 
 	/** How far a light that runs over the finished armour has to go. */
@@ -242,6 +244,25 @@ public final class MeshRenderer {
 	private static final Matrix4f AT = new Matrix4f(), PLATE = new Matrix4f(), SHIFT = new Matrix4f();
 	private static final Matrix3f AT_NOR = new Matrix3f(), PLATE_NOR = new Matrix3f();
 	private static final org.joml.Vector3f[] SPLIT = java.util.stream.Stream.generate(org.joml.Vector3f::new).limit(64).toArray(org.joml.Vector3f[]::new);
+
+	private static float rightX, rightZ;
+
+	/** Reflects the view ray and looks it up in the picture of a studio, which is then added on top. */
+	static void mirror(VertexConsumer out, float X, float Y, float Z, float NX, float NY, float NZ, int c, View view) {
+		float u, w;
+		if (view == View.GUI) {
+			float dn = -NZ * 2;
+			u = .5f - dn * NX * .49f;
+			w = .5f - dn * NY * .49f;
+		} else {
+			float il = MathHelper.inverseSqrt(X * X + Y * Y + Z * Z), vx = X * il, vy = Y * il, vz = Z * il, dn = 2 * (vx * NX + vy * NY + vz * NZ);
+			float rx = vx - dn * NX, ry = vy - dn * NY, rz = vz - dn * NZ;
+			u = .5f + (rx * rightX + rz * rightZ) * .49f;
+			w = .5f - ry * .49f;
+		}
+		c = MathHelper.clamp(c, 0, 255);
+		out.vertex(X, Y, Z, 0xFF000000 | c << 16 | c << 8 | c, u, w, OverlayTexture.DEFAULT_UV, FULL_BRIGHT, NX, NY, NZ);
+	}
 
 	/** A little too far, then back into its seat. */
 	private static float snap(float t) {
@@ -302,7 +323,8 @@ public final class MeshRenderer {
 		boolean metal = kind == 4, solid = Pipeline.casting();
 		if (metal) kind = 0;
 		float[] d = mesh.data;
-		float rightX = 1, rightZ = 0;
+		rightX = 1;
+		rightZ = 0;
 		if (kind == 3 && view == View.WORLD) {
 			float yaw = MinecraftClient.getInstance().gameRenderer.getCamera().getYaw() * MathHelper.RADIANS_PER_DEGREE;
 			rightX = -MathHelper.cos(yaw);
@@ -314,20 +336,22 @@ public final class MeshRenderer {
 			float reveal = pose.reveal[i];
 			if (!pose.visible[i] || reveal <= 0) continue;
 			int tint = 0xFF000000 | (kind == 1 && !wave ? scale(pose.tint[i], k) : pose.tint[i]);
-			boolean nano = pose.nano[i] && reveal < 1, pulse = pose.nano[i] && pose.pulse >= 0 && !nano, mech = !pose.nano[i] && reveal < 1;
+			Liquid liquid = mesh.liquid && pose.nano[i] ? Liquid.of(mesh) : null;
+			if (liquid != null && (!liquid.start(pose, i, solid) || kind == 2)) liquid = null;
+			boolean nano = pose.nano[i] && reveal < 1 && !mesh.liquid, pulse = pose.nano[i] && pose.pulse >= 0 && !nano && !mesh.liquid, mech = !pose.nano[i] && reveal < 1;
 			float front = reveal * (mesh.nanoMax + NANO_TAIL), plates = front - Math.min(NANO_LEAD, front * .35f), landing = (reveal - BASE_PHASE) / (1 - BASE_PHASE);
 			Coil coil = pose.coil[i];
 			boolean moving = coil == null && pose.carry[i] != null && pose.settle[i] < TAIL;
-			float settle = pose.settle[i], wide = pose.spreadX[i], deep = pose.spreadZ[i], open = pose.open[i];
+			float settle = pose.settle[i], wide = pose.spreadX[i], deep = pose.spreadZ[i], open = mesh.liquid ? 0 : pose.open[i];
 			if (kind == 5 && !wave && !moving && !mech && coil == null || kind == 6 && !nano && !pulse && pose.wear[i] == null) continue;
-			Wear torn = solid || nano ? null : pose.wear[i];
+			Wear torn = solid || nano || mesh.liquid ? null : pose.wear[i];
 			for (int group = 0; group < b.groups.length; group++) {
 				Mesh.Group g = b.groups[group];
 				boolean base = g.base(), fly = mech && !base;
 				if (base && kind > 1 && (kind != 6 || pulse && torn == null)) continue;
 				Matrix4f m = POS[i];
 				Matrix3f n = NOR[i];
-				boolean loose = open > .01f;                      // its inside can be seen
+				boolean loose = pose.open[i] > .01f;              // its inside can be seen
 				float glint = 0, heat = 0;
 				if (pose.plates != null && !base && !pose.nano[i]) {  // a machine sets one plate after the other in its place
 					Matrix4f move = pose.plates.at(b, group);
@@ -410,6 +434,14 @@ public final class MeshRenderer {
 					int flags = (int) d[q + Mesh.FLAGS];
 					if (loose && (flags & Mesh.CAP) != 0) continue;
 					float edge = 0, alive = 1;
+					if (liquid != null && kind < 4) {
+						int state = liquid.look(q / Mesh.STRIDE, base, kind);
+						if (state < 0) continue;
+						if (state == 0) {
+							if (kind != 3 || ((flags & Mesh.EMISSIVE) == 0)) liquid.quad(out, q / Mesh.STRIDE, m, n, kind, metal, base, pose.tint[i], k, light, overlay, view, k);
+							continue;
+						}
+					}
 					if (torn != null) {
 						if (torn.torn(q)) {
 							if (kind < 2 || kind == 6) torn.cells(out, q, m, n, kind, metal, base, tint, k, light, overlay);
@@ -493,19 +525,7 @@ public final class MeshRenderer {
 							out.vertex(X, Y, Z, color, base && kind == 1 ? mesh.glowU : d[q + v + 3], base && kind == 1 ? mesh.glowV : d[q + v + 4], overlay, light, NX, NY, NZ);
 							continue;
 						}
-						float u, w;                                 // reflect the view ray and look it up in the studio texture
-						if (view == View.GUI) {
-							float dn = -NZ * 2;
-							u = .5f - dn * NX * .49f;
-							w = .5f - dn * NY * .49f;
-						} else {
-							float il = MathHelper.inverseSqrt(X * X + Y * Y + Z * Z), vx = X * il, vy = Y * il, vz = Z * il, dn = 2 * (vx * NX + vy * NY + vz * NZ);
-							float rx = vx - dn * NX, ry = vy - dn * NY, rz = vz - dn * NZ;
-							u = .5f + (rx * rightX + rz * rightZ) * .49f;
-							w = .5f - ry * .49f;
-						}
-						int c = (int) (gloss * k * 150);
-						out.vertex(X, Y, Z, 0xFF000000 | c << 16 | c << 8 | c, u, w, OverlayTexture.DEFAULT_UV, FULL_BRIGHT, NX, NY, NZ);
+						mirror(out, X, Y, Z, NX, NY, NZ, (int) (gloss * k * 150), view);
 					}
 					if (kind == 0 && loose && !solid) {              // the dark inside of the plate
 						int dark = metal ? 0x20_34363C : 0xFF34363C;

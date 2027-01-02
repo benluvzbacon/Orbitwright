@@ -260,6 +260,7 @@ public final class OwHud {
 		// ---- bottom left: reactor
 		begin(ctx, c, 42, h - 48, 1, -1);
 		int ec = low ? blink ? Ui.fade(Ui.RED, a) : Ui.fade(Ui.RED, a * .4f) : SuitFlag.SUPERCHARGED.in(flags) ? Ui.fade(0xFFFFFFFF, a) : main;
+		ground(ctx, 1, a);
 		dial(ctx, 0, 0, 36, time * .8f, Ui.fade(color, a * .32f));
 		Ui.arc(ctx, 0, 0, 28, 4, -135, 135, Ui.fade(color, a * .16f));
 		Ui.arc(ctx, 0, 0, 28, 4, -135, -135 + 270 * e, ec);
@@ -278,6 +279,7 @@ public final class OwHud {
 
 		// ---- bottom right: vitals
 		begin(ctx, c, w - 42, h - 48, -1, -1);
+		ground(ctx, -1, a);
 		dial(ctx, 0, 0, 36, -time * .6f, Ui.fade(color, a * .32f));
 		int hc = hp < .3f ? blink ? Ui.fade(Ui.RED, a) : Ui.fade(Ui.RED, a * .4f) : Ui.fade(Ui.mix(Ui.RED, color, MathHelper.clamp(hp * 1.6f - .3f, 0, 1)), a);
 		Ui.arc(ctx, 0, 0, 28, 4, -135, 135, Ui.fade(color, a * .16f));
@@ -312,6 +314,15 @@ public final class OwHud {
 		ctx.getMatrices().pop();
 
 		if (heavy) heavy(ctx, w, h, a, color, delta, anim);
+	}
+
+	/** Darker glass behind a corner, so that it can be read in front of the pilot's own arms as well. */
+	private static void ground(DrawContext ctx, int side, float a) {
+		if (Ui.ink) return;
+		int dark = Ui.fade(0x6A050B12, a), none = 0x00050B12;
+		Ui.arc(ctx, 0, 0, 16, 30, 0, 360, Ui.fade(0x62050B12, a));
+		Ui.quad(ctx, side * 30, -37, dark, side * 30, -4, none, side * 118, -4, none, side * 118, -37, none);
+		Ui.quad(ctx, side * 42, -51, dark, side * 42, -37, dark, side * 118, -37, none, side * 118, -51, none);
 	}
 
 	/** Temperature outside, and how much ice there is on the suit. */
@@ -377,17 +388,17 @@ public final class OwHud {
 	}
 
 	private static void flight(DrawContext ctx, ClientPlayerEntity p, float w, float h, float a, int color, float delta, float time) {
-		float cx = w / 2, cy = h / 2, v = MathHelper.lerp(delta, lastSpeed, speed), alt = (float) MathHelper.lerp(delta, p.prevY, p.getY()), span = Math.min(62, h * .2f), dx = Math.min(112, w * .24f);
+		float cx = w / 2, cy = h / 2, v = MathHelper.lerp(delta, lastSpeed, speed), alt = (float) MathHelper.lerp(delta, p.prevY, p.getY()), span = Math.min(62, h * .2f), dx = Math.min(112, w * .24f), ty = Math.min(cy, h - 104 - 50 * ((float) OwConfig.get().hud.scale - 1) - span);      // both tapes end above the corners
 		int main = Ui.fade(color, a), dim = Ui.fade(color, a * .75f);
-		tape(ctx, cx - dx, cy, span, v, 5, 2.4f, false, main, dim, a, MathHelper.floor(v) + "");
-		Ui.right(ctx, tr("speed"), cx - dx, cy - span - 9, dim, .65f);
-		tape(ctx, cx + dx, cy, span, alt, 10, 1.4f, true, main, dim, a, MathHelper.floor(alt) + "");
-		Ui.text(ctx, tr("altitude"), cx + dx, cy - span - 9, dim, .65f);
+		tape(ctx, cx - dx, ty, span, v, 5, 2.4f, false, main, dim, a, MathHelper.floor(v) + "");
+		Ui.right(ctx, tr("speed"), cx - dx, ty - span - 9, dim, .65f);
+		tape(ctx, cx + dx, ty, span, alt, 10, 1.4f, true, main, dim, a, MathHelper.floor(alt) + "");
+		Ui.text(ctx, tr("altitude"), cx + dx, ty - span - 9, dim, .65f);
 		double edge = OwConfig.spaceAltitude();
 		boolean space = Space.contains(p);
 		if (Space.airless(p) || Homes.is(p.getWorld()) && alt > 320) {
 			space = Space.airless(p);
-			float top = IncursionHud.visible() ? cy + span + 8 : cy - span - 27;        // its corner is taken while another Earth comes
+			float top = IncursionHud.visible() ? ty + span + 3 : ty - span - 27;        // its corner is taken while another Earth comes
 			Ui.text(ctx, space ? tr("space") : tr("upper"), cx + dx, top, main, .75f);
 			Ui.text(ctx, !space ? tr("space_in", MathHelper.ceil(edge - alt)) : Space.sealed(p) ? tr("sealed") : tr("leaking"), cx + dx, top + 9, space && !Space.sealed(p) ? Ui.fade(Ui.RED, a) : dim, .6f);
 		}

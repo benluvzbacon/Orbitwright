@@ -8,6 +8,8 @@ Tested jar: `StarkSolutions-1.21.1.jar`, {{SIZE}}, SHA-256 `{{SHA}}`
 
 - Windows 11, Intel i7-12700, GTX 1660 Super, Java 21, Minecraft 1.21.1, Fabric Loader 0.19.5, Fabric API 0.116.17.
 - The release jar ran in the real game client. A script pressed keys and moved the mouse through the game's own input code, then compared the result on the server and the client. Screenshots were taken along the way and looked at.
+- **MK 100:** put on, hood opened and closed, whole suit sent into its core and back, hit until it had holes and watched until they closed, strands at one and at many enemies, stepped out and in, called by Jim, and built in the gantry with everything it costs.
+- **Movement:** the angle of every joint was recorded in each picture while the suits walked, sprinted, crouched, took off, flew, boosted, aimed, shot and landed, in 4.0.0 and in this version. Sudden changes of speed, added up over all joints, went from 5.40 to 4.52 on the MK 3 and from 7.86 to 4.60 on the MK 85.
 - **Damage:** zombies, arrows, falls and explosions hit every kind of suit. The script checked which parts were marked, that repairs take the marks away, and that they survive saving.
 - **DUM-E:** placed, followed, called, sent home. He welded a worn suit until nothing was left to weld, drove to his station with an empty battery by himself, and came back charged.
 - **Escape:** a player in a suit, one in the starfighter and one on the Moon watched their Earth break apart and came out at a new one. The test compared the land of both, the seed, the inventory, portals, beds, weather and maps, did it twice in a row, went back with the command, and left and reloaded in between. Whoever stays on the ground does not get away.
@@ -17,23 +19,23 @@ Tested jar: `StarkSolutions-1.21.1.jar`, {{SIZE}}, SHA-256 `{{SHA}}`
 - **Machines:** placed, powered, filled and used through their screens with the mouse. The stabilizer was won and lost, the Earthbreaker fired and called off, gates to all four Earths were walked through.
 - **Two players** saw the same phase, the same storm with its tornado, the same lightning, and the ice on each other's suit.
 - **Ice:** the MK 2 flew in the cold until its thrusters froze and thawed on warm ground. Every resistance was measured.
-- **Worlds from 2.0.0 and 3.0.0:** made with those jars and opened with this one.
+- **Worlds from 2.0.0, 3.0.0 and 4.0.0:** made with those jars and opened with this one.
 - **Quest book:** the script opened it with the key, read every page, clicked through recipes, finished quests by really doing what they ask, collected rewards, and checked the book again after leaving the world and coming back. It also checked that every item a quest asks for can be made or found.
-- **Fit of the suits:** the test player wore a bright magenta and blue skin. The script counted skin pixels in pictures of all ten suits while putting them on, standing, sneaking, sprinting and flying, and measured in steps of half a tick how deep any plate sits in the body.
+- **Fit of the suits:** the test player wore a bright magenta and blue skin. The script counted skin pixels in pictures of all eleven suits while putting them on, standing, sneaking, sprinting and flying, and measured in steps of half a tick how deep any plate sits in the body.
 - **Forging the MK 1:** all six parts, in survival, with real mouse clicks. The script aimed at the bright spot, missed on purpose, hit cold metal, left the world with a half-finished helmet and came back.
 - **Starfighter:** flown from the grass to the Moon and down to the ground with normal keys, low over land that had never been visited, and with a second player aboard. The cannons were fired at targets ahead and beside the ship.
 - **Jim:** commands typed into the chat, wrong names, full bays, unloaded chunks and other players' suits.
 - **Distant land:** the time to make it and what it costs per frame were measured alone, with no other game running.
 - **Bad moments:** leaving, being hit and dying in the middle of a suit-up, on a dedicated server. No piece was lost.
 - **A server that stands still:** in the middle of a flight at full speed, the server was frozen for up to six seconds. The crew stays aboard.
-- **Which build:** the full run was made with version 4.0.0 just before two last small changes: no distant trees on superflat worlds, and the incursion panel sits a little higher in low windows. The superflat change was in place for about two thirds of the run. The scenarios those two lines touch, and every scenario that had failed, ran again with the jar above.
-- **Failed on the way:** seven scenarios did not pass in the full run, and all seven passed when repeated with the jar above.
-  - Two games were closed when the memory of this PC ran out.
-  - Two checks still expected an endless Earth and were corrected for the cube.
-  - One measured the Earth in the sky of the Moon while its map was still arriving. It now waits for the map.
-  - In one, a tornado threw the test player so high that the fall was deadly. Two checks there ("it lifts things", "it lifts animals") could never fail before. They now measure real heights.
-  - One flight to the Moon did not start in time while six games and a film scene shared the PC. Nothing was changed for it. It passed with one other game running.
+- **Which build:** the full run was made with a build of 4.1.0 from shortly before the end. Changed after it: the inside of an opened MK 100, whom its strands may grab (no pets, no friends, no players where players cannot fight), and the height of the rows in the Omega Forge's list. Everything about the MK 100, the forge, and every scenario that had failed ran again after that. Last of all, the way the wounds of an MK 100 are drawn was made faster; everything that shows the MK 100 or damaged nanotech was then repeated. After that came one data file, for the jumps without air; the rules of space and of the Moon and the server tests ran with the jar above.
+- **Failed on the way:** six scenarios did not pass in the full run, and all six passed when repeated.
+  - Three still expected the old numbers of models, recipes and forge projects. One of them also showed that the eleventh project did not fit into the list of the Omega Forge; it does now.
+  - A jump on the Moon was missed in two of three runs: the test pressed the key while the loading screen was still up, where the game ignores keys. It waits for that now. Looking into it also showed a real flaw, which 4.0.0 had as well: a hit from the vacuum reset the speed of whoever had just jumped. That is fixed.
+  - The course of an incursion reached the time limit of the test, without a failed check, while the hard disk was busy. It got more time.
+  - A tornado lifted a pig by 2.4 blocks where the test wants 3. Its path is random, and the weather has not been changed in this version.
 - Four to six games ran at the same time on this PC, so times such as "the server charts the world" are longer than in normal play. The tests that measure frames per second ran alone, in a window of 1280 x 720.
+- **Found by the speed test:** an MK 100 full of holes brought the picture down to 52 frames per second. Its wounds are now worked out once per picture, and more coarsely from further away. The check compares it with an MK 85 that is damaged as much.
 
 ## Seen and not explained
 
@@ -41,7 +43,7 @@ Tested jar: `StarkSolutions-1.21.1.jar`, {{SIZE}}, SHA-256 `{{SHA}}`
 
 ## Not tested
 
-- **Sound by ear.** The new sounds of this update and the one before (DUM-E, scratches, the collision, fractures, machines, wind, thunder, ice) load without errors and are triggered as intended, but nobody has listened to them yet. Volume or character may need adjusting. **Engine and machine hum** in the settings turns the constant ones down.
+- **Sound by ear.** The new sounds of this update and the two before (liquid metal, strands, DUM-E, scratches, the collision, fractures, machines, wind, thunder, ice) load without errors and are triggered as intended, but nobody has listened to them yet. Volume or character may need adjusting. **Engine and machine hum** in the settings turns the constant ones down.
 - **The Minecraft launcher.** The game was started directly with the launcher's installed files and an offline test account.
 - **A normal public server.** The server tests ran on Fabric's headless test server.
 - **Other mods.** Only Fabric API was installed. Sodium, Iris with shader packs, and the Distant Horizons mod were not tried. The mod looks for them and steps back (see the README), but nobody has seen the result. If the picture looks wrong with one of them, turn off **Light and water** and **Distant land** in the settings.

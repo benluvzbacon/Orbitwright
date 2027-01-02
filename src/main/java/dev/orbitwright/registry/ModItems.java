@@ -85,6 +85,8 @@ public final class ModItems {
 	public static final Item TITANIUM_PLATE = simple("titanium_plate");
 	public static final Item GOLD_TITANIUM_PLATE = simple("gold_titanium_plate");
 	public static final Item NANITES = simple("nanites");
+	/** metal that remembers a shape and follows a thought: all an MK 100 is made of */
+	public static final Item LIVING_METAL = rare("living_metal");
 	// mechanical and electronic parts
 	public static final Item SERVO_MOTOR = simple("servo_motor");
 	public static final Item HEAVY_SERVO = simple("heavy_servo");

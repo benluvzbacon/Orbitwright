@@ -244,7 +244,7 @@ public final class Cinema {
 			boolean opens = d.kind() == Deployment.Kind.STEP_IN ? t > Sequence.STAND + 2 && t < Sequence.STAND + 9 : t > 110 && t < 118;
 			if (opens) {
 				Vec3d at = d.anchor().add(ahead().multiply(-.3)).add(0, 1.2, 0), out = ahead().multiply(-.07);
-				for (int i = 0; i < 5; i++) w.addParticle(ModParticles.STEAM, at.x + r.nextGaussian() * .15, at.y + r.nextGaussian() * .3, at.z + r.nextGaussian() * .15, out.x, .01, out.z);
+				for (int i = 0; i < 5; i++) breath(w, r, at, out);
 			}
 		} else if (d.kind() == Deployment.Kind.CANOPY) {
 			if (time == Sequence.TOUCH) {
@@ -258,7 +258,7 @@ public final class Cinema {
 			}
 			if (time > Sequence.STAND + 2 && time < Sequence.STAND + 8) {
 				Vec3d at = d.anchor().add(ahead().multiply(-.3)).add(0, 1.2, 0), out = ahead().multiply(-.07);
-				for (int i = 0; i < 5; i++) w.addParticle(ModParticles.STEAM, at.x + r.nextGaussian() * .15, at.y + r.nextGaussian() * .3, at.z + r.nextGaussian() * .15, out.x, .01, out.z);
+				for (int i = 0; i < 5; i++) breath(w, r, at, out);
 			}
 		} else if (flying()) {
 			for (int n = 0; n < start.length; n++) {
@@ -273,6 +273,13 @@ public final class Cinema {
 				}
 			}
 		}
+	}
+
+	/** What comes out of a suit as it opens: steam, or drops of what it is made of. */
+	private void breath(World w, Random r, Vec3d at, Vec3d out) {
+		double x = at.x + r.nextGaussian() * .15, y = at.y + r.nextGaussian() * .3, z = at.z + r.nextGaussian() * .15;
+		if (!d.suit().has(dev.orbitwright.suit.Ability.LIQUID_METAL)) w.addParticle(ModParticles.STEAM, x, y, z, out.x, .01, out.z);
+		else if (r.nextInt(4) == 0) dev.orbitwright.client.fx.Flake.add(w, x, y, z, out.x + r.nextGaussian() * .03, .03, out.z + r.nextGaussian() * .03, 0xC9CFE2, dev.orbitwright.client.fx.Flake.DROP);
 	}
 
 	private static void dust(World w, Vec3d at, int n, double force) {
@@ -326,6 +333,7 @@ public final class Cinema {
 	public float faceplate(float t) {
 		if (d.kind().isOut()) return 1;
 		if (d.kind().isShell()) {
+			if (d.suit().has(dev.orbitwright.suit.Ability.LIQUID_METAL)) return 0;      // it lets them in through its back, the hood has no part in it
 			float up = 1 - Track.smooth(book.finale - 8, book.finale - 3, reel(t));
 			// a suit that stands by itself has its mask down
 			if (d.kind() == Deployment.Kind.STEP_IN) return up * Track.smooth(1, 6, t);
@@ -714,7 +722,7 @@ public final class Cinema {
 		if (t < Sequence.TOUCH + 4) rig.flaps = 1 - Track.smooth(Sequence.TOUCH, Sequence.TOUCH + 4, t);
 		for (SuitSlot s : SuitSlot.VALUES) {
 			float late = s == SuitSlot.CHEST ? 0 : s == SuitSlot.HELMET ? 5 : s.isArm() ? 3 : 2;
-			rig.open[s.ordinal()] = Track.Ease.BACK.at(Track.ramp(Sequence.STAND + 2 + late, Sequence.STAND + 12 + late, t)) * (1 - Track.Ease.SMOOTH.at(settle(s, t)));
+			rig.open[s.ordinal()] = Track.Ease.BACK.at(Track.ramp(Sequence.STAND + 2 + late, Sequence.STAND + 12 + late, t)) * (1 - Track.Ease.SMOOTH.at(book.settle(s, t)));
 		}
 	}
 

@@ -2,7 +2,7 @@
 
 **Build a powered suit from scrap. End up on the Moon. Then save the Earth from another one.**
 
-A free Fabric mod for Minecraft: Java Edition 1.21.1. You start with bare hands and a quest book. You hammer your first suit together from scrap metal, build a workshop whose machine arms make nine better ones, and fly them: over land that reaches to the horizon, up into orbit, and on to the Moon. And sooner or later, a portal opens in the sky and a second Earth comes through it.
+A free Fabric mod for Minecraft: Java Edition 1.21.1. You start with bare hands and a quest book. You hammer your first suit together from scrap metal, build a workshop whose machine arms make ten better ones, and fly them: over land that reaches to the horizon, up into orbit, and on to the Moon. And sooner or later, a portal opens in the sky and a second Earth comes through it.
 
 ![Stark Solutions](docs/banner.jpg)
 
@@ -10,7 +10,8 @@ A free Fabric mod for Minecraft: Java Edition 1.21.1. You start with bare hands 
 
 ## What is in it
 
-- **Ten suits**, MK 1 to MK 85. Each has its own speed, reactor and special: flamethrower, missiles, laser, sentry guns, nano shield, energy blade and more.
+- **Eleven suits**, MK 1 to MK 100. Each has its own speed, reactor and special: flamethrower, missiles, laser, sentry guns, nano shield, energy blade and more.
+- **The MK 100**, a suit of liquid metal. It flows over you, closes its own wounds and yours, and grabs enemies with strands that shoot out of its back.
 - **DUM-E**, a clumsy robot arm on wheels that welds your suit back together, and a charging station it drives to by itself.
 - **Suits that show what they have been through.** Mobs, falls and explosions leave scratches, dents and bare metal. On the nanotech suits whole patches crumble off and grow back.
 - **Incursions.** Now and then another Earth begins to occupy the same space as yours. A portal opens in the sky and a cube planet comes through it, blocks tear loose from the ground and float up, and you have about three hours to stop it: close the fractures, hold space together, push the other Earth away, or destroy it.
@@ -19,7 +20,7 @@ A free Fabric mod for Minecraft: Java Edition 1.21.1. You start with bare hands 
 - **The Omega Forge** and the strategic machines it builds: Dimensional Scanner, Spatial Anchor, Reality Stabilizer and Earthbreaker.
 - **Weather that means it**: towering storm clouds, branching lightning with thunder that arrives late, heavy rain in the wind, and rare tornadoes that wander.
 - **Ice on your suit.** The MK 2 freezes up at great height, from frost in its joints to icicles and dead thrusters.
-- **A quest book** with 102 quests in 9 chapters. It tells you what to do next, shows every recipe and hands out rewards. Press O.
+- **A quest book** with 104 quests in 9 chapters. It tells you what to do next, shows every recipe and hands out rewards. Press O.
 - **Machines that you can watch at work.** The gantry builds a suit piece by piece and then puts it on you.
 - **Jim**, an assistant you talk to in the chat. Write `Jim call mk 42` and the suit comes flying, even while you fall.
 - **The Mammoth**, a giant suit that is dropped from orbit.
@@ -70,7 +71,8 @@ All keys can be changed under Options > Controls > Stark Solutions.
 | B (hold) | Corebeam |
 | Y | The suit's special |
 | G | Lock or release a target |
-| N | Open the faceplate; on nanotech suits, store the suit in its housing |
+| N | Open the faceplate; on the MK 50 and MK 85, store the suit in its housing; on the MK 100, open the hood |
+| Shift + N | MK 100: let the whole suit flow back into its core (N brings it back) |
 | U | Step out and leave the suit standing |
 | J | Recall your suit (MK 42 and later) |
 | K | Suit bay: put components on or take them off, open settings |
@@ -93,7 +95,7 @@ Every player gets the book on the first visit to a world. Press **O** to open it
 | Power and Machines | Generators, cables and everything they feed |
 | The Workshop | Research a suit and let the gantry build it |
 | Flight School | What a suit can do, one key at a time |
-| Every Suit | From the MK 4 to the MK 85 |
+| Every Suit | From the MK 4 to the MK 100 |
 | Suit Gallery and Jim | Store your suits and have them come when you call |
 | Space and the Moon | Leave the planet |
 | Other Earths | Incursions, the Omega Forge and what it builds |
@@ -156,6 +158,8 @@ Land and press **U**, use **Step out** in the suit bay (K), or write `Jim open u
 
 Every hit leaves a mark where it lands. Claws and swords scratch the paint down to bare metal, arrows leave dents, explosions and fire leave soot, and a hard landing cracks the legs. The more a part has taken, the worse it looks. On the **MK 50 and MK 85**, which are made of nanites, whole patches crumble off and fall away instead; the gaps close again when the suit is repaired.
 
+The **MK 100** is a liquid. It draws back from a wound with a thick rim, strands reach across the gap, and after a while it closes by itself. Repairing it costs its own energy.
+
 **DUM-E** is a robot arm on wheels with two fingers and a welding torch.
 
 1. Print it in the Suit Component Fabricator (a minecart, servos, circuits, iron plates and power cells) and put it down. It follows you.
@@ -213,8 +217,17 @@ Speeds were measured in the game after 1.3 seconds of boost from a standstill, w
 | MK 44 Mammoth | 400k | 5 to 8 m/s, builds up slowly | Ground slam. A machine three blocks tall around you, far stronger punches |
 | MK 50 | 350k | 47 m/s | Nano shield. Nanotech, repairs itself |
 | MK 85 | 600k | 55 m/s | Energy blade. Nanotech, repairs itself, absorbs lightning |
+| MK 100 | 1.2M | 59 m/s | Strands that grab up to five enemies and throw them. Liquid metal: heals itself and you, absorbs lightning |
 
 Each suit has six separate components. You can wear them one at a time and mix them. A worn-out component stays on but stops working until it is repaired.
+
+### What an MK 100 costs
+
+It is the last thing you build, and it is meant to hurt. You need the MK 85 researched, 64 Research Data Chips and 8,000,000 SE for the research, and then for the gantry:
+
+- 128 Living Metal. The Omega Forge melts 8 at a time out of 24 nanites, 4 Omega Alloy, 4 crystals from each of the four other Earths, a Rift Shard and 4 Helium-3, for 1,000,000 SE.
+- 6 Entangled Cores, 2 Singularity Lenses, 4 Fusion Cores, 4 Field Coils, 6 Quantum Energy Cells and 3 blocks of netherite.
+- 24,000,000 SE.
 
 ## Going to space
 
@@ -346,6 +359,7 @@ Printed in the Suit Component Fabricator for 400,000 SE. Set it down on open gro
 | Quantum Energy Cell (2) | 240,000 | Rime and the Moon |
 | Entangled Core | 300,000 | Prisma |
 | Singularity Lens | 500,000 | Prisma |
+| Living Metal (8) | 1,000,000 | all four other Earths and the Moon |
 | Dimensional Scanner | 400,000 | home |
 | Spatial Anchor | 400,000 | parts above |
 | Reality Stabilizer | 1,500,000 | parts above |
@@ -392,7 +406,7 @@ For operators, and in single-player worlds with cheats.
 | MK 4, MK 42 | 14 % |
 | MK 44 | 12 % |
 | MK 43 | 8 % |
-| MK 50, MK 85 | nothing |
+| MK 50, MK 85, MK 100 | nothing |
 
 ## Settings
 

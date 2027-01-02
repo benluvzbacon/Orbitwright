@@ -1,0 +1,104 @@
+{
+ "type": "orbitwright:gantry_assembly",
+ "suit": "mk_100",
+ "helmet": [
+  {
+   "ingredient": {
+    "item": "orbitwright:living_metal"
+   },
+   "count": 16
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:entangled_core"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:singularity_lens"
+   },
+   "count": 1
+  }
+ ],
+ "chest": [
+  {
+   "ingredient": {
+    "item": "orbitwright:living_metal"
+   },
+   "count": 48
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:fusion_core"
+   },
+   "count": 4
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:entangled_core"
+   },
+   "count": 2
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:netherite_block"
+   },
+   "count": 2
+  }
+ ],
+ "arms": [
+  {
+   "ingredient": {
+    "item": "orbitwright:living_metal"
+   },
+   "count": 28
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:field_coil"
+   },
+   "count": 4
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:entangled_core"
+   },
+   "count": 2
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:singularity_lens"
+   },
+   "count": 1
+  }
+ ],
+ "legs": [
+  {
+   "ingredient": {
+    "item": "orbitwright:living_metal"
+   },
+   "count": 36
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:quantum_cell"
+   },
+   "count": 6
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:entangled_core"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:netherite_block"
+   },
+   "count": 1
+  }
+ ],
+ "energy": 24000000,
+ "time": 3600
+}

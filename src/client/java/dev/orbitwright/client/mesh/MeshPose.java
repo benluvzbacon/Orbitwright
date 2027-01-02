@@ -41,6 +41,8 @@ public final class MeshPose {
 	/** nanites: 1 when they are at rest although only part of the armour is out; how far a light has run over armour that has just closed, or negative */
 	public float still, pulse;
 	public float wave;
+	/** liquid armour: how far its hood has run back, 0..1; how much strands of it play around it when it is at rest, 0..1 */
+	public float mask, playing;
 	/** where the reactor is in the rest pose */
 	public float coreY, coreZ;
 
@@ -98,7 +100,7 @@ public final class MeshPose {
 		face = 1;
 		plates = null;
 		wave = pulse = -1;
-		still = 0;
+		still = mask = playing = 0;
 		return this;
 	}
 

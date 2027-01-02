@@ -1,5 +1,6 @@
 package dev.orbitwright.client.render;
 
+import dev.orbitwright.client.suit.SuitAnim.Blend;
 import dev.orbitwright.client.fx.Fx;
 import dev.orbitwright.client.mesh.Mesh;
 import dev.orbitwright.client.mesh.MeshPose;
@@ -34,11 +35,16 @@ public final class BotRenderer extends EntityRenderer<WorkshopBotEntity> {
 	private static final int TURN = 0, A = 1, B = 2, C = 3, CLAW = 4, EYE = 5;
 
 	private static final class State {
-		final float[] now = {0, -.5f, 1.9f, .6f, .1f, 1}, last = now.clone();
+		final float[] now = {0, -.5f, 1.9f, .6f, .1f, 1};
+		final Blend[] joint = new Blend[now.length];
 		float left, right, lastLeft, lastRight;
 		int age = -1;
 		/** where the tip of the tool is, for sparks and light */
 		float weld, lastWeld;
+
+		State() {
+			for (int i = 0; i < now.length; i++) (joint[i] = new Blend()).set(now[i]);
+		}
 	}
 
 	public BotRenderer(EntityRendererFactory.Context ctx) {
@@ -98,7 +104,6 @@ public final class BotRenderer extends EntityRenderer<WorkshopBotEntity> {
 	private static void tick(WorkshopBotEntity e, State s) {
 		if (s.age == e.age) return;
 		s.age = e.age;
-		System.arraycopy(s.now, 0, s.last, 0, s.now.length);
 		s.lastLeft = s.left;
 		s.lastRight = s.right;
 		s.lastWeld = s.weld;
@@ -173,7 +178,8 @@ public final class BotRenderer extends EntityRenderer<WorkshopBotEntity> {
 		for (int i = 0; i < want.length; i++) {
 			float d = want[i] - s.now[i];
 			if (i == TURN) d = MathHelper.wrapDegrees(d * MathHelper.DEGREES_PER_RADIAN) * MathHelper.RADIANS_PER_DEGREE;
-			s.now[i] += MathHelper.clamp(d * quick, -.3f, .3f);
+			s.joint[i].to(s.now[i] + MathHelper.clamp(d, -1.2f, 1.2f), quick);          // never faster than its motors
+			s.now[i] = s.joint[i].now();
 		}
 		work(e, s, aim, yaw);
 	}
@@ -224,7 +230,7 @@ public final class BotRenderer extends EntityRenderer<WorkshopBotEntity> {
 		tick(e, s);
 		float yaw = MathHelper.lerpAngleDegrees(delta, e.prevYaw, e.getYaw());
 		float[] v = new float[s.now.length];
-		for (int i = 0; i < v.length; i++) v[i] = i == TURN ? s.last[i] + MathHelper.wrapDegrees((s.now[i] - s.last[i]) * MathHelper.DEGREES_PER_RADIAN) * MathHelper.RADIANS_PER_DEGREE * delta : MathHelper.lerp(delta, s.last[i], s.now[i]);
+		for (int i = 0; i < v.length; i++) v[i] = s.joint[i].get(delta);
 		matrices.push();
 		matrices.multiply(RotationAxis.NEGATIVE_Y.rotationDegrees(yaw));
 		MeshPose p = mesh.pose();

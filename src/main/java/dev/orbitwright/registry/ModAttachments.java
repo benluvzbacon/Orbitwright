@@ -22,6 +22,10 @@ public final class ModAttachments {
 	public static final AttachmentType<Integer> TARGET = AttachmentRegistry.create(Orbitwright.id("target"),
 			b -> b.syncWith(PacketCodecs.VAR_INT, AttachmentSyncPredicate.targetOnly()));
 
+	/** What the strands of an MK 100 are reaching for, entity ids; shown to everyone. */
+	public static final AttachmentType<java.util.List<Integer>> STRANDS = AttachmentRegistry.create(Orbitwright.id("strands"),
+			b -> b.syncWith(PacketCodecs.VAR_INT.<java.util.List<Integer>>collect(PacketCodecs.toList(8)).cast(), AttachmentSyncPredicate.all()));
+
 	/** How much ice there is on the suit, 0..1000; shown to everyone. */
 	public static final AttachmentType<Integer> ICE = AttachmentRegistry.create(Orbitwright.id("ice"),
 			b -> b.persistent(com.mojang.serialization.Codec.INT).syncWith(PacketCodecs.VAR_INT, AttachmentSyncPredicate.all()));

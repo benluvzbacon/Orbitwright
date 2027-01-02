@@ -27,6 +27,14 @@ public final class ModSounds {
 	public static final SoundEvent NANO_RETRACT = register("nano_retract");
 	public static final SoundEvent NANO_FORM = register("nano_form");
 	public static final SoundEvent NANO_SPRAY = register("nano_spray");
+	/** liquid metal: over the whole body, back to the chest, the hood opens and closes, something has torn it open, strands shoot out and seize somebody */
+	public static final SoundEvent LIQUID_FLOW = register("liquid_flow");
+	public static final SoundEvent LIQUID_RETRACT = register("liquid_retract");
+	public static final SoundEvent LIQUID_OPEN = register("liquid_open");
+	public static final SoundEvent LIQUID_CLOSE = register("liquid_close");
+	public static final SoundEvent LIQUID_HIT = register("liquid_hit");
+	public static final SoundEvent STRANDS = register("strands");
+	public static final SoundEvent STRANDS_GRAB = register("strands_grab");
 	public static final SoundEvent RECALL = register("recall");
 	public static final SoundEvent POWER_UP = register("power_up");
 	public static final SoundEvent POWER_DOWN = register("power_down");

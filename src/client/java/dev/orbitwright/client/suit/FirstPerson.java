@@ -55,9 +55,10 @@ public final class FirstPerson {
 			matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(16 + sw * 65));
 			matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(38 - sw * 40));
 		} else {
-			matrices.translate(f * (.40f + MathHelper.sin(age * 2.9f) * shake), -.36f - (1 - e) * .75f + MathHelper.cos(age * 3.3f) * shake + MathHelper.sin(age * .08f) * .005f, -.10f + (1 - e) * .3f);
-			matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(f * 11));
-			matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(9 - (1 - e) * 40));
+			float kick = (left ? anim.recoilLeft : anim.recoilRight).get(delta);
+			matrices.translate(f * (.52f + MathHelper.sin(age * 2.9f) * shake), -.50f - (1 - e) * .75f + MathHelper.cos(age * 3.3f) * shake + MathHelper.sin(age * .08f) * .005f + .05f * kick, -.36f + (1 - e) * .3f + .30f * kick);
+			matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(f * 14));
+			matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(15 - (1 - e) * 40 + 14 * kick));
 		}
 		if (heavy) matrices.scale(.62f, .62f, .62f);
 		matrices.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(180));

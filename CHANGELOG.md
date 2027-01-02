@@ -1,5 +1,34 @@
 # Changelog
 
+## 4.1.0: the MK 100
+
+**New suit**
+- **MK 100.** No plates and no nanites: a liquid metal. It flows over you with strands running ahead of it, shines like chrome and mirrors what is around you.
+- N opens only the hood: it flows back into a headband, ear pieces and a chin piece. Shift + N sends the whole suit back into its core.
+- Y shoots strands out of its back. They grab up to five enemies, hold them, pull them in and throw them away.
+- Wounds draw back with a thick rim and close again by themselves. It heals you as well. Both use its energy.
+- When you step out, its back flows open and closes behind you.
+- Very expensive: 128 Living Metal (a new Omega Forge project that needs all four other Earths), six Entangled Cores, two Singularity Lenses and 24,000,000 SE, among other things.
+- Two new quests (104 in all), an advancement and 7 new sounds with several versions each.
+
+**Smoother movement**
+- Arms, legs, flight, landings, aiming, the faceplate, standing suits, DUM-E and the gantry's arms now speed up and slow down gently. Nothing starts or stops with a jerk.
+- Crouching in a suit takes a moment now instead of no time at all.
+- A pulsar shot kicks the arm back.
+- Elbows and knees no longer snap when a suit closes around them.
+
+**Better looking**
+- The boots leave two thin trails of light at speed. Before, white puffs hung in the sky.
+- Stepping back into a suit that stands around: its back opens for you now, in all suits. Before, you walked through closed metal.
+- The speed and height scales no longer run through the other displays, and the corners of the display can be read in front of your own arms.
+- The aiming arm in first person is further away and no longer fills a corner of the screen.
+
+**Fixed**
+- Pressing Z on the ground could land you again at once. Now the suit lifts off by itself and waits in the air.
+- Running out of air could pull you back down in the middle of a jump. It still hurts, but no longer stops you.
+
+Worlds from 2.0.0 on load as they are.
+
 ## 4.0.0: Stark Solutions
 
 The mod has a new name: **Stark Solutions**. Worlds, settings and commands stay as they were (`/orbitwright ...`). Delete the old `Orbitwright-1.21.1.jar` before you add the new file.

@@ -16,10 +16,10 @@ final class Scenarios {
 		Map<String, Supplier<Script>> m = new LinkedHashMap<>();
 		m.put("machines", Machines::new);
 		m.put("suits_a", () -> new Suits(0, 5));
-		m.put("suits_b", () -> new Suits(5, 10));
-		for (int i = 0; i < 5; i++) {
+		m.put("suits_b", () -> new Suits(5, 11));
+		for (int i = 0; i < 6; i++) {
 			int n = i * 2;
-			m.put("fit_" + (char) ('a' + i), () -> new FitTest(n, n + 2));
+			m.put("fit_" + (char) ('a' + i), () -> new FitTest(n, Math.min(n + 2, SuitType.values().length)));
 		}
 		String[] space = {"space_climb", "space_climb32", "space_flight", "space_rules", "space_looks", "space_return", "space_still", "space_cube"};
 		for (int i = 0; i < space.length; i++) {
@@ -36,7 +36,7 @@ final class Scenarios {
 			int n = i;
 			m.put(light[i], () -> new LightTest(n));
 		}
-		String[] moon = {"moon_way", "moon_ground", "moon_places", "moon_trip", "moon_home", "moon_rules", "moon_moves", "moon_land", "moon_reentry"};
+		String[] moon = {"moon_way", "moon_ground", "moon_places", "moon_trip", "moon_home", "moon_rules", "moon_moves", "moon_land", "moon_reentry", "moon_jump_a", "moon_jump_b", "moon_jump_c", "moon_jump_d"};
 		for (int i = 0; i < moon.length; i++) {
 			int n = i;
 			m.put(moon[i], () -> new MoonTest(n));
@@ -84,6 +84,8 @@ final class Scenarios {
 		m.put("clip_case", () -> new ClipTest(Deployment.Kind.CASE, SuitType.MK_5));
 		m.put("clip_canopy", () -> new ClipTest(Deployment.Kind.CANOPY, SuitType.MK_3, SuitType.MK_42));
 		m.put("clip_parts", () -> new ClipTest(Deployment.Kind.PREHENSILE, SuitType.MK_3, SuitType.MK_42));
+		m.put("clip_liquid_in", () -> new ClipTest(Deployment.Kind.STEP_IN, SuitType.MK_100));
+		m.put("clip_liquid_call", () -> new ClipTest(Deployment.Kind.CANOPY, SuitType.MK_100));
 		m.put("clip_step_in", () -> new ClipTest(Deployment.Kind.STEP_IN, SuitType.MK_3, SuitType.MK_42));
 		m.put("clip_step_out", () -> new ClipTest(Deployment.Kind.STEP_OUT, SuitType.MK_3, SuitType.MK_42));
 		String[] stand = {"stand_out", "stand_looks", "stand_rules", "stand_heavy", "stand_jim"};
@@ -100,6 +102,7 @@ final class Scenarios {
 		m.put("build_mk_3", () -> new BuildTest(SuitType.MK_3, true));
 		m.put("build_mk_44", () -> new BuildTest(SuitType.MK_44, false));
 		m.put("build_mk_50", () -> new BuildTest(SuitType.MK_50, false));
+		m.put("build_mk_100", () -> new BuildTest(SuitType.MK_100, false));
 		m.put("forge_steps", () -> new ForgeTest(false));
 		m.put("forge_all", () -> new ForgeTest(true));
 		m.put("gantry", () -> new GantryTest(false));
@@ -133,6 +136,8 @@ final class Scenarios {
 		for (String f : new String[]{"night", "presets"}) m.put("lamp_" + f, () -> new LampTest(f));
 		for (String f : new String[]{"look", "rules"}) m.put("ice_" + f, () -> new IceTest(f));
 		for (String f : new String[]{"look", "rules", "jim"}) m.put("bot_" + f, () -> new BotTest(f));
+		for (String f : new String[]{"look", "flow", "wear", "strands", "stand", "speed", "rules"}) m.put("liquid_" + f, () -> new LiquidTest(f));
+		for (String f : new String[]{"mk_3", "mk_85", "mk_44", "mk_100"}) m.put("motion_" + f, () -> new MotionTest(f));
 		for (String f : new String[]{"look", "nano", "rules"}) m.put("wear_" + f, () -> new WearTest(f));
 		for (String f : new String[]{"look", "tornado", "rules", "plain", "fps"}) m.put("sky_" + f, () -> new WeatherTest(f));
 		for (String f : new String[]{"phases", "lift", "through", "ends", "cinder", "viridia", "rime", "prisma"}) m.put("inc_" + f, () -> new IncursionLook(f));
@@ -143,12 +148,15 @@ final class Scenarios {
 		m.put("duo_guest", () -> new DuoTest(false));
 		m.put("crew_host", () -> new CrewTest(true));
 		m.put("crew_guest", () -> new CrewTest(false));
+		m.put("metal_host", () -> new LiquidPair(true));
+		m.put("metal_guest", () -> new LiquidPair(false));
 		m.put("wait_host", () -> new WaitTest(true));
 		m.put("wait_guest", () -> new WaitTest(false));
 		m.put("keep_save", () -> new KeepTest(true));
 		m.put("upgrade14", () -> new KeepTest(false));
 		m.put("upgrade20", () -> new KeepTest(false));
 		m.put("upgrade30", () -> new KeepTest(false));
+		m.put("upgrade40", () -> new KeepTest(false));
 		m.put("upgrade15", OldWorldTest::new);
 		m.put("upgrade15b", OldWorldTest::new);
 		m.put("pair_host", () -> new PairTest(true));
@@ -160,7 +168,7 @@ final class Scenarios {
 		@Override
 		void play() {
 			create("machines", true, GameMode.CREATIVE);
-			check("meshes loaded", Meshes.count() == 38, Meshes.count());
+			check("meshes loaded", Meshes.count() == 39, Meshes.count());
 			cmd("time set 6000");
 			String[] all = {"flux_core_generator", "energy_storage", "component_fabricator", "assembly_table", "research_computer", "holo_display", "charging_station"};
 			for (int i = 0; i < all.length; i++) {

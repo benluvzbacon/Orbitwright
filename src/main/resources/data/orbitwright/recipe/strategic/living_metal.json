@@ -1,0 +1,59 @@
+{
+ "type": "orbitwright:strategic",
+ "ingredients": [
+  {
+   "ingredient": {
+    "item": "orbitwright:nanites"
+   },
+   "count": 24
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:omega_alloy"
+   },
+   "count": 4
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:ember_crystal"
+   },
+   "count": 4
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:lumen_spore"
+   },
+   "count": 4
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:cryon_crystal"
+   },
+   "count": 4
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:prism_crystal"
+   },
+   "count": 4
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:rift_shard"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "item": "orbitwright:helium_3"
+   },
+   "count": 4
+  }
+ ],
+ "result": {
+  "id": "orbitwright:living_metal",
+  "count": 8
+ },
+ "energy": 1000000,
+ "time": 1200
+}

@@ -18,7 +18,7 @@ import java.util.Locale;
 
 /** Projects on the left; what the chosen one needs, where the work stands and the hoppers on the right. */
 public final class OmegaForgeScreen extends OwScreen<MachineScreenHandlers.OmegaForge> {
-	private static final int ROW = 19;
+	private static final int ROW = 18;
 	private List<RecipeEntry<StrategicRecipe>> projects = List.of();
 
 	public OmegaForgeScreen(MachineScreenHandlers.OmegaForge handler, PlayerInventory inv, Text title) {
@@ -49,7 +49,7 @@ public final class OmegaForgeScreen extends OwScreen<MachineScreenHandlers.Omega
 			boolean sel = now != null && now.id().equals(projects.get(i).id()), in = mx >= 8 && mx < 140 && my >= y && my < y + ROW - 1;
 			Ui.panel(ctx, 8, y, 131, ROW - 1.5f, 4, sel ? 0xB01C5A7C : in && !be.busy() ? 0x90184258 : 0x50123040, sel ? Ui.CYAN : 0x503A8AB0);
 			ctx.draw();
-			ctx.drawItemWithoutEntity(out, 11, (int) y + 1);
+			ctx.drawItemWithoutEntity(out, 11, (int) y);
 			Ui.fit(ctx, out.getName(), 31, y + 2, 104, sel ? 0xFFFFFFFF : Ui.PALE, .82f);
 			int made = be.finished().getOrDefault(projects.get(i).id().toString(), 0);
 			Ui.text(ctx, tr("omega.cost", Ui.number(projects.get(i).value().energy())), 31, y + 10.5f, Ui.DIM, .62f);
